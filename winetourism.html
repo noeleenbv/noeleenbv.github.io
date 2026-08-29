@@ -13,8 +13,12 @@
         href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap"
         rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/animate.min.css" media="print"
+        onload="this.onload=null;this.removeAttribute('media');">
     <link href="css/agency.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" href="img/favicon.ico">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 </head>
 
 <body id="page-top" class="index subpage case-study-page">
@@ -29,10 +33,12 @@
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="index.html">NS</a>
+                <a class="navbar-brand" href="index.html"><img src="img/ns-logo.png" alt="Noeleen Sisson"></a>
             </div>
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <div class="menu-panel-content">
+                    <div class="menu-panel-heading">Navigation</div>
+                    <div class="menu-panel-rule" aria-hidden="true"></div>
                     <ul class="nav navbar-nav">
                         <li class="hidden"><a href="index.html"></a></li>
                         <li><a href="index.html">Home</a></li>
@@ -40,24 +46,59 @@
                         <li><a href="index.html#about">About</a></li>
                         <li><a href="index.html#contact">Contact</a></li>
                     </ul>
+                    <div class="menu-panel-socials" aria-label="Social links">
+                        <div class="menu-panel-heading">Socials</div>
+                        <div class="menu-social-links">
+                            <a href="mailto:noeleenbv@gmail.com">Email</a>
+                            <a href="https://uk.linkedin.com/in/noeleenbvs" target="_blank" rel="noopener">LinkedIn</a>
+                            <a href="https://github.com/noeleenbv" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </nav>
+    <div class="menu-overlay" aria-hidden="true"></div>
 
     <main class="case-study-main">
         <section class="case-study-hero bg-light-gray placeholder-case-study">
             <div class="container">
-                <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left"
-                        aria-hidden="true"></i> Back to Work</a>
-                <p class="case-study-kicker">Featured Case Study</p>
                 <h1>Winetourism</h1>
                 <p class="case-study-lead">Placeholder page for a future Winetourism case study.</p>
             </div>
         </section>
+        <section class="case-study-next">
+            <div class="container">
+                <div class="case-study-next-nav">
+                    <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left"
+                            aria-hidden="true"></i> Back to work</a>
+                    <a class="case-study-next-link" href="ascenta.html">
+                        <strong>Ascenta Website</strong>
+                        <i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
-    <script src="js/jquery.min.js"></script>
+
+    <section id="contact" class="col-md-12 bg-light-gray footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>© 2025 Noeleen Sisson. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/jquery.js"></script>
     <script src="js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
+    <script src="js/classie.min.js"></script>
+    <script src="js/cbpAnimatedHeader.min.js"></script>
+    <script src="js/agency.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>AOS.init();</script>
 </body>
 
 </html>

@@ -1,6 +1,8 @@
 body {
     overflow-x: hidden;
     font-family: "Roboto Slab", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --site-text-scale: 0px;
+    font-size: calc(16px - var(--site-text-scale));
 }
 
 .text-muted {
@@ -61,7 +63,7 @@ h4 {
     background-color: #F7AA26;
     border-color: #F7AA26;
     color: black;
-    font-size: 14px;
+    font-size: calc(14px - var(--site-text-scale));
     font-weight: 400;
     margin: 20px 0;
     padding: 12px 35px;
@@ -70,12 +72,16 @@ h4 {
 /* Hover state */
 .btn-xl:hover {
     background-color: #F7BE27;
+    border-color: #F7BE27;
 }
 
 /* Focus and active states */
 .btn-xl:focus,
 .btn-xl:active {
     background-color: #fbca42;
+    border-color: #fbca42;
+    box-shadow: none;
+    outline: 0;
 }
 
 /* ----- NAV SECTION ----- */
@@ -95,18 +101,28 @@ h4 {
 }
 
 .navbar-default .navbar-brand {
+    align-items: center;
     color: #FFFFFF;
+    display: flex;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
+    font-size: calc(14px - var(--site-text-scale));
     font-weight: 400;
+    height: 50px;
     letter-spacing: 1px;
-    line-height: 20px;
+    line-height: 1;
+    padding: 0 15px;
     text-transform: uppercase;
 }
 
 .navbar-default .navbar-brand:hover,
 .navbar-default .navbar-brand:focus {
     color: #fff;
+}
+
+.navbar-default .navbar-brand img {
+    display: block;
+    height: 22px;
+    width: auto;
 }
 
 .navbar-default .navbar-header .logo {
@@ -131,7 +147,7 @@ h4 {
     position: relative;
     text-transform: uppercase;
     font-weight: 400;
-    font-size: 14px;
+    font-size: calc(14px - var(--site-text-scale));
     letter-spacing: 1px;
     color: #fff;
     text-decoration: none;
@@ -237,10 +253,12 @@ body.menu-open .footer-section {
     }
 
     .navbar-default .navbar-brand {
-        font-size: 14px;
-        height: auto;
+        align-items: center;
+        display: flex;
+        font-size: calc(14px - var(--site-text-scale));
+        height: 64px;
+        line-height: 1;
         padding: 0;
-        line-height: 64px;
     }
 
     .navbar-default .nav li a {
@@ -351,7 +369,7 @@ body.menu-open .footer-section {
     body.menu-open .navbar-default .menu-panel-heading {
         color: #aaa;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
+        font-size: calc(14px - var(--site-text-scale));
         font-weight: 700;
         letter-spacing: 0;
         line-height: 1;
@@ -493,7 +511,7 @@ body.menu-open .footer-section {
     body.menu-open .navbar-default .menu-social-links a {
         color: #fff;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 16px;
+        font-size: calc(16px - var(--site-text-scale));
         font-weight: 400;
         line-height: 1.2;
         text-decoration: none;
@@ -594,7 +612,7 @@ body.menu-open .footer-section {
     body.menu-open .navbar-default .menu-panel-heading {
         color: #aaa;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 12px;
+        font-size: calc(12px - var(--site-text-scale));
         font-weight: 700;
         line-height: 1;
         text-transform: uppercase;
@@ -680,7 +698,7 @@ body.menu-open .footer-section {
     body.menu-open .navbar-default .menu-social-links a {
         color: #fff;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
+        font-size: calc(14px - var(--site-text-scale));
         line-height: 1.2;
         text-decoration: none;
     }
@@ -750,7 +768,7 @@ header .intro-text .intro-lead-in {
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     display: inline-block;
     font-style: italic;
-    font-size: 30px;
+    font-size: calc(30px - var(--site-text-scale));
     font-weight: 400;
     line-height: 1.25;
     margin-bottom: 0;
@@ -785,7 +803,7 @@ header .intro-text .btn-xl {
     color: #fff;
     display: table;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 15px;
+    font-size: calc(15px - var(--site-text-scale));
     font-weight: 300;
     letter-spacing: 1px;
     line-height: 1.45;
@@ -899,13 +917,13 @@ header .intro-text .btn-xl {
     header .intro-text .intro-lead-in {
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
         font-style: italic;
-        font-size: 44px;
+        font-size: calc(44px - var(--site-text-scale));
         line-height: 1.2;
         margin-bottom: 0;
     }
 
     .hero-typewriter {
-        font-size: 20px;
+        font-size: calc(20px - var(--site-text-scale));
     }
 }
 
@@ -932,7 +950,7 @@ header .intro-text .btn-xl {
     }
 
     header .intro-text .intro-lead-in {
-        font-size: 22px;
+        font-size: calc(22px - var(--site-text-scale));
     }
 
 }
@@ -966,6 +984,12 @@ header .intro-text .btn-xl {
         transition: none !important;
     }
 
+    .case-study-back,
+    .case-study-back::after,
+    .case-study-back i {
+        transition: none !important;
+    }
+
     body.menu-open header,
     body.menu-open section,
     body.menu-open .footer-section {
@@ -995,13 +1019,13 @@ section > .container,
 }
 
 .section-heading {
-    font-size: 40px;
+    font-size: calc(40px - var(--site-text-scale));
     margin-top: 0;
     margin-bottom: 15px;
 }
 
 .section-subheading {
-    font-size: 20px;
+    font-size: calc(20px - var(--site-text-scale));
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     text-transform: none;
     font-style: italic;
@@ -1064,7 +1088,7 @@ section > .container,
 
 #work .portfolio-section-heading h3 {
     color: #222;
-    font-size: 24px;
+    font-size: calc(24px - var(--site-text-scale));
     letter-spacing: 1px;
     margin: 0;
 }
@@ -1110,7 +1134,7 @@ section > .container,
     position: absolute;
     width: 100%;
     height: 20px;
-    font-size: 20px;
+    font-size: calc(20px - var(--site-text-scale));
     text-align: center;
     top: 50%;
     margin-top: -12px;
@@ -1123,7 +1147,7 @@ section > .container,
 
 #work .portfolio-item .portfolio-link .portfolio-hover .portfolio-hover-content span {
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 20px;
+    font-size: calc(20px - var(--site-text-scale));
     font-weight: 500;
     letter-spacing: 1px;
     text-transform: titlecase;
@@ -1154,7 +1178,7 @@ section > .container,
 #work .portfolio-placeholder span {
     color: #F7BE27;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: calc(13px - var(--site-text-scale));
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 16px;
@@ -1164,7 +1188,7 @@ section > .container,
 #work .portfolio-placeholder strong {
     color: #fff;
     font-family: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 44px;
+    font-size: calc(44px - var(--site-text-scale));
     font-weight: 600;
     line-height: 1;
 }
@@ -1186,13 +1210,13 @@ section > .container,
     margin: 0;
     color: #f4f4f4;
     line-height: 1.8;
-    font-size: 20px;
+    font-size: calc(20px - var(--site-text-scale));
 }
 
 #work .portfolio-item .portfolio-caption p {
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-style: italic;
-    font-size: 16px;
+    font-size: calc(16px - var(--site-text-scale));
     margin: 0;
     color: #aaa;
 }
@@ -1248,7 +1272,7 @@ section > .container,
 
 .portfolio-modal .modal-content h2 {
     margin-bottom: 30px;
-    font-size: 3em;
+    font-size: calc(48px - var(--site-text-scale));
 }
 
 .portfolio-modal .modal-content p {
@@ -1259,7 +1283,7 @@ section > .container,
     margin: 20px 0 30px;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-style: italic;
-    font-size: 16px;
+    font-size: calc(16px - var(--site-text-scale));
 }
 
 .portfolio-modal .modal-content .list-inline {
@@ -1311,8 +1335,28 @@ section > .container,
     background-color: rgba(18, 45, 40, 0.8);
 }
 
+.case-study-page {
+    position: relative;
+}
+
+.case-study-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 180px;
+    background-image: url(../img/header-bg.jpg);
+    background-position: center 28%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
 .case-study-main {
-    padding-top: 100px;
+    position: relative;
+    z-index: 1;
+    padding-top: 180px;
 }
 
 .case-study-hero {
@@ -1323,11 +1367,14 @@ section > .container,
     color: #222;
     display: inline-block;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 45px;
-    text-transform: uppercase;
+    font-size: calc(14px - var(--site-text-scale));
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    margin: -10px 0 64px -14px;
+    padding: 10px 14px;
+    position: relative;
+    text-transform: none;
+    transition: color 220ms ease;
 }
 
 .case-study-back:hover,
@@ -1336,14 +1383,38 @@ section > .container,
     text-decoration: none;
 }
 
+.case-study-back::after {
+    background: #F7BE27;
+    bottom: 6px;
+    content: "";
+    height: 1px;
+    left: 36px;
+    position: absolute;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 260ms ease;
+    width: calc(100% - 50px);
+}
+
+.case-study-back:hover::after,
+.case-study-back:focus::after {
+    transform: scaleX(1);
+}
+
 .case-study-back i {
     margin-right: 8px;
+    transition: transform 260ms ease;
+}
+
+.case-study-back:hover i,
+.case-study-back:focus i {
+    transform: translateX(-4px);
 }
 
 .case-study-kicker {
     color: #888;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: calc(13px - var(--site-text-scale));
     font-weight: 700;
     letter-spacing: 1px;
     margin: 0 0 18px;
@@ -1353,27 +1424,29 @@ section > .container,
 .case-study-hero h1 {
     color: #222;
     font-family: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: clamp(52px, 8vw, 108px);
+    font-size: clamp(52px, 7vw, 90px);
     font-weight: 600;
     line-height: .95;
-    margin: 0 0 25px;
+    margin: 0 0 25px -0.045em;
     text-transform: none;
 }
 
 .case-study-lead {
     color: #444;
-    font-size: 22px;
+    font-size: calc(22px - var(--site-text-scale));
     line-height: 1.45;
     margin: 0 0 30px;
 }
 
 .case-study-meta {
-    padding-top: 58px;
+    padding-top: 6px;
 }
 
 .case-study-meta p {
     color: #444;
-    margin: 0 0 15px;
+    font-size: calc(18px - var(--site-text-scale));
+    line-height: 1.75;
+    margin: 0 0 18px;
 }
 
 .case-study-image {
@@ -1390,15 +1463,49 @@ section > .container,
 }
 
 .case-study-image-group h2 {
-    color: #222;
-    font-size: 28px;
-    letter-spacing: 1px;
-    margin: 0 0 22px;
+    align-items: center;
+    color: #888;
+    display: flex;
+    font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: calc(20px - var(--site-text-scale));
+    font-style: italic;
+    font-weight: 400;
+    gap: 28px;
+    letter-spacing: 0;
+    line-height: 1.4;
+    margin: 0 auto 30px;
+    max-width: 1400px;
+    text-align: center;
     text-transform: none;
+}
+
+.case-study-image-group h2::before,
+.case-study-image-group h2::after {
+    background: rgba(34, 34, 34, 0.14);
+    content: "";
+    flex: 1;
+    height: 1px;
 }
 
 .case-study-image-group .case-study-image {
     margin-top: 0;
+}
+
+.case-study-image-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ocado-email-preview-grid {
+    align-items: flex-start;
+    display: flex;
+    justify-content: center;
+}
+
+.ocado-email-preview-grid .case-study-image {
+    height: clamp(520px, calc((min(100vw, 1400px) - 60px) * 1.1525), 1580px);
+    width: auto;
 }
 
 .case-study-content {
@@ -1408,7 +1515,7 @@ section > .container,
 
 .case-study-content h2 {
     color: #222;
-    font-size: 26px;
+    font-size: calc(26px - var(--site-text-scale));
     margin: 38px 0 14px;
 }
 
@@ -1418,7 +1525,7 @@ section > .container,
 
 .case-study-content h3 {
     color: #222;
-    font-size: 26px;
+    font-size: calc(26px - var(--site-text-scale));
     margin: 38px 0 14px;
 }
 
@@ -1428,15 +1535,69 @@ section > .container,
 
 .case-study-content p {
     color: #444;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.75;
 }
 
 .case-study-content li {
     color: #444;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.65;
     margin: 0 0 18px;
+}
+
+.case-study-next {
+    background: #fff;
+    padding: 0 0 80px;
+}
+
+.case-study-next-nav {
+    align-items: center;
+    border-top: 1px solid rgba(34, 34, 34, 0.14);
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    padding: 42px 0 0;
+}
+
+.case-study-next-back {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.case-study-next-link {
+    align-items: center;
+    color: #222;
+    display: flex;
+    flex: 1;
+    gap: 24px;
+    justify-content: flex-end;
+    text-decoration: none;
+}
+
+.case-study-next-link:hover,
+.case-study-next-link:focus {
+    color: #F7BE27;
+    text-decoration: none;
+}
+
+.case-study-next-link strong {
+    font-family: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: clamp(34px, 5vw, 72px);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    text-align: right;
+}
+
+.case-study-next-arrow {
+    font-size: 24px;
+    transition: transform 260ms ease;
+}
+
+.case-study-next-link:hover .case-study-next-arrow,
+.case-study-next-link:focus .case-study-next-arrow {
+    transform: translateX(5px);
 }
 
 .placeholder-case-study {
@@ -1476,6 +1637,84 @@ body.menu-open .footer-section {
 
 .case-study-page .navbar-default {
     background-color: rgba(18, 45, 40, 0.8);
+}
+
+@media (max-width: 991px) {
+    body {
+        --site-text-scale: 1px;
+    }
+}
+
+@media (max-width: 767px) {
+    .case-study-page::before {
+        height: 140px;
+    }
+
+    .case-study-main {
+        padding-top: 140px;
+    }
+
+    .case-study-hero {
+        padding: 60px 0 50px;
+    }
+
+    .case-study-back {
+        margin-bottom: 38px;
+    }
+
+    .case-study-image-group h2 {
+        gap: 18px;
+    }
+
+    .case-study-image-group h2::before,
+    .case-study-image-group h2::after {
+        min-width: 28px;
+    }
+
+    .case-study-hero h1 {
+        font-size: clamp(40px, 12vw, 58px);
+        margin-left: -0.035em;
+    }
+
+    .case-study-next {
+        padding-bottom: 60px;
+    }
+
+    .case-study-next-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 32px;
+    }
+
+    .case-study-next-link {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .case-study-next-link strong {
+        font-size: clamp(38px, 13vw, 58px);
+        text-align: left;
+    }
+
+    body {
+        --site-text-scale: 2px;
+    }
+}
+
+@media (max-width: 575px) {
+    .case-study-image-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ocado-email-preview-grid {
+        display: grid;
+    }
+
+    .ocado-email-preview-grid .case-study-image {
+        height: auto;
+        width: 100%;
+    }
 }
 
 @media (min-width: 768px) {
@@ -1545,7 +1784,7 @@ body.menu-open .footer-section {
         color: #fff;
         display: block;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
+        font-size: calc(14px - var(--site-text-scale));
         font-weight: 400;
         letter-spacing: 1px;
         line-height: 20px;
@@ -1562,23 +1801,50 @@ body.menu-open .footer-section {
 
 @media (max-width: 767px) {
     .navbar-default {
-        min-height: 70px;
-        padding: 10px 0;
+        height: 64px;
+        min-height: 64px;
+        padding: 0;
+    }
+
+    .navbar-default .portfolio-nav-inner,
+    .navbar-default .navbar-header {
+        align-items: center;
+        display: flex;
+        height: 64px;
+    }
+
+    .navbar-default .portfolio-nav-inner {
+        justify-content: space-between;
+    }
+
+    .navbar-default .navbar-header {
+        float: none;
+        width: 100%;
+    }
+
+    .navbar-default .navbar-brand {
+        height: 64px;
+        order: 1;
+        padding: 0;
     }
 
     .navbar-default .navbar-toggle {
+        order: 2;
         background: transparent;
         border: 0;
         border-radius: 0;
-        display: block;
-        float: right;
-        height: auto;
-        margin: 8px 15px 8px 0;
-        padding: 9px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        float: none;
+        height: 44px;
+        margin: 0 0 0 auto;
+        padding: 0;
         position: relative;
         right: auto;
         top: auto;
-        width: auto;
+        width: 44px;
         z-index: 1100;
     }
 
@@ -1628,7 +1894,7 @@ body.menu-open .footer-section {
         color: #fff;
         display: block;
         font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
+        font-size: calc(14px - var(--site-text-scale));
         font-weight: 400;
         letter-spacing: 1px;
         line-height: 20px;
@@ -1671,13 +1937,13 @@ body {
 
 .portfolio-case-study p {
     color: #444;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.75;
 }
 
 .portfolio-case-study li {
     color: #444;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.65;
 }
 
@@ -1703,7 +1969,7 @@ body {
     color: #444;
     margin-bottom: 12px;
     display: flex;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.65;
 }
 
@@ -1734,7 +2000,7 @@ ul.social-buttons li a {
     height: 40px;
     width: 40px;
     border-radius: 100%;
-    font-size: 20px;
+    font-size: calc(20px - var(--site-text-scale));
     line-height: 40px;
     color: #fff;
     outline: 0;
@@ -1775,7 +2041,7 @@ ul.social-buttons li a:active {
 
 #about p {
     color: #444;
-    font-size: 18px;
+    font-size: calc(18px - var(--site-text-scale));
     line-height: 1.75;
 }
 
@@ -1830,7 +2096,7 @@ ul.social-buttons li a:active {
     color: #222;
     display: block;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: calc(13px - var(--site-text-scale));
     font-weight: 400;
     letter-spacing: 1px;
     margin: 0 0 8px;
@@ -1845,7 +2111,7 @@ ul.social-buttons li a:active {
     color: #222;
     display: block;
     font-family: "Roboto Slab", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 16px;
+    font-size: calc(16px - var(--site-text-scale));
     margin: 0 0 22px;
     outline: 0;
     padding: 14px 16px;
@@ -1870,7 +2136,7 @@ ul.social-buttons li a:active {
 .contact-form-status {
     color: #222;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 15px;
+    font-size: calc(15px - var(--site-text-scale));
     font-weight: 400;
     margin: 20px 0 0;
     text-align: center;
