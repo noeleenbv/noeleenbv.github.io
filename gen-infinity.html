@@ -13,6 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap"
         rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/animate.min.css" media="print"
         onload="this.onload=null;this.removeAttribute('media');">
     <link href="css/agency.min.css" rel="stylesheet">
@@ -65,19 +66,32 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
+                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
                         <h1>Gen-Infinity</h1>
-                        <p class="case-study-lead">Responsive landing page concept exploring Figma, AI-assisted imagery and modern product storytelling.</p>
-                        <div class="case-study-meta">
-                            <p><strong>Role:</strong> Landing Page Design, Responsive Design, AI-Assisted Visual Direction</p>
-                            <p><strong>Client:</strong> Personal Project</p>
+                        <div class="case-study-meta case-study-meta-inline">
+                            <p><strong>Expertise -</strong> Landing Page Design, Responsive Design, AI-Assisted Visual Direction</p>
+                            <p class="case-study-client"><strong>Client:</strong> Personal Project</p>
                             <p><strong>Project Date:</strong> 2025</p>
+                        </div>
+                        <div class="case-study-copy case-study-intro">
+                            <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                            <p>Responsive landing page concept exploring Figma, AI-assisted imagery and modern product storytelling.</p>
                         </div>
                     </div>
                 </div>
-                <div class="case-study-image-group">
-                    <h2>Landing Page Design</h2>
-                    <img class="img-responsive case-study-image" src="img/portfolio/design-develop-preview-new.webp"
-                        alt="Gen-Infinity landing page design">
+                <div class="case-study-image-group" id="responsive-screens">
+                    <div class="case-study-preview-link case-study-preview-link-top">
+                        <a class="case-study-back case-study-preview-action" href="gen-infinity-responsive.html"><span>Explore the responsive website</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <picture>
+                        <source media="(max-width: 360px)" srcset="img/portfolio/gen-infinity-mobile.webp" width="360" height="6474">
+                        <source media="(max-width: 834px)" srcset="img/portfolio/gen-infinity-tablet.webp" width="834" height="6912">
+                        <img class="img-responsive case-study-image" src="img/portfolio/gen-infinity-desktop.webp"
+                            alt="Full-page Gen-Infinity landing page design" width="1440" height="6260" loading="lazy">
+                    </picture>
+                    <div class="case-study-preview-link">
+                        <a class="case-study-back case-study-preview-action" href="gen-infinity-responsive.html"><span>Explore the responsive website</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
                 </div>
             </div>
         </section>

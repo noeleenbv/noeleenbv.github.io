@@ -10,9 +10,10 @@
     <title>Declare Cloud | Noeleen Sisson Portfolio</title>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
         rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/animate.min.css" media="print"
         onload="this.onload=null;this.removeAttribute('media');">
     <link href="css/agency.min.css" rel="stylesheet">
@@ -21,7 +22,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 </head>
 
-<body id="page-top" class="index subpage case-study-page">
+<body id="page-top" class="index subpage case-study-page declare-cloud-page">
     <nav class="navbar navbar-default navbar-fixed-top navbar-shrink">
         <div class="portfolio-nav-inner">
             <div class="navbar-header">
@@ -64,73 +65,156 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
+                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left"
+                                aria-hidden="true"></i> Back to work</a>
                         <h1>Declare Cloud</h1>
-                        <p class="case-study-lead">Brand identity, website design, and front-end development for an early-stage cloud intelligence startup.</p>
-                        <div class="case-study-meta">
-                            <p><strong>Role:</strong> Brand Design, Web Design, Front-End Development</p>
-                            <p><strong>Client:</strong> Declare Cloud</p>
+                        <div class="case-study-meta case-study-meta-inline">
+                            <p><strong>Expertise -</strong> Brand Design, Web Design, Front-End Development</p>
+                            <p class="case-study-client"><strong>Client:</strong> Declare Cloud</p>
                             <p><strong>Project Date:</strong> 2025</p>
+                        </div>
+                        <div class="case-study-copy declare-description declare-intro">
+                            <h2>My role <i class="fa fa-arrow-right declare-role-arrow" aria-hidden="true"></i></h2>
+                            <p>As a founding team member at the startup Declare Cloud, I helped build the company&rsquo;s visual identity and online presence from the ground up. Through its core platform, <em>Cloud-as-Context</em>, Declare Cloud aims to make cloud infrastructure more intelligent and contextual.
+                            </p>
+                            <p>I contributed to brand design, web design, and front-end development, creating a cohesive, modern identity that reflected the product&rsquo;s innovation while building trust with investors and early users.
+                            </p>
+                            <p>From the early concept stage, I worked closely with the two other founders, both experienced cloud architects, to define the brand strategy, establish the visual direction, and deliver both creative and technical outputs to support product launches and investor engagement.
+                            </p>
+                            <p>As part of our three-person founding team, I designed the logo, defined the colour palette, typography, and brand voice, and ensured consistency across all materials — from the website to the investor pitch deck. Together, we delivered a fully responsive, production-ready site and supporting assets in time for the Y Combinator application deadline on 4th August 2025.
+                            </p>
                         </div>
                     </div>
                 </div>
-                <div class="case-study-image-group">
-                    <h2>Responsive Screens</h2>
+                <div class="case-study-image-group" id="responsive-screens">
+                    <div class="case-study-preview-link case-study-preview-link-top">
+                        <a class="case-study-back case-study-preview-action" href="declare-cloud-responsive.html">
+                            <span>Explore the responsive website</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
                     <img class="img-responsive case-study-image" src="img/portfolio/declare-cloud-screensizes-preview.webp"
-                        alt="Declare Cloud responsive screen size previews">
+                        alt="Cloud-as-Context website mockups shown at desktop, tablet and mobile screen sizes" width="2157" height="4404">
+                    <div class="case-study-preview-link">
+                        <a class="case-study-back case-study-preview-action" href="declare-cloud-responsive.html">
+                            <span>Explore the responsive website</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
-                <div class="case-study-image-group">
-                    <h2>Device Mockups</h2>
-                    <img class="img-responsive case-study-image" src="img/portfolio/declare-cloud-devices-preview.webp"
-                        alt="Declare Cloud website device mockups">
+                <div class="row declare-contribution">
+                    <div class="col-md-12 case-study-copy declare-description">
+                        <h2>Contribution:</h2>
+                        <ul class="declare-contribution-list" role="list">
+                            <li>
+                                <strong>Logo &amp; Branding:</strong> Sketched and refined initial logo concepts through multiple iterations until the final design was approved. Established the colour system, typography, and imagery style for a consistent brand presence across digital and print.
+                            </li>
+                            <li>
+                                <strong>Icons &amp; Imagery:</strong> Created a custom icon set in Illustrator to support the Cloud-as-Context product. Designed and enhanced AI-generated hero imagery in Photoshop to match the brand aesthetic.
+                            </li>
+                            <li>
+                                <strong>Web Design:</strong> Produced responsive Figma mockups for desktop, tablet, and mobile. Imported layouts into Vercel v0, refined the generated code, and integrated it into the Next.js project to speed up prototyping.
+                            </li>
+                            <li>
+                                <strong>Front-End Development:</strong> Built the landing page using React, Next.js, Bun, TypeScript, and Tailwind CSS. Implemented a reusable component library and design system for consistency and scalability.
+                            </li>
+                            <li>
+                                <strong>Workflow &amp; Tooling:</strong> Developed inside a Docker container using VS Code and Cursor. Managed version control with TortoiseGit and maintained a structured CI/CD workflow via GitHub, including Prettier/ESLint checks, Jest/Playwright tests, and conventional commits.
+                            </li>
+                            <li>
+                                <strong>Pitch Deck &amp; Media:</strong> Designed the investor pitch deck in Google Slides for brand alignment and edited both the founder introduction and Cloud-as-Context demo videos in Adobe Premiere Pro as part of the Y Combinator submission.
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="case-study-image-group">
-                    <h2>Brand Guidelines</h2>
-                    <img class="img-responsive case-study-image" src="img/portfolio/declare-cloud-guidelines-preview.webp"
-                        alt="Declare Cloud brand guidelines preview">
-                </div>
-                <div class="case-study-image-group">
-                    <h2>Icon System</h2>
-                    <img class="img-responsive case-study-image" src="img/portfolio/declare-cloud-icons-preview.webp"
-                        alt="Declare Cloud custom icon system preview">
+                <div class="case-study-image-group declare-responsive" id="brand-guidelines">
+                    <article class="declare-brand" aria-labelledby="declare-brand-title">
+                        <div class="declare-brand-intro">
+                            <p class="declare-brand-eyebrow">Brand System Showcase</p>
+                            <h3 id="declare-brand-title">Visual Identity</h3>
+                            <p>A coherent cloud-as-context styling framework built around stability, accessibility, and high performance. Below is the official specification for logos, palettes, and typographic scales.</p>
+                        </div>
+                        <div class="declare-brand-section">
+                            <div class="declare-brand-section-heading">
+                                <h4>Logo System</h4>
+                                <p>Four variations designed for diverse digital applications and dark/light mode environments.</p>
+                            </div>
+                            <div class="declare-brand-logos">
+                                <div class="declare-brand-logo declare-brand-logo-horizontal-white"><img src="img/portfolio/declare-cloud-logo-system.png" alt="Cloud-as-Context horizontal logo in white on blue" loading="lazy"></div>
+                                <div class="declare-brand-logo declare-brand-logo-horizontal-blue"><img src="img/portfolio/declare-cloud-logo-system.png" alt="Cloud-as-Context horizontal logo in blue on white" loading="lazy"></div>
+                                <div class="declare-brand-logo declare-brand-logo-stacked-white"><img src="img/portfolio/declare-cloud-logo-system.png" alt="Cloud-as-Context stacked logo in white on blue" loading="lazy"></div>
+                                <div class="declare-brand-logo declare-brand-logo-stacked-blue"><img src="img/portfolio/declare-cloud-logo-system.png" alt="Cloud-as-Context stacked logo in blue on white" loading="lazy"></div>
+                            </div>
+                        </div>
+                        <div class="declare-brand-section">
+                            <div class="declare-brand-section-heading">
+                                <h4>Colour Palette</h4>
+                                <p>A highly specialized set of functional blues and warm slate-teals establishing technical authority.</p>
+                            </div>
+                            <ul class="declare-brand-palette" aria-label="Brand colour values">
+                                <li><span class="declare-brand-colour-1" aria-hidden="true"></span><strong>#08203A</strong></li>
+                                <li><span class="declare-brand-colour-2" aria-hidden="true"></span><strong>#08304C</strong></li>
+                                <li><span class="declare-brand-colour-3" aria-hidden="true"></span><strong>#084364</strong></li>
+                                <li><span class="declare-brand-colour-4" aria-hidden="true"></span><strong>#0D577D</strong></li>
+                                <li><span class="declare-brand-colour-5" aria-hidden="true"></span><strong>#1473A4</strong></li>
+                                <li><span class="declare-brand-colour-6" aria-hidden="true"></span><strong>#397C83</strong></li>
+                                <li><span class="declare-brand-colour-7" aria-hidden="true"></span><strong>#4E9BA3</strong></li>
+                                <li><span class="declare-brand-colour-8" aria-hidden="true"></span><strong>#A5AAB2</strong></li>
+                            </ul>
+                        </div>
+                        <div class="declare-brand-section">
+                            <div class="declare-brand-section-heading">
+                                <h4>Typography System</h4>
+                                <p>Inter is implemented across all interfaces to deliver excellent numeric and technical legibility.</p>
+                            </div>
+                            <div class="declare-brand-type-grid">
+                                <div class="declare-brand-heading-scale">
+                                    <h5>Heading Scale</h5>
+                                    <div><p class="declare-brand-sample-1">Heading 1</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">80px /</span><span class="declare-brand-mobile-label">56px mobile / 80px desktop &middot;</span> Regular &amp; Bold</p></div>
+                                    <div><p class="declare-brand-sample-2">Heading 2</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">60px /</span><span class="declare-brand-mobile-label">44px mobile / 60px desktop &middot;</span> Regular &amp; Bold</p></div>
+                                    <div><p class="declare-brand-sample-3">Heading 3</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">48px /</span><span class="declare-brand-mobile-label">34px mobile / 48px desktop &middot;</span> Regular &amp; Bold</p></div>
+                                    <div><p class="declare-brand-sample-4">Heading 4</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">28px /</span><span class="declare-brand-mobile-label">24px mobile / 28px desktop &middot;</span> Regular &amp; Bold</p></div>
+                                </div>
+                                <div class="declare-brand-font-spec">
+                                    <div><p class="declare-brand-font-name">Inter</p><p class="declare-brand-font-source">Google / Adobe Fonts</p></div>
+                                    <p class="declare-brand-glyphs" aria-label="Uppercase A and lowercase a"><strong>A</strong><span>a</span></p>
+                                    <div class="declare-brand-body-spec">
+                                        <h5>Body Specification</h5>
+                                        <p>This is a sample sentence used to demonstrate layout and typography. It doesn't contain meaningful content, but it's useful for testing visual designs. Designers often use this kind of placeholder to see how text will look in a real layout.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="declare-brand-section" id="icon-system">
+                            <div class="declare-brand-section-heading">
+                                <h4 id="icon-system-title">Icon System</h4>
+                            </div>
+                            <ul class="declare-icon-grid" aria-labelledby="icon-system-title" role="list">
+                                <li><img src="img/portfolio/declare-cloud-icons/intelligence.svg" alt="Code intelligence" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/code-bug.svg" alt="Code bug" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/refactor.svg" alt="AI-assisted refactoring" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/lightbulb.svg" alt="Smart thinking" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/alert.svg" alt="Vulnerable environments" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/cloud.svg" alt="Cloud code integration" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/laptop-rocket.svg" alt="Deploy changes" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/rising-cost.svg" alt="Rising costs" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/streamline-teams.svg" alt="Streamline teams" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/collaboration.svg" alt="Team collaboration" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/cloud-complexity.svg" alt="Cloud complexity" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/graph.svg" alt="Missed opportunities" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/shield-code.svg" alt="Code security, solid shield" width="150" height="150" loading="lazy"></li>
+                                <li><img src="img/portfolio/declare-cloud-icons/shield-outline.svg" alt="Code security, outline shield" width="150" height="150" loading="lazy"></li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
-        <section class="case-study-content">
+        <section class="case-study-content declare-description">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <h3>Description:</h3>
-                        <p>As a founding team member at the startup Declare Cloud, I helped build the company&rsquo;s visual identity and online presence from the ground up. Through its core platform, <em>Cloud-as-Context</em>, Declare Cloud aims to make cloud infrastructure more intelligent and contextual.
-                        </p>
-                        <p>I contributed to brand design, web design, and front-end development, creating a cohesive, modern identity that reflected the product&rsquo;s innovation while building trust with investors and early users.
-                        </p>
-                        <h3>My Role:</h3>
-                        <p>From the early concept stage, I worked closely with the two other founders, both experienced cloud architects, to define the brand strategy, establish the visual direction, and deliver both creative and technical outputs to support product launches and investor engagement.
-                        </p>
-                        <p>As part of our three-person founding team, I designed the logo, defined the colour palette, typography, and brand voice, and ensured consistency across all materials — from the website to the investor pitch deck. Together, we delivered a fully responsive, production-ready site and supporting assets in time for the Y Combinator application deadline on 4th August 2025.
-                        </p>
-                        <h3>Contribution:</h3>
-                        <ul>
-                            <li>
-                            <strong>Logo &amp; Branding:</strong> Sketched and refined initial logo concepts through multiple iterations until the final design was approved. Established the colour system, typography, and imagery style for a consistent brand presence across digital and print.
-                            </li>
-                            <li>
-                            <strong>Icons &amp; Imagery:</strong> Created a custom icon set in Illustrator to support the Cloud-as-Context product. Designed and enhanced AI-generated hero imagery in Photoshop to match the brand aesthetic.
-                            </li>
-                            <li>
-                            <strong>Web Design:</strong> Produced responsive Figma mockups for desktop, tablet, and mobile. Imported layouts into Vercel v0, refined the generated code, and integrated it into the Next.js project to speed up prototyping.
-                            </li>
-                            <li>
-                            <strong>Front-End Development:</strong> Built the landing page using React, Next.js, Bun, TypeScript, and Tailwind CSS. Implemented a reusable component library and design system for consistency and scalability.
-                            </li>
-                            <li>
-                            <strong>Workflow &amp; Tooling:</strong> Developed inside a Docker container using VS Code and Cursor. Managed version control with TortoiseGit and maintained a structured CI/CD workflow via GitHub, including Prettier/ESLint checks, Jest/Playwright tests, and conventional commits.
-                            </li>
-                            <li>
-                            <strong>Pitch Deck &amp; Media:</strong> Designed the investor pitch deck in Google Slides for brand alignment and edited both the founder introduction and Cloud-as-Context demo videos in Adobe Premiere Pro as part of the Y Combinator submission.
-                            </li>
-                        </ul>
-                        <h3>Achievements:</h3>
+                        <h2>Achievements:</h2>
                         <p>This project established Declare Cloud&rsquo;s brand identity and online presence, positioning the company as a credible, forward-thinking player in the cloud intelligence space. By combining visual storytelling with strong front-end engineering, I helped move the startup from concept to launch in just a few months.
                         </p>
                         <p>The result was a cohesive, fully branded website and investor presentation, supported by a modern design system — creating a consistent, polished brand experience across all platforms.

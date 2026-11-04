@@ -13,6 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap"
         rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/animate.min.css" media="print"
         onload="this.onload=null;this.removeAttribute('media');">
     <link href="css/agency.min.css" rel="stylesheet">
@@ -65,19 +66,26 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
+                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
                         <h1>Which? Legal</h1>
-                        <p class="case-study-lead">Landing page design support for Which? Legal Services, balancing marketing requirements with UX approval.</p>
-                        <div class="case-study-meta">
-                            <p><strong>Role:</strong> Landing Page Design, Content Updates, UX Liaison</p>
-                            <p><strong>Client:</strong> Which?</p>
+                        <div class="case-study-meta case-study-meta-inline">
+                            <p><strong>Expertise -</strong> Landing Page Design, Content Updates, UX Liaison</p>
+                            <p class="case-study-client"><strong>Client:</strong> Which?</p>
                             <p><strong>Project Date:</strong> 2017</p>
+                        </div>
+                        <div class="case-study-copy case-study-intro">
+                            <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                            <p>Landing page design support for Which? Legal Services, balancing marketing requirements with UX approval.</p>
                         </div>
                     </div>
                 </div>
                 <div class="case-study-image-group">
-                    <h2>Landing Page Design</h2>
-                    <img class="img-responsive case-study-image" src="img/portfolio/which-preview.webp"
-                        alt="Which? Legal landing page design">
+                    <picture>
+                        <source media="(min-width: 481px)" srcset="img/portfolio/which-desktop.webp" width="1272" height="5907">
+                        <source media="(min-width: 321px)" srcset="img/portfolio/which-tablet.webp" width="480" height="6987">
+                        <img class="img-responsive case-study-image" src="img/portfolio/which-mobile.webp"
+                            alt="Full-page Which? Legal landing page design" width="320" height="8903" loading="lazy">
+                    </picture>
                 </div>
             </div>
         </section>
