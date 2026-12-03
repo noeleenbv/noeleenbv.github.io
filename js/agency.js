@@ -26,7 +26,7 @@ $('body').scrollspy({
 
 // Subtle hero background zoom/parallax on scroll
 (function() {
-    var hero = document.querySelector('header');
+    var hero = document.querySelector('body > header');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     if (!hero || reduceMotion.matches) {
@@ -45,6 +45,139 @@ $('body').scrollspy({
 
     updateHeroBackground();
     window.addEventListener('scroll', updateHeroBackground, { passive: true });
+})();
+
+// Ascenta landing-page interactions and restrained scroll reveals.
+(function() {
+    var site = document.querySelector('.asc-site');
+    if (!site) return;
+
+    site.querySelectorAll('.asc-brand-gallery').forEach(function(gallery) {
+        var images = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        var current = 0;
+        gallery.querySelectorAll('button').forEach(function(button) {
+            button.addEventListener('click', function() {
+                images[current].hidden = true;
+                current = (current + (button.classList.contains('asc-brand-gallery-next') ? 1 : -1) + images.length) % images.length;
+                images[current].hidden = false;
+            });
+        });
+    });
+
+    var testimonials = Array.prototype.slice.call(site.querySelectorAll('.asc-testimonial'));
+    var active = 0;
+    site.querySelectorAll('[data-asc-direction]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            testimonials[active].hidden = true;
+            active = (active + Number(button.getAttribute('data-asc-direction')) + testimonials.length) % testimonials.length;
+            testimonials[active].hidden = false;
+        });
+    });
+
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!window.IntersectionObserver || reducedMotion.matches) return;
+
+    var revealItems = site.querySelectorAll(
+        '.asc-hero-inner, .asc-intro-copy, .asc-intro-image-frame, ' +
+        '.asc-services > h2, .asc-service-grid article, .asc-services > .asc-button, ' +
+        '.asc-statement p, .asc-process-image, .asc-process-copy, .asc-process > .asc-button, ' +
+        '.asc-testimonials > h2, .asc-testimonial-row, ' +
+        '.asc-organizations > h2, .asc-organization-grid, ' +
+        '.asc-brand-item, ' +
+        '.asc-p2p-stat-section .asc-p2p-image-frame, .asc-p2p-stat, ' +
+        '.asc-p2p-benefits > h2, .asc-p2p-benefit-list li, .asc-p2p-benefit-image, ' +
+        '.asc-p2p-closing p, .asc-footer-top, .asc-footer-associations'
+    );
+    var fadeItems = site.querySelectorAll(
+        '.asc-brand-item, ' +
+        '.asc-p2p-stat-section .asc-p2p-image-frame, .asc-p2p-stat, ' +
+        '.asc-p2p-benefit-list li, .asc-p2p-benefit-image'
+    );
+    var leftItems = site.querySelectorAll('.asc-p2p-closing p');
+    var delayedItems = site.querySelectorAll(
+        '.asc-intro-image-frame, .asc-service-grid article:nth-child(2), ' +
+        '.asc-service-grid article:nth-child(3), .asc-process-copy, ' +
+        '.asc-testimonial-row, .asc-organization-grid, .asc-brand-item:nth-child(even), ' +
+        '.asc-p2p-stat, .asc-p2p-benefit-list li:nth-child(even), ' +
+        '.asc-p2p-benefit-image, .asc-footer-associations'
+    );
+    revealItems.forEach(function(item) { item.classList.add('asc-reveal'); });
+    fadeItems.forEach(function(item) { item.classList.add('asc-reveal-fade'); });
+    leftItems.forEach(function(item) { item.classList.add('asc-reveal-from-left'); });
+    delayedItems.forEach(function(item) { item.classList.add('asc-reveal-delay'); });
+
+    var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -80px 0px', threshold: 0.01 });
+
+    site.classList.add('asc-motion-ready');
+    revealItems.forEach(function(item) { revealObserver.observe(item); });
+
+    var logoGrid = site.querySelector('.asc-organization-grid');
+    if (!logoGrid) return;
+    var logoSlots = Array.prototype.slice.call(logoGrid.querySelectorAll('.asc-organization-slot'));
+    var logoSets = [
+        [['sierra', 'Sierra Club'], ['medicins', 'Médecins Sans Frontières'], ['ready-refresh', 'ReadyRefresh'], ['ifaw', 'International Fund for Animal Welfare'], ['heifer', 'Heifer International'], ['aspca', 'ASPCA']],
+        [['american-ccbf', 'American Children’s Cancer Benevolence Fund'], ['habitat', 'Habitat for Humanity'], ['dav', 'Disabled American Veterans'], ['un-wfp', 'World Food Programme USA'], ['child-fund', 'ChildFund'], ['no-kid-hungry', 'No Kid Hungry']],
+        [['asdf', 'Autism Spectrum Disorder Foundation'], ['cmt', 'CMT Research Foundation'], ['food-ww', 'Food & Water Watch'], ['ftc', 'Feed the Children'], ['the-nature', 'The Nature Conservancy'], ['uso', 'USO']]
+    ];
+    if (logoSlots.length !== logoSets[0].length) return;
+    function logoPath(name) { return 'img/portfolio/ascenta-site/org-logo-' + name + '.webp'; }
+
+    var logoLayers = logoSlots.map(function(slot, index) {
+        var current = slot.querySelector('img');
+        var next = current.cloneNode(false);
+        next.classList.add('is-hidden');
+        next.loading = 'eager';
+        next.src = logoPath(logoSets[1][index][0]);
+        slot.appendChild(next);
+        return [current, next];
+    });
+    var activeLogoLayer = 0;
+    var activeLogoSet = 0;
+    var logoTimer = null;
+    var logosInView = false;
+
+    function rotateLogos() {
+        var incomingLayer = 1 - activeLogoLayer;
+        if (logoLayers.some(function(pair) { return !pair[incomingLayer].complete || !pair[incomingLayer].naturalWidth; })) return;
+
+        activeLogoSet = (activeLogoSet + 1) % logoSets.length;
+        logoSlots.forEach(function(slot, index) {
+            logoLayers[index][activeLogoLayer].classList.add('is-hidden');
+            logoLayers[index][incomingLayer].classList.remove('is-hidden');
+            slot.setAttribute('aria-label', logoSets[activeLogoSet][index][1]);
+        });
+        activeLogoLayer = incomingLayer;
+
+        window.setTimeout(function() {
+            var followingSet = logoSets[(activeLogoSet + 1) % logoSets.length];
+            logoLayers.forEach(function(pair, index) {
+                pair[1 - activeLogoLayer].src = logoPath(followingSet[index][0]);
+            });
+        }, 700);
+    }
+
+    function syncLogoTimer() {
+        if (logosInView && !document.hidden && !reducedMotion.matches) {
+            if (logoTimer === null) logoTimer = window.setInterval(rotateLogos, 4200);
+        } else if (logoTimer !== null) {
+            window.clearInterval(logoTimer);
+            logoTimer = null;
+        }
+    }
+
+    var logoObserver = new IntersectionObserver(function(entries) {
+        logosInView = entries[0].isIntersecting;
+        syncLogoTimer();
+    }, { threshold: 0.25 });
+    logoObserver.observe(logoGrid);
+    document.addEventListener('visibilitychange', syncLogoTimer);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncLogoTimer);
 })();
 
 // Typewriter line in the hero section

@@ -13,7 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap"
         rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Antic&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/animate.min.css" media="print"
         onload="this.onload=null;this.removeAttribute('media');">
     <link href="css/agency.min.css" rel="stylesheet">
@@ -62,36 +62,103 @@
     <div class="menu-overlay" aria-hidden="true"></div>
 
     <main class="case-study-main">
-        <section class="case-study-hero bg-light-gray">
+        <section class="case-study-hero gen-infinity-hero bg-light-gray">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
                         <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
                         <h1>Gen-Infinity</h1>
                         <div class="case-study-meta case-study-meta-inline">
-                            <p><strong>Expertise -</strong> Landing Page Design, Responsive Design, AI-Assisted Visual Direction</p>
+                            <p>Landing Page Design, Responsive Design, AI Visuals</p>
                             <p class="case-study-client"><strong>Client:</strong> Personal Project</p>
                             <p><strong>Project Date:</strong> 2025</p>
                         </div>
                         <div class="case-study-copy case-study-intro">
                             <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
                             <p>Responsive landing page concept exploring Figma, AI-assisted imagery and modern product storytelling.</p>
+                            <p>This was a personal project I worked on to explore designing in Figma. I set out to create a fictional landing page for a company offering AI-powered solutions for web designers and developers.</p>
+                            <p>I first started with the hero image, which became the foundation for the project&rsquo;s visual direction. The vibrant blend of purple, orange and blue tones inspired the colour palette, giving the page a futuristic yet creative feel.</p>
+                            <p>All text and imagery, including illustrations and profile photos, were generated using AI tools - ChatGPT, Lexica, OpenArt and Canva.</p>
                         </div>
                     </div>
                 </div>
-                <div class="case-study-image-group" id="responsive-screens">
-                    <div class="case-study-preview-link case-study-preview-link-top">
-                        <a class="case-study-back case-study-preview-action" href="gen-infinity-responsive.html"><span>Explore the responsive website</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </section>
+        <section class="gen-infinity-showcase-section bg-light-gray" aria-label="Responsive Gen-Infinity landing page preview">
+            <div class="container">
+                <div class="case-study-image-group preview-side-controls" id="responsive-screens">
+                    <div class="dc-preview-controls" hidden>
+                        <label for="dc-preview-width">Drag to resize</label>
+                        <div class="dc-preview-slider">
+                            <input id="dc-preview-width" type="range" min="320" max="1400" value="1400" step="1" aria-controls="dc-preview" aria-orientation="vertical" list="dc-preview-presets">
+                            <datalist id="dc-preview-presets"><option value="360" label="Mobile"></option><option value="834" label="Tablet"></option><option value="1100" label="Desktop"></option></datalist>
+                            <button type="button" class="dc-preview-preset" data-preview-width="360" aria-controls="dc-preview" aria-pressed="false">Mobile<span>360px</span></button>
+                            <button type="button" class="dc-preview-preset" data-preview-width="834" aria-controls="dc-preview" aria-pressed="false">Tablet<span>834px</span></button>
+                            <button type="button" class="dc-preview-preset" data-preview-width="1100" aria-controls="dc-preview" aria-pressed="false">Desktop<span>1100px</span></button>
+                        </div>
+                        <output for="dc-preview-width" id="dc-preview-size"></output>
+                        <button type="button" class="dc-preview-reset">Full width</button>
                     </div>
-                    <picture>
-                        <source media="(max-width: 360px)" srcset="img/portfolio/gen-infinity-mobile.webp" width="360" height="6474">
-                        <source media="(max-width: 834px)" srcset="img/portfolio/gen-infinity-tablet.webp" width="834" height="6912">
-                        <img class="img-responsive case-study-image" src="img/portfolio/gen-infinity-desktop.webp"
-                            alt="Full-page Gen-Infinity landing page design" width="1440" height="6260" loading="lazy">
-                    </picture>
-                    <div class="case-study-preview-link">
-                        <a class="case-study-back case-study-preview-action" href="gen-infinity-responsive.html"><span>Explore the responsive website</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="dc-preview-stage"><div class="dc-responsive" id="dc-preview">
+                        <div class="gi-site" id="gi-top">
+                            <nav class="gi-header" aria-label="Gen-Infinity navigation">
+                                <a href="#gi-top" aria-label="Gen-Infinity home"><img class="gi-logo-large" src="img/portfolio/gen-infinity-site/desktop-logo-light.svg" alt="Gen-Infinity"><img class="gi-logo-small" src="img/portfolio/gen-infinity-site/mobile-logo.svg" alt=""></a>
+                                <div class="gi-header-actions"><a class="gi-pill gi-pill-blue" href="#gi-plans">Sign up</a><a href="#gi-plans">Login</a></div>
+                                <details class="gi-menu"><summary aria-label="Open Gen-Infinity menu"><span></span><span></span><span></span></summary><div><a href="#gi-features">Features</a><a href="#gi-plans">Plans</a><a href="#gi-testimonials">Testimonials</a></div></details>
+                            </nav>
+                            <section class="gi-hero" aria-labelledby="gi-hero-title">
+                                <div class="gi-hero-copy"><h2 id="gi-hero-title"><span class="gi-title-desktop">Design and develop<br>with AI in mind</span><span class="gi-title-mobile">Design and<br>develop<br>with AI<br>in mind</span></h2><p>Design and develop smarter with AI tools that automate tasks, boost creativity, streamline coding, and ensure accessibility — all while keeping user-centered functionality at the core.</p><a class="gi-pill gi-pill-purple" href="#gi-features">Discover more <span aria-hidden="true">↗</span></a><div class="gi-trust"><span>Trusted by 1,000+ designers and developers</span><div aria-hidden="true"><img src="img/portfolio/gen-infinity-site/desktop-ellipse2562.png" alt=""><img src="img/portfolio/gen-infinity-site/desktop-ellipse2564.png" alt=""><img src="img/portfolio/gen-infinity-site/desktop-ellipse2563.png" alt=""><img src="img/portfolio/gen-infinity-site/desktop-ellipse2565.png" alt=""></div></div></div>
+                            </section>
+                            <div id="gi-features">
+                                <section class="gi-feature"><div class="gi-feature-copy"><h2>Revolutionise your workflow</h2><ul><li>Boost productivity with AI tools for web and app designers, and developers.</li><li>Automate tasks, get smart suggestions, and create stunning results faster.</li><li>Focus on your craft while AI handles the rest.</li></ul></div><div class="gi-art"><img class="gi-art-desktop" src="img/portfolio/gen-infinity-site/workflow-image.png" alt="Hands using a tablet with connected charts and workflow tools" loading="lazy"><img class="gi-art-tablet" src="img/portfolio/gen-infinity-site/workflow-image-tablet.png" alt="Hands using a tablet with connected charts and workflow tools" loading="lazy"></div></section>
+                                <section class="gi-feature gi-feature-reverse"><div class="gi-feature-copy"><h2>Simplify development with AI</h2><ul><li>Streamline coding with AI-powered tools.</li><li>Generate clean code, fix bugs fast, and save hours on repetitive tasks.</li><li>Build better, faster, and smarter.</li></ul></div><div class="gi-art"><img class="gi-art-desktop" src="img/portfolio/gen-infinity-site/development-image.png" alt="Developer working on code at a laptop" loading="lazy"><img class="gi-art-tablet" src="img/portfolio/gen-infinity-site/development-image-tablet.png" alt="Developer working on code at a laptop" loading="lazy"></div></section>
+                                <section class="gi-feature gi-feature-design"><div class="gi-feature-copy"><h2>Smarter design tools for designers</h2><ul><li>Say goodbye to creative blocks. Our AI helps you design, prototype, and refine ideas quickly.</li><li>From wireframes to final layouts, save time and bring your vision to life.</li></ul></div><img class="gi-design-desktop" src="img/portfolio/gen-infinity-site/design-tools-image.png" alt="Design layout open on a desktop monitor" loading="lazy"><img class="gi-design-small" src="img/portfolio/gen-infinity-site/design-tools-image-tablet.png" alt="Design layout open on a desktop monitor" loading="lazy"></section>
+                            </div>
+                            <section class="gi-plans" id="gi-plans"><h2>Choose your plan</h2><p>Whether you want to get organized, keep your personal life on track, or boost workplace productivity, Gen-infinity has the right plan for you.</p><div class="gi-pricing-cards" id="gi-pricing-cards" role="region" aria-label="Pricing plans" tabindex="0">
+                                <article class="gi-card gi-free" id="gi-plan-free"><h3>Free</h3><strong>£0</strong><p>Freelancers, hobbyists, and individuals exploring AI tools for design and development.</p><ul><li>Simplify task management and streamline workflows.</li><li>Access a curated selection of templates for websites, apps, and UI components.</li><li>Explore AI-assisted design and development tools.</li></ul><a class="gi-pill gi-pill-outline" href="#gi-plans">Get started ↗</a></article>
+                                <article class="gi-card gi-pro is-active" id="gi-plan-pro"><h3>Professional</h3><strong>£19.99/month</strong><p>Professionals, creators, and growing teams who need advanced tools for design and development.</p><ul><li>Access advanced AI-powered design and development tools.</li><li>Automate repetitive tasks and work more efficiently.</li><li>Create and refine ideas with smart suggestions.</li><li>Collaborate across design and development.</li><li>Enjoy priority support and updates.</li></ul><a class="gi-pill gi-pill-blue" href="#gi-plans">Get started ↗</a></article>
+                                <article class="gi-card gi-org" id="gi-plan-org"><h3>Organisation</h3><strong>£49.99</strong><p>Large organisations and teams looking to scale AI-powered workflows.</p><ul><li>Everything in Professional.</li><li>Custom workflows for your team.</li><li>Team management and collaboration tools.</li><li>Dedicated support.</li></ul><a class="gi-pill gi-pill-outline" href="#gi-plans">Get started ↗</a></article>
+                            </div><div class="gi-dots gi-carousel-dots gi-plan-dots" role="group" aria-label="Select a pricing plan"><button type="button" aria-label="Show Professional plan" aria-controls="gi-pricing-cards" aria-pressed="true" data-gi-plan="gi-plan-pro"></button><button type="button" aria-label="Show Free plan" aria-controls="gi-pricing-cards" aria-pressed="false" data-gi-plan="gi-plan-free"></button><button type="button" aria-label="Show Organisation plan" aria-controls="gi-pricing-cards" aria-pressed="false" data-gi-plan="gi-plan-org"></button></div></section>
+                            <section class="gi-testimonials" id="gi-testimonials"><h2>What our clients say</h2><div class="gi-quotes" id="gi-quotes" role="region" aria-label="Client testimonials" tabindex="0">
+                                <figure class="gi-quote is-active" id="gi-quote-james"><span aria-hidden="true">“</span><blockquote>The AI coding assistant is incredibly intuitive and has become an essential tool in my workflow. It speeds up development by suggesting clean, optimized code and even helps troubleshoot bugs. It allows me to focus on solving bigger problems rather than getting stuck on repetitive tasks.</blockquote><figcaption><img src="img/portfolio/gen-infinity-site/desktop-avater.png" alt=""><span><strong>James Sipp</strong><small>Front-End Developer at CodeFlow Solutions</small></span></figcaption></figure>
+                                <figure class="gi-quote gi-quote-highlight" id="gi-quote-emily"><span aria-hidden="true">“</span><blockquote>This platform is a dream come true for designers! The AI helps me visualize ideas faster by generating professional-grade layouts and design variations in minutes. It’s like having an extra team member who never runs out of creativity.</blockquote><figcaption><img src="img/portfolio/gen-infinity-site/desktop-avater1.png" alt=""><span><strong>Emily Carter</strong><small>UI/UX Designer at PixelCraft Studio</small></span></figcaption></figure>
+                                <figure class="gi-quote" id="gi-quote-daniel"><span aria-hidden="true">“</span><blockquote>Adopting Gen-infinity's AI platform was one of the best decisions we made as a team. It bridges the gap between design and development, making collaboration effortless.</blockquote><figcaption><img src="img/portfolio/gen-infinity-site/desktop-avater2.png" alt=""><span><strong>Daniel Sparks</strong><small>Head of Development at Innovate Digital Labs</small></span></figcaption></figure>
+                            </div><div class="gi-dots gi-carousel-dots gi-quote-dots" role="group" aria-label="Select a testimonial"><button type="button" aria-label="Show James Sipp testimonial" aria-controls="gi-quotes" aria-pressed="true" data-gi-quote="gi-quote-james"></button><button type="button" aria-label="Show Emily Carter testimonial" aria-controls="gi-quotes" aria-pressed="false" data-gi-quote="gi-quote-emily"></button><button type="button" aria-label="Show Daniel Sparks testimonial" aria-controls="gi-quotes" aria-pressed="false" data-gi-quote="gi-quote-daniel"></button></div></section>
+                            <section class="gi-sponsors"><h2>Our sponsors</h2><div class="gi-sponsor-window"><div class="gi-sponsor-track"><div class="gi-sponsor-set"><img src="img/portfolio/gen-infinity-site/desktop-logo.svg" alt="Sponsor logo"><img src="img/portfolio/gen-infinity-site/desktop-logo1.svg" alt="Sponsor logo"><img src="img/portfolio/gen-infinity-site/desktop-logo2.svg" alt="Sponsor logo"><img src="img/portfolio/gen-infinity-site/desktop-logo3.svg" alt="Sponsor logo"><img src="img/portfolio/gen-infinity-site/desktop-logo4.svg" alt="Sponsor logo"></div><div class="gi-sponsor-set" aria-hidden="true"><img src="img/portfolio/gen-infinity-site/desktop-logo.svg" alt=""><img src="img/portfolio/gen-infinity-site/desktop-logo1.svg" alt=""><img src="img/portfolio/gen-infinity-site/desktop-logo2.svg" alt=""><img src="img/portfolio/gen-infinity-site/desktop-logo3.svg" alt=""><img src="img/portfolio/gen-infinity-site/desktop-logo4.svg" alt=""></div></div></div></section>
+                            <footer class="gi-footer"><div><img src="img/portfolio/gen-infinity-site/desktop-logo-light.svg" alt="Gen-Infinity"><a class="gi-pill gi-pill-blue" href="#gi-top">Try for free</a></div><nav aria-label="Gen-Infinity footer"><div><strong>Product</strong><a href="#gi-features">Features</a><a href="#gi-plans">Pricing</a></div><div><strong>Resources</strong><a href="#gi-features">Blog</a><a href="#gi-testimonials">Testimonials</a></div><div><strong>Company</strong><a href="#gi-top">About us</a><a href="#gi-top">Contact</a></div></nav><p>© Gen-Infinity</p></footer>
+                        </div>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+        <section class="gi-components bg-light-gray" aria-labelledby="gi-components-title">
+            <div class="gi-components-heading"><div class="container"><h2 id="gi-components-title">Design Components</h2></div></div>
+            <div class="container gi-components-inner">
+                <div class="gi-components-group">
+                    <h3>Logo</h3>
+                    <div class="gi-components-logo-grid">
+                        <figure><figcaption>Large</figcaption><div class="gi-components-logo-pair"><img src="img/portfolio/gen-infinity-site/desktop-logo-light.svg" alt="Large white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-large-dark.svg" alt="Large purple Gen-Infinity logo" loading="lazy"></div></figure>
+                        <figure><figcaption>Small</figcaption><div class="gi-components-logo-pair gi-components-logo-pair-small"><img src="img/portfolio/gen-infinity-site/mobile-logo.svg" alt="Small white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-small-dark.svg" alt="Small purple Gen-Infinity logo" loading="lazy"></div></figure>
                     </div>
+                </div>
+                <div class="gi-components-group">
+                    <h3>Typography</h3>
+                    <div class="gi-components-type">
+                        <div class="gi-components-type-example gi-components-antic"><h4>Antic</h4><div class="gi-components-type-details"><div><strong>Heading / h1</strong><p>68px desktop · 60px tablet · 38px mobile</p><p>Line height: auto</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">Design and develop with AI in mind.</p></div>
+                        <div class="gi-components-type-example gi-components-inter"><h4>Inter</h4><div class="gi-components-type-details"><div><strong>Paragraph / p</strong><p>22px desktop · 20px tablet · 18px mobile</p><p>Line height: 34 / 32 / 28px</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">AI tools that support design, development and collaboration.</p></div>
+                    </div>
+                </div>
+                <div class="gi-components-group">
+                    <h3>Colours</h3>
+                    <div class="gi-components-colours"><div><h4>Primary</h4><div class="gi-component-colour"><span style="--swatch:#50a3c1"></span><code>#50A3C1</code></div><div class="gi-component-colour"><span style="--swatch:#593467"></span><code>#593467</code></div><div class="gi-component-colour"><span style="--swatch:#222222"></span><code>#222222</code></div></div><div><h4>Secondary</h4><div class="gi-component-colour"><span style="--swatch:rgba(80,163,193,.8)"></span><code>#50A3C1 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(89,52,103,.8)"></span><code>#593467 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(34,34,34,.8)"></span><code>#222222 · 80%</code></div></div></div>
+                </div>
+                <div class="gi-components-group">
+                    <h3>Buttons</h3>
+                    <div class="gi-components-buttons"><div><h4>With icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-outline">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt=""></span></div></div><div><h4>No icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button</span><span class="gi-component-button gi-button-purple">Button</span><span class="gi-component-button gi-button-purple-muted">Button</span><span class="gi-component-button gi-button-blue">Button</span><span class="gi-component-button gi-button-blue-muted">Button</span><span class="gi-component-button gi-button-outline">Button</span></div></div></div>
+                </div>
+                <div class="gi-components-group gi-components-group-icons">
+                    <h3>Icons</h3>
+                    <div class="gi-components-icons"><div><h4>Large</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-large-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-large-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-light.svg" alt="White right chevron"></div></div><div><h4>Small</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-small-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-light.svg" alt="White right chevron"></div></div></div>
                 </div>
             </div>
         </section>
@@ -99,17 +166,21 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <h3>Description:</h3>
-                        <p>This personal project was created as a way to explore Figma and strengthen my skills in designing responsive layouts across multiple devices. I set out to design a fictional landing page for a company offering AI-powered solutions for web designers and developers, a concept that allowed me to experiment with a modern, tech-driven aesthetic while maintaining clarity and usability.</p>
-                        <p>I began by generating the hero image, which became the foundation for the project&rsquo;s visual direction. The vibrant blend of purple, orange and blue tones inspired the colour palette, giving the page a futuristic yet creative feel.</p>
-                        <p>To simulate a realistic product, I used ChatGPT to generate placeholder copy, including taglines, feature descriptions and testimonials. All imagery, including illustrations and profile photos, was created using AI tools such as <em>Lexica</em>, <em>OpenArt</em> and <em>Canva</em>.</p>
-                        <h3>Achievements:</h3>
-                        <ul>
-                            <li>Gained hands-on experience designing a <strong>fully responsive landing page</strong> in Figma.</li>
-                            <li>Developed a <strong>cohesive visual identity</strong> from a single hero image, including colour palette and typography system.</li>
-                            <li>Improved understanding of <strong>content hierarchy</strong> and information structure for clarity and engagement.</li>
-                            <li>Experimented with <strong>AI-assisted design workflows</strong>, combining ChatGPT for content and AI image tools for visuals.</li>
-                            <li>Strengthened <strong>mockup presentation skills</strong> by creating clean previews for desktop, iPad and mobile screens.</li>
+                        <h2>Achievements <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                        <p>Designing the landing page in Figma gave me practical experience building responsive layouts for desktop, tablet and mobile. Starting with the hero image, I developed a cohesive colour palette and typography system, then refined the content hierarchy so the product story remained clear across screen sizes.</p>
+                        <p>The project also let me test an AI-assisted workflow, combining ChatGPT-generated placeholder copy with AI-created visuals. I presented the finished design in desktop, iPad and mobile mockups, strengthening how I show responsive work in my portfolio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="case-study-content case-study-tools-section" aria-labelledby="gen-infinity-tools-title">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 case-study-copy">
+                        <h2 id="gen-infinity-tools-title">Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                        <ul class="case-study-contribution-list" role="list">
+                            <li><strong>Design:</strong> Figma.</li>
+                            <li><strong>Content &amp; imagery:</strong> ChatGPT, Lexica, OpenArt and Canva.</li>
                         </ul>
                     </div>
                 </div>
