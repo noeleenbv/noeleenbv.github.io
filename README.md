@@ -7,7 +7,14 @@ This is my personal portfolio site, created to present my skills, experience, an
 
 ## 🔗 Live Demo  
 [Visit the live site](https://noeleenbv.github.io)  
-![Screenshot of website](./img/portfolio-screenshot.jpg) <!-- optional image -->
+
+## Site styles
+
+Edit `css/global.css` for shared tokens, navigation and footer; `css/home.css` for the homepage; `css/projects.css` for case studies; and `css/previews.css` for client website previews. Run `npm run minify:css` to regenerate the four `.min.css` files used by the pages. Start a new case study from `project-template.html` and reuse its shared components.
+
+## Images
+
+Original imagery is kept in the adjacent private `original-assets` folder and is not part of the published site. Run `python scripts/archive-original-assets.py` before removing originals. Preview WebP candidates with `./scripts/convert-portfolio-images.ps1 -ReferencedOnly`; add `-Apply` to convert them after reviewing the dry run. The script keeps existing WebP files untouched and uses quality 90 by default. Validate paths with `python scripts/validate-site.py`. See [the refactor and image report](docs/refactor-report.md) for the audit and conversion details.
 
 ## 🛠️ Tech Stack  
 
@@ -25,16 +32,14 @@ This is my personal portfolio site, created to present my skills, experience, an
   - [smoothscroll.js](https://github.com/iamdustan/smoothscroll) – Adds smooth scrolling behavior for anchor links  
 
 - **Build Tools / Packages:**  
-  - [clean-css](https://github.com/jakubpawlowicz/clean-css) – CSS minifier  
-  - [PurgeCSS](https://purgecss.com/) – Removes unused CSS to reduce file size  
-  - [Autoprefixer](https://github.com/postcss/autoprefixer) – Adds vendor prefixes to CSS for better browser support  
+  - PostCSS, Autoprefixer and CSSNano – prefix and minify the four source stylesheets
 
 ## 🌟 Features
 
 - **Responsive Design** – Optimized for all screen sizes  
 - **Scroll Animations** – Smooth transitions using AOS (Animate On Scroll)  
 - **SVG Fallbacks** – Ensures compatibility for older browsers with SVGeezy  
-- **Performance Optimizations** – Minified and purged CSS, autoprefixed for cross-browser support  
+- **Performance Optimizations** – Page-scoped minified CSS, optimised images and lazy loading where appropriate
 - **Project Showcase** – Highlights real-world work including branding, UI/UX, and microsites for major brands  
 - **About Me Section** – Brief personal intro with career background  
 - **Skills Overview** – Summary of tools and technologies used (Figma, Photoshop, HTML/CSS/JS, etc.)  

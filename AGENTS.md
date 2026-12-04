@@ -33,8 +33,11 @@ Important files currently include:
 - `ascenta.html` — Ascenta case study
 - `declare-cloud.html` — Declare Cloud case study
 - `ocado-brandshops.html` — Ocado Brandshops case study
-- `css/agency.css` — main editable site CSS
-- `css/agency.min.css` — generated/minified CSS used by the site
+- `css/global.css` — shared tokens, typography, navigation, footer and utilities
+- `css/home.css` — homepage layout and interactions
+- `css/projects.css` — shared case-study components and responsive layout
+- `css/previews.css` — scoped client previews and interactive showcases
+- matching `css/*.min.css` files — generated CSS used by the site
 - `js/agency.js` — main editable custom JavaScript
 - `js/agency.min.js` — generated/minified JavaScript used by the site
 - `img/portfolio/` — portfolio and case-study imagery
@@ -49,19 +52,13 @@ Do not introduce a framework such as React, Vue, Next.js or similar unless expli
 
 ### CSS
 
-Make design and CSS changes in:
+Edit the four unminified source stylesheets according to their scope. Load vendor CSS first, then global, then home or projects, then previews only for pages that use it. Keep client preview rules scoped to their preview components. Shared portfolio typography, colour and spacing tokens live in `css/global.css`; reuse those tokens and the existing project classes instead of page-specific overrides. Check all affected pages when changing a shared component. Update `project-template.html` when a reusable project component is introduced.
 
-`css/agency.css`
-
-Do not manually edit:
-
-`css/agency.min.css`
-
-After changing `css/agency.css`, regenerate the minified CSS using:
+Do not manually edit generated `*.min.css` files. After changing a source stylesheet, regenerate all minified CSS using:
 
 `npm run minify:css`
 
-Treat `agency.min.css` as generated output.
+Treat the four minified stylesheets as generated output.
 
 ### JavaScript
 
@@ -341,6 +338,8 @@ Describe what was actually designed, built, changed or improved.
 
 Case studies should clearly belong to the same portfolio without becoming identical templates.
 
+Use `project-template.html` as the structural reference for common metadata, overview, role, contribution, achievements, tools, imagery and next-project navigation. Equivalent headings should use the same hierarchy and shared classes. Preserve project-specific image composition and client branding where appropriate.
+
 Reuse established elements such as:
 
 - typography
@@ -391,7 +390,9 @@ When choosing between additional explanatory UI and allowing a strong image to s
 
 ## Images and optimisation
 
-Prefer WebP for portfolio images where practical.
+Prefer WebP for suitable raster delivery images. Use quality 90 by default and lossless WebP where fine detail requires it. Convert from the highest-quality original; never recompress an existing WebP. Preserve dimensions, aspect ratio, transparency and visible quality. Retain SVG artwork as SVG: do not rasterise, simplify, or optimise vectors without explicit instruction.
+
+Originals belong in the adjacent private `original-assets` archive, outside this GitHub Pages repository. Copy and verify originals by hash before removing them from `img/`; never overwrite or permanently delete original imagery. The website must not depend on the archive. Run `scripts/archive-original-assets.py` and use the dry-run `scripts/convert-portfolio-images.ps1 -ReferencedOnly` before conversion; pass `-Apply` to convert. Check for superseded assets, confirm image quality, and verify every reference after changing images. Keep only assets required to serve the website in `img/`, retaining uncertain assets for review.
 
 Before adding or replacing an image, consider:
 
@@ -732,7 +733,7 @@ Before considering work complete:
 5. Check mobile behaviour.
 6. Check that neighbouring sections have not been unintentionally affected.
 7. Check accessibility implications.
-8. Regenerate `css/agency.min.css` if `css/agency.css` was changed.
+8. Run `npm run minify:css` after changing any source stylesheet.
 9. Do not manually edit generated output.
 10. Check that image paths and links are valid.
 11. Summarise which files were changed and why.

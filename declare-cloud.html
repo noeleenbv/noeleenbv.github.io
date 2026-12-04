@@ -8,15 +8,13 @@
     <meta name="author" content="Noeleen Sisson">
 
     <title>Declare Cloud | Noeleen Sisson Portfolio</title>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/animate.min.css" media="print"
         onload="this.onload=null;this.removeAttribute('media');">
-    <link href="css/agency.min.css" rel="stylesheet">
+    <link href="css/global.min.css" rel="stylesheet">
+    <link href="css/projects.min.css" rel="stylesheet">
+    <link href="css/previews.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" href="img/favicon.ico">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
@@ -73,8 +71,8 @@
                             <p class="case-study-client"><strong>Client:</strong> Declare Cloud</p>
                             <p><strong>Project Date:</strong> 2025</p>
                         </div>
-                        <div class="case-study-copy declare-description declare-intro">
-                            <h2>Project overview <i class="fa fa-arrow-right declare-role-arrow" aria-hidden="true"></i></h2>
+                        <div class="case-study-copy case-study-intro">
+                            <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
                             <p>As a founding team member at the startup Declare Cloud, I helped build the company&rsquo;s visual identity and online presence from the ground up. Through its core platform, <em>Cloud-as-Context</em>, Declare Cloud aims to make cloud infrastructure more intelligent and contextual.
                             </p>
                             <p>I contributed to brand design, web design, and front-end development, creating a cohesive, modern identity that reflected the product&rsquo;s innovation while building trust with investors and early users.
@@ -273,12 +271,16 @@
                 </div>
             </div>
         </section>
-        <section class="case-study-content declare-description">
+
+        <section class="case-study-content case-study-copy">
             <div class="container">
-                <div class="row declare-contribution">
-                    <div class="col-md-12 case-study-copy declare-description">
+
+                <!-- ----------------------------- MY CONTRIBUTION ----------------------------- -->
+
+                <div class="row case-study-contribution">
+                    <div class="col-md-12 case-study-copy">
                         <h2>My contribution <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                        <ul class="declare-contribution-list" role="list">
+                        <ul class="case-study-contribution-list" role="list">
                             <li>
                                 <strong>Logo &amp; Branding:</strong> Sketched and refined initial logo concepts through multiple iterations until the final design was approved. Established the colour system, typography, and imagery style for a consistent brand presence across digital and print.
                             </li>
@@ -300,6 +302,9 @@
                         </ul>
                     </div>
                 </div>
+
+                <!-- ----------------------------- ACHIEVEMENTS ----------------------------- -->
+
                 <div class="row">
                     <div class="col-md-12">
                         <h2>Achievements <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
@@ -309,18 +314,23 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- ----------------------------- SKOOLS & TOOLS ----------------------------- -->
+
                 <div class="row">
-                    <section class="col-md-12 case-study-copy declare-description declare-tools" aria-labelledby="declare-tools-title">
-                        <h2 id="declare-tools-title">Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                        <ul class="declare-contribution-list" role="list">
+                    <section class="col-md-12 case-study-copy case-study-tools-section" aria-labelledby="case-study-tools-section-title">
+                        <h2 id="case-study-tools-section-title">Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                        <ul class="case-study-contribution-list" role="list">
                             <li><strong>Design &amp; media:</strong> Figma, Adobe Illustrator, Adobe Photoshop, Google Slides and Adobe Premiere Pro.</li>
                             <li><strong>Build &amp; prototyping:</strong> Vercel v0, React, Next.js, TypeScript, Tailwind CSS and Bun.</li>
                             <li><strong>Development &amp; QA:</strong> VS Code, Cursor, Docker, GitHub, TortoiseGit, Prettier, ESLint, Jest and Playwright.</li>
                         </ul>
                     </section>
                 </div>
+
             </div>
         </section>
+
         <section class="case-study-next">
             <div class="container">
                 <div class="case-study-next-nav">

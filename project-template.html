@@ -7,11 +7,10 @@
     <meta name="description" content="Project case study template for Noeleen Sisson's portfolio">
     <meta name="author" content="Noeleen Sisson">
     <title>Project Title | Noeleen Sisson Portfolio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Roboto+Slab:wght@100;300;400;700&display=swap" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="css/agency.min.css" rel="stylesheet">
+    <link href="css/global.min.css" rel="stylesheet">
+    <link href="css/projects.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" href="img/favicon.ico">
 </head>
@@ -62,19 +61,42 @@
                     <div class="col-md-12">
                         <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
                         <h1>Project Title</h1>
+                        <div class="case-study-meta case-study-meta-inline case-study-meta-natural-order">
+                            <p><strong>Expertise:</strong> Design and development</p>
+                            <p class="case-study-client"><strong>Client:</strong> Client name</p>
+                            <p><strong>Agency:</strong> Agency name</p>
+                            <p><strong>Project Date:</strong> 2026</p>
+                        </div>
                         <div class="case-study-copy case-study-intro">
                             <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
                             <p>Introduce the project, who it was for, and the problem it needed to solve. Keep the context clear enough for someone seeing the work for the first time.</p>
                             <p>Describe the main objective and the outcome the work was intended to support. Add only the details that help explain the design decisions shown below.</p>
+                            <!-- Optional: include My Role when the distinction from My Contribution helps explain the work. -->
+                            <h2>My role <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                            <p>Explain your responsibility, collaborators and the scope you owned. Keep this to a few lines.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="project-template-showcase bg-light-gray">
+        <!-- Single full-width showcase. Use a project-specific composition if the work calls for it. -->
+        <section class="case-study-showcase bg-light-gray">
             <img src="img/portfolio/project-template-placeholder.svg" alt="Placeholder for project imagery" width="1600" height="900">
         </section>
+
+        <!-- Optional image gallery. Duplicate or remove figures to suit the project. -->
+        <section class="case-study-content">
+            <div class="container">
+                <div class="case-study-image-grid">
+                    <figure><img class="case-study-image" src="img/portfolio/project-template-placeholder.svg" alt="Placeholder for a project detail" width="1600" height="900" loading="lazy"><figcaption class="case-study-image-caption">Describe this project detail.</figcaption></figure>
+                    <figure><img class="case-study-image" src="img/portfolio/project-template-placeholder.svg" alt="Placeholder for another project detail" width="1600" height="900" loading="lazy"><figcaption class="case-study-image-caption">Describe the second detail.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Optional interactive website preview: reuse the controls and scoped preview classes from
+             ascenta.html, declare-cloud.html or gen-infinity.html and load previews.min.css. -->
 
         <section class="case-study-content">
             <div class="container">
@@ -96,13 +118,21 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12 case-study-copy project-template-tools">
+                    <div class="col-md-12 case-study-copy">
                         <h2>Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
                         <ul class="case-study-contribution-list">
                             <li><strong>Design:</strong> List the tools used to create the visual work.</li>
                             <li><strong>Build &amp; testing:</strong> List the tools used to produce and check the final result.</li>
                         </ul>
                     </div>
+                </div>
+            </div>
+        </section>
+        <section class="case-study-next">
+            <div class="container">
+                <div class="case-study-next-nav">
+                    <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                    <a class="case-study-next-link" href="ascenta.html"><span>Next project</span><strong>Ascenta</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>

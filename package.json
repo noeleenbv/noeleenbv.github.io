@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "minify:css": "postcss css/agency.css -o css/agency.min.css"
+    "minify:css": "postcss css/global.css -o css/global.min.css && postcss css/home.css -o css/home.min.css && postcss css/projects.css -o css/projects.min.css && postcss css/previews.css -o css/previews.min.css"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
