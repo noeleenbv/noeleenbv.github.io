@@ -1,0 +1,299 @@
+{
+  "ascenta.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "My contributions",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "declare-cloud.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "My contribution",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-copy"
+      },
+      {
+        "heading": "Achievements",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content case-study-copy"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "section",
+        "parent_classes": "col-md-12 case-study-copy case-study-tools-section",
+        "outer": "case-study-content case-study-copy"
+      }
+    ],
+    "outer_sections": 1
+  },
+  "gen-infinity.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "Achievements",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "lovefetti.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "What I did",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements:",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "ocado-brandshops.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "What I did",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements:",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "ocado-campaign-banners.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "What I did",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "ocado-christmas-shop.html": {
+    "intro": [
+      {
+        "heading": "Project description",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      },
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "What I did",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements:",
+        "parent": "div",
+        "parent_classes": "col-md-12",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "ocado-email-design.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "What I did",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "winetourism.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      },
+      {
+        "heading": "My role",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "My Contribution",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content case-study-tools-section"
+      }
+    ],
+    "outer_sections": 2
+  },
+  "project-template.html": {
+    "intro": [
+      {
+        "heading": "Project overview",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      },
+      {
+        "heading": "My role",
+        "parent": "div",
+        "parent_classes": "case-study-copy case-study-intro"
+      }
+    ],
+    "written_content": [
+      {
+        "heading": "My contribution",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Achievements",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      },
+      {
+        "heading": "Software & Tools",
+        "parent": "div",
+        "parent_classes": "col-md-12 case-study-copy",
+        "outer": "case-study-content"
+      }
+    ],
+    "outer_sections": 1
+  }
+}

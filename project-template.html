@@ -61,19 +61,28 @@
                     <div class="col-md-12">
                         <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
                         <h1>Project Title</h1>
-                        <div class="case-study-meta case-study-meta-inline case-study-meta-natural-order">
-                            <p><strong>Expertise:</strong> Design and development</p>
-                            <p class="case-study-client"><strong>Client:</strong> Client name</p>
-                            <p><strong>Agency:</strong> Agency name</p>
-                            <p><strong>Project Date:</strong> 2026</p>
+                        <div class="case-study-meta case-study-meta-inline">
+                            <p class="case-study-meta-item"><strong>Expertise:</strong> Design and development</p>
+                            <p class="case-study-meta-item"><strong>Client:</strong> Client name</p>
+                            <p class="case-study-meta-item"><strong>Agency:</strong> Agency name</p>
+                            <p class="case-study-meta-item"><strong>Project date:</strong> 2026</p>
                         </div>
-                        <div class="case-study-copy case-study-intro">
-                            <h2>Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                            <p>Introduce the project, who it was for, and the problem it needed to solve. Keep the context clear enough for someone seeing the work for the first time.</p>
-                            <p>Describe the main objective and the outcome the work was intended to support. Add only the details that help explain the design decisions shown below.</p>
-                            <!-- Optional: include My Role when the distinction from My Contribution helps explain the work. -->
-                            <h2>My role <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                            <p>Explain your responsibility, collaborators and the scope you owned. Keep this to a few lines.</p>
+                        <div class="case-study-stack case-study-intro">
+                            <section class="case-study-block" aria-labelledby="project-template-overview-title">
+                                <h2 id="project-template-overview-title">Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                                <div class="case-study-block-body">
+                                    <p>Introduce the project, who it was for, and the problem it needed to solve. Keep the context clear enough for someone seeing the work for the first time.</p>
+                                    <p>Describe the main objective and the outcome the work was intended to support. Add only the details that help explain the design decisions shown below.</p>
+                                </div>
+                            </section>
+
+                            <!-- Optional: remove this entire block when the role needs no separate explanation. -->
+                            <section class="case-study-block" aria-labelledby="project-template-role-title">
+                                <h2 id="project-template-role-title">My role <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                                <div class="case-study-block-body">
+                                    <p>Explain your responsibility, collaborators and the scope you owned. Keep this to a few lines.</p>
+                                </div>
+                            </section>
                         </div>
                     </div>
                 </div>
@@ -86,7 +95,7 @@
         </section>
 
         <!-- Optional image gallery. Duplicate or remove figures to suit the project. -->
-        <section class="case-study-content">
+        <section class="case-study-gallery">
             <div class="container">
                 <div class="case-study-image-grid">
                     <figure><img class="case-study-image" src="img/portfolio/project-template-placeholder.svg" alt="Placeholder for a project detail" width="1600" height="900" loading="lazy"><figcaption class="case-study-image-caption">Describe this project detail.</figcaption></figure>
@@ -98,41 +107,47 @@
         <!-- Optional interactive website preview: reuse the controls and scoped preview classes from
              ascenta.html, declare-cloud.html or gen-infinity.html and load previews.min.css. -->
 
-        <section class="case-study-content">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 case-study-copy">
-                        <h2>My contribution <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                        <ul class="case-study-contribution-list">
+        <!-- Standard written blocks: keep this stack and block hierarchy; omit unneeded blocks. -->
+        <div class="case-study-content">
+            <div class="container case-study-stack">
+                <!-- Optional: omit My contribution when the project has no separate contribution account. -->
+                <section class="case-study-block" aria-labelledby="project-template-contribution-title">
+                    <h2 id="project-template-contribution-title">My contribution <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                    <div class="case-study-block-body">
+                        <ul class="case-study-contribution-list" role="list">
                             <li><strong>Research:</strong> Summarise the key information gathered before starting the design work and explain how it shaped the direction.</li>
                             <li><strong>Design:</strong> Describe the layouts, visuals, or interactions created for the project in a few specific sentences.</li>
                             <li><strong>Delivery:</strong> Note the final assets, implementation, or handover work completed for the client or team.</li>
                         </ul>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12 case-study-copy">
-                        <h2>Achievements <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                </section>
+
+                <!-- Optional: omit Achievements when there is no outcome to report. -->
+                <section class="case-study-block" aria-labelledby="project-template-achievements-title">
+                    <h2 id="project-template-achievements-title">Achievements <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                    <div class="case-study-block-body">
                         <p>Describe the clearest result of the project and how the final work met its objective. Include a measurable outcome if one is available.</p>
                         <p>Add a second short point about what changed for the audience, client, or team after the project was delivered.</p>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12 case-study-copy">
-                        <h2>Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
-                        <ul class="case-study-contribution-list">
+                </section>
+
+                <!-- Optional: omit Software & Tools if it adds no useful context. -->
+                <section class="case-study-block" aria-labelledby="project-template-tools-title">
+                    <h2 id="project-template-tools-title">Software &amp; Tools <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+                    <div class="case-study-block-body">
+                        <ul class="case-study-contribution-list" role="list">
                             <li><strong>Design:</strong> List the tools used to create the visual work.</li>
                             <li><strong>Build &amp; testing:</strong> List the tools used to produce and check the final result.</li>
                         </ul>
                     </div>
-                </div>
+                </section>
             </div>
-        </section>
+        </div>
         <section class="case-study-next">
             <div class="container">
                 <div class="case-study-next-nav">
                     <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
-                    <a class="case-study-next-link" href="ascenta.html"><span>Next project</span><strong>Ascenta</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
+                    <a class="case-study-next-link" href="ascenta.html"><strong>Ascenta</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>

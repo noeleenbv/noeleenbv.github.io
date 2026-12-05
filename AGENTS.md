@@ -155,6 +155,8 @@ The current portfolio typography system uses:
 - `Montserrat` for navigation, buttons, labels, muted subheadings and supporting UI text
 - `Roboto Slab` for body copy and longer readable text
 
+Project pages use `--font-display` (Geist) for standard h2 headings, `--font-project-copy` (Roboto Slab) for every standard paragraph and list item, and `--font-meta` (Montserrat) for project metadata. Set these on the shared components rather than inheriting typography from the hero, Bootstrap columns or contribution rows. Client website previews and brand specimens keep their own typography.
+
 Do not reintroduce additional fonts unless there is a clear design reason and the user approves the change.
 
 Prefer:
@@ -339,6 +341,21 @@ Describe what was actually designed, built, changed or improved.
 Case studies should clearly belong to the same portfolio without becoming identical templates.
 
 Use `project-template.html` as the structural reference for common metadata, overview, role, contribution, achievements, tools, imagery and next-project navigation. Equivalent headings should use the same hierarchy and shared classes. Preserve project-specific image composition and client branding where appropriate.
+
+Equivalent written project content must use the same HTML structure, not merely the same stylesheet. `project-template.html` is the canonical structural reference. The hero introduction uses `div.case-study-stack.case-study-intro`; the main written area uses `div.case-study-content > div.container.case-study-stack`. Each stack directly contains semantic blocks:
+
+```html
+<section class="case-study-block" aria-labelledby="project-contribution-title">
+    <h2 id="project-contribution-title">My contribution <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
+    <div class="case-study-block-body">
+        <p>Project copy.</p>
+    </div>
+</section>
+```
+
+Use this block for overview, role, contribution, achievements and tools. Omit optional blocks without adding spacer markup. Centralise vertical spacing through the shared `--space-project-*` tokens and `.case-study-stack` gap. Bootstrap rows are for genuine columns, imagery and previews, not arbitrary spacing between written blocks. Do not add page-specific typography or spacing overrides for standard content. Project imagery, galleries, brand showcases and client website previews may retain their own compositions.
+
+After modifying a project page or shared project component, run `npm run validate:projects`, `python scripts/validate-site.py`, and the relevant browser checks. `npm run qa:pages` uses a local Chrome DevTools instance on port 9222. `npm run qa:firefox` uses an isolated Firefox WebDriver BiDi instance on port 9226 and checks page structure, rendered spacing, screenshots and key interactions. Both browser checks measure every written block at the documented widths and save results in the system temp folder. Compare every equivalent block, including Contribution, Achievements and Software & Tools below the fold. Checking only the first heading or paragraph is insufficient. A project page is not complete until structural and visual consistency are verified; if browser access is unavailable, report that limitation explicitly.
 
 Reuse established elements such as:
 
@@ -718,6 +735,8 @@ For visual changes, consider:
 
 If the result cannot be visually verified in the current environment, explicitly mention that browser/visual verification is still required.
 
+For project pages, inspect or capture the written sections below the fold as well as the first viewport. Compare equivalent headings, paragraphs, lists, rendered section gaps and alignment at desktop, tablet and mobile widths.
+
 Do not claim a design looks correct solely because the HTML and CSS are valid.
 
 ---
@@ -738,6 +757,7 @@ Before considering work complete:
 10. Check that image paths and links are valid.
 11. Summarise which files were changed and why.
 12. Mention anything that still needs visual verification in a browser.
+13. Run `npm run validate:projects` when project pages or shared written-content components change.
 
 Do not commit or push changes unless explicitly requested.
 

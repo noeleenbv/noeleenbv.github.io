@@ -1,5 +1,7 @@
 # Portfolio refactor and image report
 
+This is the historical report for the earlier CSS and image refactor. The subsequent written-content structure correction is documented in [project-structure-report.md](project-structure-report.md). The browser checks described below sampled only the first matching project heading and paragraph and captured the first viewport; they did not establish consistency across every written block.
+
 ## Website and CSS
 
 - The site remains static HTML, CSS and JavaScript on GitHub Pages. Vendor libraries are unchanged.

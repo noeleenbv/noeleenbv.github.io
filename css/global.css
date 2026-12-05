@@ -4,7 +4,8 @@
     --font-display: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-interface: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-body: "Roboto Slab", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --font-meta: "Inter", Arial, sans-serif;
+    --font-meta: var(--font-interface);
+    --font-project-copy: var(--font-body);
     --color-text: #444;
     --color-heading: #222;
     --color-muted: #888;
@@ -17,9 +18,15 @@
     --line-height-body: 1.5;
     --line-height-project-copy: 1.75;
     --space-paragraph: 20px;
-    --space-project-section: 70px;
-    --space-project-heading: 14px;
-    --space-project-heading-top: 30px;
+    --space-project-outer: 70px;
+    --space-project-block: 48px;
+    --space-project-heading-body: 14px;
+    --space-project-paragraph: 20px;
+    --space-project-list-item: 18px;
+    --space-project-list-indent: 24px;
+    --space-project-showcase: 70px;
+    --space-project-intro-showcase: 22px;
+    --space-project-next: 42px;
     --width-content: 1400px;
 }
 

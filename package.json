@@ -1,6 +1,11 @@
 {
   "scripts": {
-    "minify:css": "postcss css/global.css -o css/global.min.css && postcss css/home.css -o css/home.min.css && postcss css/projects.css -o css/projects.min.css && postcss css/previews.css -o css/previews.min.css"
+    "minify:css": "postcss css/global.css -o css/global.min.css && postcss css/home.css -o css/home.min.css && postcss css/projects.css -o css/projects.min.css && postcss css/previews.css -o css/previews.min.css",
+    "validate:projects": "python scripts/validate-project-structure.py",
+    "qa:pages": "node scripts/qa-pages.cjs",
+    "qa:firefox:pages": "node scripts/qa-firefox.cjs",
+    "qa:firefox:interactions": "node scripts/qa-interactions-firefox.cjs",
+    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
