@@ -1,0 +1,112 @@
+[
+  {
+    "id": "winetourism",
+    "title": "Winetourism",
+    "url": "winetourism.html",
+    "thumbnail": "img/portfolio/winetourism-thumbnail-preview.png",
+    "thumbnailAlt": "Winetourism case study preview",
+    "expertise": "Website optimisation",
+    "category": "Website Optimisation",
+    "next": "ascenta.html",
+    "published": true,
+    "homepage": { "section": "featured", "title": "Winetourism" }
+  },
+  {
+    "id": "ascenta",
+    "title": "Ascenta Website",
+    "url": "ascenta.html",
+    "thumbnail": "img/portfolio/ascenta-thumbnail-preview.webp",
+    "thumbnailAlt": "Ascenta case study preview",
+    "expertise": "Web Design, WordPress Development",
+    "category": "Design and Optimisation",
+    "next": "declare-cloud.html",
+    "published": true,
+    "homepage": { "section": "featured", "title": "Ascenta" },
+    "previews": ["ascenta-brand-adherence.html", "ascenta-p2p-texting.html"]
+  },
+  {
+    "id": "declare-cloud",
+    "title": "Declare Cloud",
+    "url": "declare-cloud.html",
+    "thumbnail": "img/portfolio/declare-cloud-thumbnail-preview.webp",
+    "thumbnailAlt": "Declare Cloud - Branding, Web Design & Development",
+    "expertise": "Brand Design, Web Design, Front-End Development",
+    "category": "Branding, Web Design & Development",
+    "next": "ocado-brandshops.html",
+    "published": true,
+    "homepage": { "section": "featured", "title": "Declare Cloud" },
+    "previews": ["declare-cloud-responsive.html"]
+  },
+  {
+    "id": "lovefetti",
+    "title": "Lovefetti",
+    "url": "lovefetti.html",
+    "thumbnail": "img/portfolio/lovefetti-thumbnail-preview.webp",
+    "thumbnailAlt": "Lovefetti product design",
+    "expertise": "Brand Design, Packaging Design, Product Photography, Image Editing",
+    "category": "Product Branding & Design",
+    "next": "winetourism.html",
+    "published": true,
+    "homepage": { "section": "featured", "title": "Lovefetti", "imageClass": "featured-thumbnail-contain" }
+  },
+  {
+    "id": "gen-infinity",
+    "title": "Gen-Infinity",
+    "url": "gen-infinity.html",
+    "thumbnail": "img/portfolio/design&develop-thumbnail-preview.webp",
+    "thumbnailAlt": "Gen-Infinity landing page design",
+    "expertise": "Landing Page Design, Responsive Design, AI Visuals",
+    "category": "Website Landing Page Design",
+    "next": "lovefetti.html",
+    "published": true,
+    "homepage": { "section": "earlier", "title": "Gen-Infinity" }
+  },
+  {
+    "id": "ocado-brandshops",
+    "title": "Ocado Brandshops",
+    "url": "ocado-brandshops.html",
+    "thumbnail": "img/portfolio/ocado-thumbnail-preview.webp",
+    "thumbnailAlt": "Ocado Brandshops - microsite design and development",
+    "expertise": "Visual Design, Front-End Development, QA",
+    "category": "Microsite Design & Development",
+    "next": "ocado-email-design.html",
+    "published": true,
+    "homepage": { "section": "earlier", "title": "Ocado — Brandshops", "imageClass": "ocado-brandshops-thumbnail" }
+  },
+  {
+    "id": "ocado-email-design",
+    "title": "Ocado Email Design",
+    "url": "ocado-email-design.html",
+    "thumbnail": "img/portfolio/ocado-email-thumbnail-preview.webp",
+    "thumbnailAlt": "Ocado email design",
+    "expertise": "Digital Design, Email Design and Build, Landing Page Design",
+    "category": "Email Design",
+    "next": "ocado-campaign-banners.html",
+    "published": true,
+    "homepage": { "section": "earlier", "title": "Ocado" }
+  },
+  {
+    "id": "ocado-campaign-banners",
+    "title": "Ocado Campaign Banners",
+    "url": "ocado-campaign-banners.html",
+    "thumbnail": "img/portfolio/ocado-banners-thumbnail-preview.webp",
+    "thumbnailAlt": "Banner design",
+    "expertise": "Digital Design, Campaign Design, Asset Production",
+    "category": "Campaign Banners",
+    "next": "ocado-christmas-shop.html",
+    "published": true,
+    "homepage": { "section": "earlier", "title": "Ocado", "imageWidth": 900, "imageHeight": 600, "captionMuted": false }
+  },
+  {
+    "id": "ocado-christmas-shop",
+    "title": "Ocado Christmas Shop",
+    "url": "ocado-christmas-shop.html",
+    "thumbnail": "img/portfolio/ocado-christmas-thumbnail-preview.webp",
+    "thumbnailAlt": "Ocado landing page & icon design",
+    "expertise": "Visual Design, Icon Design, Campaign Asset Production",
+    "category": "Microsite Design",
+    "next": "gen-infinity.html",
+    "published": true,
+    "homepage": { "section": "earlier", "title": "Ocado", "imageWidth": 900, "imageHeight": 600, "captionMuted": false }
+  }
+]

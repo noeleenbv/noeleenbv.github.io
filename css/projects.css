@@ -76,6 +76,35 @@
     transform: translateX(-4px);
 }
 
+.case-study-top-nav {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    margin: -10px -14px 64px;
+}
+
+.case-study-top-nav .case-study-back {
+    margin: 0;
+}
+
+.case-study-top-next::after {
+    left: 14px;
+    right: 36px;
+    transform-origin: right center;
+    width: auto;
+}
+
+.case-study-top-next i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+.case-study-top-next:hover i,
+.case-study-top-next:focus i {
+    transform: translateX(4px);
+}
+
 .case-study-kicker {
     color: #888;
     font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -119,15 +148,23 @@
     align-items: baseline;
     flex-wrap: wrap;
     gap: 12px 24px;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-project-meta-divider);
 }
 
 .case-study-meta-inline .case-study-meta-item { margin: 0; min-width: 0; }
+
+.case-study-intro-divider {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+    margin: 0 0 var(--space-project-meta-divider);
+    width: 100%;
+}
 
 /* ----------------------------- SCREENS 1199px AND BELOW SMALL DESKTOP / TABLET / MOBILE ----------------------------- */
 
 @media (max-width: 1199px) {
     .case-study-meta-inline { flex-direction: column; align-items: stretch; gap: 12px; }
+    .case-study-page { --space-project-intro-showcase: 40px; }
 }
 
 .case-study-image {
@@ -136,7 +173,7 @@
 }
 
 .winetourism-showcase {
-    padding: 0 clamp(12px, 2vw, 32px) clamp(20px, 3vw, 48px);
+    padding: 0 clamp(12px, 2vw, 32px);
 }
 
 .winetourism-showcase picture {
@@ -148,7 +185,9 @@
 }
 
 .case-study-showcase { padding-bottom: var(--space-project-showcase); }
-.case-study-gallery { background: var(--color-surface); padding: var(--space-project-showcase) 0; }
+.case-study-gallery { background: var(--color-surface); padding: var(--space-project-showcase) 0 0; }
+.case-study-page .case-study-hero + .case-study-showcase-outer { padding-top: 0; }
+.case-study-page .case-study-showcase-end { padding-bottom: var(--space-project-showcase-end); }
 .case-study-showcase img { display: block; height: auto; width: 100%; }
 .case-study-image-grid figure { min-width: 0; margin: 0; }
 .case-study-image-grid figure .case-study-image { height: auto; }
@@ -171,7 +210,7 @@
     }
 
     .winetourism-showcase img {
-        max-width: none;
+        max-width: 3840px;
     }
 }
 
@@ -375,8 +414,6 @@
     font-family: var(--font-meta);
 }
 
-.declare-brand-showcase { padding-bottom: 50px; }
-
 .case-study-page .case-study-next-nav,
 .declare-cloud-page .declare-brand-section-heading,
 .declare-cloud-page .declare-brand-palette li {
@@ -479,6 +516,12 @@
 .case-study-stack {
     display: grid;
     gap: var(--space-project-block);
+}
+
+.case-study-stack.container::before,
+.case-study-stack.container::after {
+    content: none;
+    display: none;
 }
 
 .case-study-page .case-study-block {
@@ -627,6 +670,8 @@
         --space-project-outer: 36px;
         --space-project-block: 32px;
         --space-project-showcase: 36px;
+        --space-project-intro-showcase: 32px;
+        --space-project-showcase-end: 24px;
         --space-project-next: 32px;
     }
 
@@ -638,8 +683,18 @@
         padding: 60px 0 50px;
     }
 
+    .case-study-page .case-study-hero-has-separate-showcase { padding-bottom: 0; }
+
     .case-study-back {
         margin-bottom: 38px;
+    }
+
+    .case-study-top-nav {
+        margin-bottom: 38px;
+    }
+
+    .case-study-page .case-study-top-nav .case-study-back {
+        font-size: clamp(15px, 4vw, 18px);
     }
 
     .case-study-image-group > h2 {

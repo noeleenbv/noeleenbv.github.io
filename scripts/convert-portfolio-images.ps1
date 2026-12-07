@@ -9,6 +9,17 @@ param(
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $imageRoot = Join-Path $repo 'img'
 $archiveRoot = Join-Path (Split-Path $repo -Parent) 'original-assets'
+$preservedShowcasePngs = @(
+    'img/portfolio/banners-preview.png',
+    'img/portfolio/ocado-banners-preview.png',
+    'img/portfolio/ocado-email-pampers-preview.png',
+    'img/portfolio/ocado-email-huggies-preview.png',
+    'img/portfolio/brindisa-preview.png',
+    'img/portfolio/daylesford-preview.png',
+    'img/portfolio/peroni-preview.png',
+    'img/portfolio/wholegood-preview.png',
+    'img/portfolio/christmas-preview.png'
+)
 $references = @{}
 if ($ReferencedOnly) {
     Get-ChildItem $repo -File -Filter '*.html' | ForEach-Object {
@@ -28,6 +39,9 @@ if ($ReferencedOnly) {
 Get-ChildItem $imageRoot -Recurse -File | Where-Object { $_.Extension -match '^\.(png|jpe?g)$' } | ForEach-Object {
     $source = $_
     $relative = $source.FullName.Substring($repo.Length + 1).Replace('\', '/')
+    # Detailed Winetourism and enhanced Ocado showcase artwork remains PNG.
+    $preservePng = ($relative -like 'img/portfolio/winetourism-*') -or ($preservedShowcasePngs -contains $relative)
+    if ($source.Extension -ieq '.png' -and $preservePng) { return }
     $webp = [IO.Path]::ChangeExtension($source.FullName, '.webp')
     if (($ReferencedOnly -and -not $references.ContainsKey($relative)) -or (Test-Path -LiteralPath $webp)) { return }
     $archive = Join-Path $archiveRoot $relative

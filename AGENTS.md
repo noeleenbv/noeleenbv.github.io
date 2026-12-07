@@ -40,6 +40,8 @@ Important files currently include:
 - matching `css/*.min.css` files — generated CSS used by the site
 - `js/agency.js` — main editable custom JavaScript
 - `js/agency.min.js` — generated/minified JavaScript used by the site
+- `data/projects.json` — ordered source of truth for main project navigation, homepage cards and next-project destinations
+- `scripts/generate-project-links.cjs` — generates static project links inside marked HTML regions
 - `img/portfolio/` — portfolio and case-study imagery
 
 The site currently uses Bootstrap and some existing JavaScript/CSS libraries.
@@ -73,6 +75,14 @@ If `js/agency.js` is changed, regenerate the minified output from the source usi
 `npx terser js\agency.js -c -m -o js\agency.min.js`
 
 Treat `agency.min.js` as generated output.
+
+### Generated project links
+
+Edit `data/projects.json` for project IDs, titles, URLs, homepage thumbnails and alt text, expertise, categories, published status and next-project destinations. Its order is the homepage and Portfolio submenu order; featured projects must precede earlier projects. The `next` fields define the separate case-study sequence. Do not manually edit HTML between `BEGIN GENERATED ...` and `END GENERATED ...` markers in navigation, homepage project cards or next-project links.
+
+To add a project, copy `project-template.html`, complete the page, add its record to `data/projects.json` in the intended homepage position, set `homepage.section`, and update the affected `next` fields. Add preview page URLs to `previews` when applicable. To reorder a project, move its data record; to rename it, update the data title and its case-study heading, and adjust the homepage caption title if needed. To hide a project, set `published` to `false` and redirect published pages' `next` destinations away from it. Remove a record only when its main case-study page is also removed from the site.
+
+After any project data change run `npm run generate:projects`, `npm run validate:projects`, `python scripts/validate-site.py` and the relevant browser checks. `npm run build` generates project links, regenerates minified CSS and JavaScript, and runs the structural and local-link checks. `node scripts/generate-project-links.cjs --check` verifies that generated HTML is current without writing files. Generated HTML retains ordinary links for GitHub Pages without runtime JavaScript.
 
 ### Vendor files
 
@@ -336,13 +346,29 @@ Describe what was actually designed, built, changed or improved.
 
 ---
 
+## Template-first development workflow
+
+Before creating or modifying any project page, review `project-template.html` and the existing shared CSS components. Treat `project-template.html` as the single source of truth for reusable project page HTML structures. Treat the shared stylesheets as the single source of truth for visual styling, typography, spacing and responsive behaviour. Always reuse existing approved components, HTML structures, CSS classes and design tokens.
+
+1. For content-only changes, such as updating text, replacing images or adding list items, reuse the existing components without unnecessarily modifying the template.
+2. When introducing a reusable component or changing an existing component's structure, implement the change in `project-template.html` and the appropriate shared stylesheet first. Use the updated template as the reference when applying the structural change to actual project pages.
+3. When changing shared typography, spacing or styling, make the change centrally in the shared CSS. Verify that the template and all relevant project pages inherit it. Never introduce individual page overrides for standard components.
+4. Review all affected project pages whenever a shared component changes. Preserve flexibility for individual project imagery, gallery compositions and client website previews. Ensure the template demonstrates or documents every approved reusable project component and layout variation.
+5. Run automated structural validation and relevant browser-based visual checks after making changes. Do not consider the task complete if the template and actual project pages have diverged.
+
+The shared top project navigation is `nav.case-study-top-nav` inside the hero column, immediately before the project title. It directly contains the `a.case-study-back` link to `index.html#work` and the `a.case-study-back.case-study-top-next` link labelled “Next project” with a right arrow. Keep the top Next project destination identical to the existing large bottom next-project link on each page. Use the shared flexbox and link rules in `css/projects.css` for alignment, spacing, typography and hover behaviour; retain the bottom navigation.
+
+Place `hr.case-study-intro-divider` directly between `.case-study-meta.case-study-meta-inline` and `.case-study-stack.case-study-intro` on every main project page. Its shared rule colour and spacing come from `--color-rule` and `--space-project-meta-divider`; match the border above the bottom next-project navigation.
+
+---
+
 ## Case-study consistency
 
 Case studies should clearly belong to the same portfolio without becoming identical templates.
 
-Use `project-template.html` as the structural reference for common metadata, overview, role, contribution, achievements, tools, imagery and next-project navigation. Equivalent headings should use the same hierarchy and shared classes. Preserve project-specific image composition and client branding where appropriate.
+Equivalent headings should use the same hierarchy and shared classes. Preserve project-specific image composition and client branding where appropriate.
 
-Equivalent written project content must use the same HTML structure, not merely the same stylesheet. `project-template.html` is the canonical structural reference. The hero introduction uses `div.case-study-stack.case-study-intro`; the main written area uses `div.case-study-content > div.container.case-study-stack`. Each stack directly contains semantic blocks:
+Equivalent written project content must use the same HTML structure, not merely the same stylesheet. The hero introduction uses `div.case-study-stack.case-study-intro`; the main written area uses `div.case-study-content > div.container.case-study-stack`. Each stack directly contains semantic blocks:
 
 ```html
 <section class="case-study-block" aria-labelledby="project-contribution-title">
@@ -353,9 +379,11 @@ Equivalent written project content must use the same HTML structure, not merely 
 </section>
 ```
 
-Use this block for overview, role, contribution, achievements and tools. Omit optional blocks without adding spacer markup. Centralise vertical spacing through the shared `--space-project-*` tokens and `.case-study-stack` gap. Bootstrap rows are for genuine columns, imagery and previews, not arbitrary spacing between written blocks. Do not add page-specific typography or spacing overrides for standard content. Project imagery, galleries, brand showcases and client website previews may retain their own compositions.
+Use this block for overview, role, contribution, achievements and tools. Omit optional blocks without adding spacer markup. Centralise vertical spacing through the shared `--space-project-*` tokens and `.case-study-stack` gap. Bootstrap rows are for genuine columns, imagery and previews, not arbitrary spacing between written blocks.
 
-After modifying a project page or shared project component, run `npm run validate:projects`, `python scripts/validate-site.py`, and the relevant browser checks. `npm run qa:pages` uses a local Chrome DevTools instance on port 9222. `npm run qa:firefox` uses an isolated Firefox WebDriver BiDi instance on port 9226 and checks page structure, rendered spacing, screenshots and key interactions. Both browser checks measure every written block at the documented widths and save results in the system temp folder. Compare every equivalent block, including Contribution, Achievements and Software & Tools below the fold. Checking only the first heading or paragraph is insufficient. A project page is not complete until structural and visual consistency are verified; if browser access is unavailable, report that limitation explicitly.
+Every outer visual section between the hero and `.case-study-content` uses `.case-study-showcase-outer`. When the imagery is inside the hero, the hero itself is the outer showcase; otherwise the hero uses `.case-study-hero-has-separate-showcase`. Mark the visual frame within each outer showcase with `.case-study-showcase-content` and add `.case-study-showcase-end` only to the final outer showcase before written content. Multiple images, grids and interactive previews may keep their own internal layout and spacing. The shared `--space-project-intro-showcase` is 48px on desktop (1200px and above), 40px on tablet (768–1199px) and 32px on mobile (767px and below), measured from the last introduction block to the first visual frame. The final showcase uses `--space-project-showcase-end` (40px on desktop/tablet, 24px on mobile). The white written area keeps its independent `--space-project-outer` padding (70px/36px). `--space-project-showcase` is for spacing between separate visual showcases or gallery content, not the final showcase boundary. See the single-image, gallery and optional interactive preview examples in `project-template.html`.
+
+After modifying a project page or shared project component, run `npm run validate:projects`, `python scripts/validate-site.py`, and the relevant browser checks. The validator and browser QA automatically discover main case-study pages from their canonical written-content markers; standalone client preview pages are excluded from standard block checks. The validator requires exactly one Project overview and one Software & Tools block, permits optional My role, My contribution and Achievements blocks in their canonical order, rejects duplicate standard blocks and duplicate IDs anywhere in the page, disallows unnecessary classes or inline styles on shared written content, and checks the outer showcase sequence and final showcase marker. `npm run qa:pages` uses a local Chrome DevTools instance on port 9222. `npm run qa:firefox` uses an isolated Firefox WebDriver BiDi instance on port 9226 and checks page structure, rendered spacing, screenshots and key interactions. Both browser checks measure the actual top and bottom written-area spacing (70px on desktop/tablet, 36px on mobile), internal block gaps (48px and 32px), computed typography for every standard paragraph and list item, and the rendered transitions from the introduction to the first visual frame and from the final visual frame through the showcase end to the first written heading. They capture dedicated showcase-transition screenshots at desktop, tablet and mobile widths and save results in the system temp folder. Compare every equivalent block, including Contribution, Achievements and Software & Tools below the fold. Checking only the first heading or paragraph is insufficient. A project page is not complete until structural and visual consistency are verified; if browser access is unavailable, report that limitation explicitly.
 
 Reuse established elements such as:
 
@@ -407,9 +435,9 @@ When choosing between additional explanatory UI and allowing a strong image to s
 
 ## Images and optimisation
 
-Prefer WebP for suitable raster delivery images. Use quality 90 by default and lossless WebP where fine detail requires it. Convert from the highest-quality original; never recompress an existing WebP. Preserve dimensions, aspect ratio, transparency and visible quality. Retain SVG artwork as SVG: do not rasterise, simplify, or optimise vectors without explicit instruction.
+Visual quality takes priority over file size reduction. Prefer WebP for suitable raster delivery images, using quality 90 by default and lossless WebP where fine detail requires it. Detailed design screenshots and artwork may remain PNG where it provides the best visual quality; all Winetourism PNG imagery and enhanced Ocado Campaign Banners, Email Design, Brandshops and Christmas Shop showcase PNGs must remain PNG. For images that must retain their original pixel quality, prefer lossless PNG optimisation with Oxipng level 4 or 6. Do not use colour quantisation, palette approximation, lossy compression, `--alpha` or metadata-stripping options. Preserve dimensions, bit depth, colour profiles, transparency and decoded pixels. Convert from the highest-quality original; never recompress an existing WebP. Retain SVG artwork as SVG: do not rasterise, simplify, or optimise vectors without explicit instruction.
 
-Originals belong in the adjacent private `original-assets` archive, outside this GitHub Pages repository. Copy and verify originals by hash before removing them from `img/`; never overwrite or permanently delete original imagery. The website must not depend on the archive. Run `scripts/archive-original-assets.py` and use the dry-run `scripts/convert-portfolio-images.ps1 -ReferencedOnly` before conversion; pass `-Apply` to convert. Check for superseded assets, confirm image quality, and verify every reference after changing images. Keep only assets required to serve the website in `img/`, retaining uncertain assets for review.
+Originals belong in the adjacent private `original-assets` archive, outside this GitHub Pages repository. Copy and verify originals by hash before removing them from `img/`; never overwrite or permanently delete original archived imagery. Store newly enhanced exports in a versioned archive directory when an earlier original uses the same filename. The website must not depend on the archive. For WebP conversion, run `scripts/archive-original-assets.py` and use the dry-run `scripts/convert-portfolio-images.ps1 -ReferencedOnly` before passing `-Apply`. The conversion script excludes Winetourism PNGs and the enhanced Ocado showcase PNGs. For lossless PNGs, use `python scripts/optimize-png-lossless.py --oxipng PATH img/path.png ...` with an official Oxipng binary; add `--archive-root PATH` when reading a versioned archive. That script restores copies from the archive, runs Oxipng at level 4 by default with transformations disabled, and keeps its output only when the file is smaller and the decoded pixels, PNG header and non-image-data chunks match the archived original. Retain the original PNG if any check fails or optimisation offers no benefit. Check for superseded assets, confirm image quality at full resolution, and verify every reference after changing images. Keep only assets required to serve the website in `img/`, retaining uncertain assets for review.
 
 Before adding or replacing an image, consider:
 

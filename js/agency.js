@@ -24,6 +24,43 @@ $('body').scrollspy({
     target: '.navbar-fixed-top'
 });
 
+// Expand the static project links with mouse, keyboard and touch controls.
+(function() {
+    var menu = document.querySelector('.portfolio-menu');
+    if (!menu) return;
+
+    var toggle = menu.querySelector('.portfolio-submenu-toggle');
+    document.body.classList.add('js-project-nav');
+
+    function setOpen(open) {
+        menu.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Hide portfolio projects' : 'Show portfolio projects');
+    }
+
+    toggle.addEventListener('click', function() {
+        setOpen(!menu.classList.contains('is-open'));
+    });
+    menu.addEventListener('pointerenter', function(event) {
+        if (event.pointerType === 'mouse') setOpen(true);
+    });
+    menu.addEventListener('pointerleave', function(event) {
+        if (event.pointerType === 'mouse') setOpen(false);
+    });
+    menu.addEventListener('focusout', function(event) {
+        if (!menu.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('click', function(event) {
+        if (!menu.contains(event.target)) setOpen(false);
+    });
+    menu.addEventListener('keydown', function(event) {
+        if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+    });
+})();
+
 // Subtle hero background zoom/parallax on scroll
 (function() {
     var hero = document.querySelector('body > header');

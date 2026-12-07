@@ -64,7 +64,7 @@ async function main() {
         await call('browsingContext.setViewport', { context, viewport: { width, height: 900 }, devicePixelRatio: 1 });
         const url = 'file:///' + path.join(process.cwd(), page + '.html').replace(/\\/g, '/');
         await call('browsingContext.navigate', { context, url, wait: 'complete' });
-        if (projects.includes(page) && [1440, 390].includes(width)) {
+        if (projects.includes(page) && [4096, 1440, 768, 390].includes(width)) {
           await call('script.evaluate', {
             expression: `(${loadPageImages.toString()})()`, target: { context }, awaitPromise: true
           });
@@ -78,6 +78,15 @@ async function main() {
         results.push(result);
         console.log(`${page}@${width}: ${result.blocks.length} blocks`);
 
+        if (projects.includes(page) && [1440, 768, 390].includes(width)) try {
+          const shot = await call('browsingContext.captureScreenshot', { context, origin: 'document', clip: { type: 'box', x: 0, y: 0, width, height: Math.min(900, result.pageHeight) } });
+          fs.writeFileSync(path.join(outputDir, `${page}-${width}-hero.png`), Buffer.from(shot.data, 'base64'));
+        } catch (error) { screenshotFailures.push(`${page}@${width} hero: ${error.message}`); }
+
+        if (projects.includes(page) && [1440, 768, 390].includes(width) && result.showcaseTransition) try {
+          const shot = await call('browsingContext.captureScreenshot', { context, origin: 'document', clip: { type: 'box', ...result.showcaseTransition.screenshot } });
+          fs.writeFileSync(path.join(outputDir, `${page}-${width}-showcase-transition.png`), Buffer.from(shot.data, 'base64'));
+        } catch (error) { screenshotFailures.push(`${page}@${width} showcase transition: ${error.message}`); }
         if (projects.includes(page) && [1440, 390].includes(width)) {
           for (const block of result.blocks) {
             const slug = block.section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
@@ -97,8 +106,13 @@ async function main() {
 
     const failures = [...check(results), ...screenshotFailures];
     fs.writeFileSync(path.join(outputDir, 'results.json'), JSON.stringify({ results, failures }, null, 2));
-    const lines = ['# Firefox project consistency QA', '', `Checked ${results.length} page/viewport combinations; ${failures.length} failures.`, '', '| Page | Width | Section | Heading/body gap | Previous block/heading gap | Paragraph gaps | List item gaps |', '| --- | ---: | --- | ---: | ---: | --- | --- |'];
-    for (const result of results.filter(item => projects.includes(item.page))) for (const block of result.blocks) lines.push(`| ${result.page} | ${result.targetWidth} | ${block.section} | ${round(block.headingToContent)} | ${block.precedingContentToHeading == null ? '—' : round(block.precedingContentToHeading)} | ${block.paragraphGaps.map(round).join(', ') || '—'} | ${block.listItemGaps.map(round).join(', ') || '—'} |`);
+    const lines = ['# Firefox project consistency QA', '', `Checked ${results.length} page/viewport combinations; ${failures.length} failures.`, '', '| Page | Width | Outer top | Outer bottom | Section | Heading/body gap | Previous block/heading gap | Paragraph gaps | List item gaps |', '| --- | ---: | ---: | ---: | --- | ---: | ---: | --- | --- |'];
+    for (const result of results.filter(item => projects.includes(item.page))) for (const block of result.blocks) lines.push(`| ${result.page} | ${result.targetWidth} | ${result.outerSpacing ? round(result.outerSpacing.top) : '—'} | ${result.outerSpacing ? round(result.outerSpacing.bottom) : '—'} | ${block.section} | ${round(block.headingToContent)} | ${block.precedingContentToHeading == null ? '—' : round(block.precedingContentToHeading)} | ${block.paragraphGaps.map(round).join(', ') || '—'} | ${block.listItemGaps.map(round).join(', ') || '—'} |`);
+    lines.push('', '## Showcase transitions', '', '| Page | Width | Intro to first visual | Final visual to showcase end | Showcase end to written area | Written area to first heading | Final visual to first heading |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+    for (const result of results.filter(item => projects.includes(item.page))) {
+      const transition = result.showcaseTransition;
+      lines.push(`| ${result.page} | ${result.targetWidth} | ${transition ? round(transition.introToFirst) : '—'} | ${transition ? round(transition.finalContentToEnd) : '—'} | ${transition ? round(transition.endToWritten) : '—'} | ${transition ? round(transition.writtenToHeading) : '—'} | ${transition ? round(transition.finalContentToHeading) : '—'} |`);
+    }
     lines.push('', '## Failures', '', ...(failures.length ? failures.map(failure => `- ${failure}`) : ['None.']), '', `Screenshots and JSON: ${outputDir}`, '');
     fs.writeFileSync(path.join(outputDir, 'report.md'), lines.join('\n'));
     console.log(`Checked ${results.length} combinations; ${failures.length} failures. Report: ${path.join(outputDir, 'report.md')}`);

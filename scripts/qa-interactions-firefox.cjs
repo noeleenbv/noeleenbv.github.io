@@ -3,11 +3,12 @@ const path = require('path');
 
 const port = process.env.FIREFOX_BIDI_PORT || '9226';
 const checks = [
+  ['winetourism', `const a=document.querySelector('.case-study-top-next');await new Promise(resolve=>setTimeout(resolve,320));return {hovered:a.matches(':hover'),arrowMoves:getComputedStyle(a.querySelector('i')).transform!=='none',underlineVisible:getComputedStyle(a,'::after').transform.startsWith('matrix(1,')}`, 390],
   ['ascenta', `const c=document.querySelector('.dc-preview-controls');const b=c?.querySelector('[data-preview-width="360"]');b?.click();return {controlsVisible:!c?.hidden,presetPressed:b?.getAttribute('aria-pressed')}`],
   ['declare-cloud', `const c=document.querySelector('.dc-preview-controls');const b=c?.querySelector('[data-preview-width="360"]');b?.click();return {controlsVisible:!c?.hidden,presetPressed:b?.getAttribute('aria-pressed')}`],
   ['gen-infinity', `const b=document.querySelector('[data-gi-plan="gi-plan-free"]');b?.click();return {planPressed:b?.getAttribute('aria-pressed')}`],
   ['ascenta-brand-adherence', `const g=document.querySelector('.asc-brand-gallery');g?.querySelector('.asc-brand-gallery-next')?.click();return {secondImageVisible:!g?.querySelectorAll('img')[1]?.hidden}`],
-  ['ocado-brandshops', `const g=document.querySelector('[data-brandshops-gallery]');const third=g?.querySelectorAll('.case-study-image')[2];const wasHidden=third?.hidden;g?.querySelector('.case-study-show-more')?.click();return {wasHidden,thirdNowVisible:!third?.hidden}`, 390]
+  ['ocado-brandshops', `const g=document.querySelector('[data-brandshops-gallery]');const images=[...g.querySelectorAll('.case-study-image')];const buttons=[...g.querySelectorAll('.case-study-show-more')];const thirdWasHidden=images[2].hidden;const fourthWasHidden=images[3].hidden;buttons[0].click();buttons[1].click();const allImagesDecode=await Promise.all(images.map(async image=>{image.loading='eager';try{await image.decode();return true}catch{return false}}));return {thirdWasHidden,fourthWasHidden,thirdNowVisible:!images[2].hidden,fourthNowVisible:!images[3].hidden,allImagesDecode:allImagesDecode.every(Boolean)}`, 390]
 ];
 
 async function main() {
@@ -47,9 +48,14 @@ async function main() {
       await call('browsingContext.setViewport', { context, viewport: { width, height: 900 }, devicePixelRatio: 1 });
       const url = 'file:///' + path.join(process.cwd(), page + '.html').replace(/\\/g, '/');
       await call('browsingContext.navigate', { context, url, wait: 'complete' });
+      if (page === 'winetourism') {
+        const target = await call('script.evaluate', { expression: `JSON.stringify(document.querySelector('.case-study-top-next').getBoundingClientRect().toJSON())`, target: { context }, awaitPromise: false });
+        const rect = JSON.parse(target.result.value);
+        await call('input.performActions', { context, actions: [{ type: 'pointer', id: 'project-nav-mouse', parameters: { pointerType: 'mouse' }, actions: [{ type: 'pointerMove', x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2), duration: 0 }] }] });
+      }
       const evaluated = await call('script.evaluate', {
-        expression: `JSON.stringify((()=>{${expression}})())`,
-        target: { context }, awaitPromise: false
+        expression: `(async()=>JSON.stringify(await (async()=>{${expression}})()))()`,
+        target: { context }, awaitPromise: true
       });
       if (evaluated.type !== 'success' || evaluated.result.type !== 'string') throw new Error(`${page}: ${evaluated.exceptionDetails?.text || 'invalid result'}`);
       const value = JSON.parse(evaluated.result.value);

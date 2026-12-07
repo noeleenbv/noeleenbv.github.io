@@ -42,7 +42,26 @@
                     <ul class="nav navbar-nav">
                         <li class="hidden"><a href="index.html"></a></li>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#work">Portfolio</a></li>
+                        <!-- BEGIN GENERATED PROJECT NAVIGATION -->
+                        <li class="portfolio-menu">
+                            <div class="portfolio-menu-heading">
+                                <a href="index.html#work">Portfolio</a>
+                                <button class="portfolio-submenu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-links" aria-label="Show portfolio projects"><span class="portfolio-chevron" aria-hidden="true"></span></button>
+                            </div>
+                            <ul class="portfolio-submenu" id="portfolio-project-links" aria-label="Projects">
+                                <li><a href="index.html#work">View all projects</a></li>
+                                <li><a href="winetourism.html">Winetourism</a></li>
+                                <li><a href="ascenta.html">Ascenta Website</a></li>
+                                <li><a href="declare-cloud.html">Declare Cloud</a></li>
+                                <li><a href="lovefetti.html">Lovefetti</a></li>
+                                <li><a href="gen-infinity.html" aria-current="page">Gen-Infinity</a></li>
+                                <li><a href="ocado-brandshops.html">Ocado Brandshops</a></li>
+                                <li><a href="ocado-email-design.html">Ocado Email Design</a></li>
+                                <li><a href="ocado-campaign-banners.html">Ocado Campaign Banners</a></li>
+                                <li><a href="ocado-christmas-shop.html">Ocado Christmas Shop</a></li>
+                            </ul>
+                        </li>
+                        <!-- END GENERATED PROJECT NAVIGATION -->
                         <li><a href="index.html#about">About</a></li>
                         <li><a href="index.html#contact">Contact</a></li>
                     </ul>
@@ -61,17 +80,23 @@
     <div class="menu-overlay" aria-hidden="true"></div>
 
     <main class="case-study-main">
-        <section class="case-study-hero gen-infinity-hero bg-light-gray">
+        <section class="case-study-hero case-study-hero-has-separate-showcase gen-infinity-hero bg-light-gray">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                        <nav class="case-study-top-nav" aria-label="Project navigation">
+                            <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                            <!-- BEGIN GENERATED NEXT PROJECT TOP -->
+                            <a class="case-study-back case-study-top-next" href="lovefetti.html">Next project <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <!-- END GENERATED NEXT PROJECT TOP -->
+                        </nav>
                         <h1>Gen-Infinity</h1>
                         <div class="case-study-meta case-study-meta-inline">
                             <p class="case-study-meta-item"><strong>Expertise:</strong> Landing Page Design, Responsive Design, AI Visuals</p>
                             <p class="case-study-meta-item"><strong>Client:</strong> Personal Project</p>
                             <p class="case-study-meta-item"><strong>Project date:</strong> 2025</p>
                         </div>
+                        <hr class="case-study-intro-divider">
                         <div class="case-study-stack case-study-intro">
                             <section class="case-study-block" aria-labelledby="gen-infinity-overview-title">
                                 <h2 id="gen-infinity-overview-title">Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
@@ -87,9 +112,9 @@
                 </div>
             </div>
         </section>
-        <section class="gen-infinity-showcase-section bg-light-gray" aria-label="Responsive Gen-Infinity landing page preview">
+        <section class="gen-infinity-showcase-section case-study-showcase-outer bg-light-gray" aria-label="Responsive Gen-Infinity landing page preview">
             <div class="container">
-                <div class="case-study-image-group preview-side-controls" id="responsive-screens">
+                <div class="case-study-image-group case-study-showcase-content preview-side-controls" id="responsive-screens">
                     <div class="dc-preview-controls" hidden>
                         <label for="dc-preview-width">Drag to resize</label>
                         <div class="dc-preview-slider">
@@ -134,34 +159,38 @@
                 </div>
             </div>
         </section>
-        <section class="gi-components bg-light-gray" aria-labelledby="gi-components-title">
-            <div class="gi-components-heading"><div class="container"><h2 id="gi-components-title">Design Components</h2></div></div>
-            <div class="container gi-components-inner">
-                <div class="gi-components-group">
-                    <h3>Logo</h3>
-                    <div class="gi-components-logo-grid">
-                        <figure><figcaption>Large</figcaption><div class="gi-components-logo-pair"><img src="img/portfolio/gen-infinity-site/desktop-logo-light.svg" alt="Large white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-large-dark.svg" alt="Large purple Gen-Infinity logo" loading="lazy"></div></figure>
-                        <figure><figcaption>Small</figcaption><div class="gi-components-logo-pair gi-components-logo-pair-small"><img src="img/portfolio/gen-infinity-site/mobile-logo.svg" alt="Small white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-small-dark.svg" alt="Small purple Gen-Infinity logo" loading="lazy"></div></figure>
-                    </div>
-                </div>
-                <div class="gi-components-group">
-                    <h3>Typography</h3>
-                    <div class="gi-components-type">
-                        <div class="gi-components-type-example gi-components-antic"><h4>Antic</h4><div class="gi-components-type-details"><div><strong>Heading / h1</strong><p>68px desktop · 60px tablet · 38px mobile</p><p>Line height: auto</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">Design and develop with AI in mind.</p></div>
-                        <div class="gi-components-type-example gi-components-inter"><h4>Inter</h4><div class="gi-components-type-details"><div><strong>Paragraph / p</strong><p>22px desktop · 20px tablet · 18px mobile</p><p>Line height: 34 / 32 / 28px</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">AI tools that support design, development and collaboration.</p></div>
-                    </div>
-                </div>
-                <div class="gi-components-group">
-                    <h3>Colours</h3>
-                    <div class="gi-components-colours"><div><h4>Primary</h4><div class="gi-component-colour"><span style="--swatch:#50a3c1"></span><code>#50A3C1</code></div><div class="gi-component-colour"><span style="--swatch:#593467"></span><code>#593467</code></div><div class="gi-component-colour"><span style="--swatch:#222222"></span><code>#222222</code></div></div><div><h4>Secondary</h4><div class="gi-component-colour"><span style="--swatch:rgba(80,163,193,.8)"></span><code>#50A3C1 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(89,52,103,.8)"></span><code>#593467 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(34,34,34,.8)"></span><code>#222222 · 80%</code></div></div></div>
-                </div>
-                <div class="gi-components-group">
-                    <h3>Buttons</h3>
-                    <div class="gi-components-buttons"><div><h4>With icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-outline">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt=""></span></div></div><div><h4>No icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button</span><span class="gi-component-button gi-button-purple">Button</span><span class="gi-component-button gi-button-purple-muted">Button</span><span class="gi-component-button gi-button-blue">Button</span><span class="gi-component-button gi-button-blue-muted">Button</span><span class="gi-component-button gi-button-outline">Button</span></div></div></div>
-                </div>
-                <div class="gi-components-group gi-components-group-icons">
-                    <h3>Icons</h3>
-                    <div class="gi-components-icons"><div><h4>Large</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-large-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-large-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-light.svg" alt="White right chevron"></div></div><div><h4>Small</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-small-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-light.svg" alt="White right chevron"></div></div></div>
+        <section class="gi-components case-study-showcase-outer case-study-showcase-end bg-light-gray" aria-labelledby="gi-components-title">
+            <div class="container">
+                <div class="brand-showcase-frame case-study-showcase-content">
+                    <article class="brand-showcase gi-components-inner" aria-labelledby="gi-components-title">
+                        <div class="brand-showcase-intro"><h2 id="gi-components-title">Design Components</h2></div>
+                        <div class="brand-showcase-section gi-components-group">
+                            <div class="brand-showcase-section-heading"><h3>Logo</h3></div>
+                            <div class="brand-showcase-two-column gi-components-logo-grid">
+                                <figure class="brand-showcase-specimen"><figcaption class="brand-showcase-subheading">Large</figcaption><div class="gi-components-logo-pair"><img src="img/portfolio/gen-infinity-site/desktop-logo-light.svg" alt="Large white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-large-dark.svg" alt="Large purple Gen-Infinity logo" loading="lazy"></div></figure>
+                                <figure class="brand-showcase-specimen"><figcaption class="brand-showcase-subheading">Small</figcaption><div class="gi-components-logo-pair gi-components-logo-pair-small"><img src="img/portfolio/gen-infinity-site/mobile-logo.svg" alt="Small white Gen-Infinity logo" loading="lazy"><img src="img/portfolio/gen-infinity-components/logo-small-dark.svg" alt="Small purple Gen-Infinity logo" loading="lazy"></div></figure>
+                            </div>
+                        </div>
+                        <div class="brand-showcase-section gi-components-group">
+                            <div class="brand-showcase-section-heading"><h3>Typography</h3></div>
+                            <div class="brand-showcase-two-column gi-components-type">
+                                <div class="brand-showcase-specimen gi-components-type-example gi-components-antic"><h4 class="brand-showcase-subheading">Antic</h4><div class="gi-components-type-details"><div><strong>Heading / h1</strong><p>68px desktop · 60px tablet · 38px mobile</p><p>Line height: auto</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">Design and develop with AI in mind.</p></div>
+                                <div class="brand-showcase-specimen gi-components-type-example gi-components-inter"><h4 class="brand-showcase-subheading">Inter</h4><div class="gi-components-type-details"><div><strong>Paragraph / p</strong><p>22px desktop · 20px tablet · 18px mobile</p><p>Line height: 34 / 32 / 28px</p></div><span aria-hidden="true">Ag</span></div><p class="gi-components-type-caption">Display text</p><p class="gi-components-type-copy">AI tools that support design, development and collaboration.</p></div>
+                            </div>
+                        </div>
+                        <div class="brand-showcase-section gi-components-group">
+                            <div class="brand-showcase-section-heading"><h3>Colours</h3></div>
+                            <div class="brand-showcase-two-column gi-components-colours"><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">Primary</h4><div class="gi-component-colour"><span style="--swatch:#50a3c1"></span><code>#50A3C1</code></div><div class="gi-component-colour"><span style="--swatch:#593467"></span><code>#593467</code></div><div class="gi-component-colour"><span style="--swatch:#222222"></span><code>#222222</code></div></div><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">Secondary</h4><div class="gi-component-colour"><span style="--swatch:rgba(80,163,193,.8)"></span><code>#50A3C1 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(89,52,103,.8)"></span><code>#593467 · 80%</code></div><div class="gi-component-colour"><span style="--swatch:rgba(34,34,34,.8)"></span><code>#222222 · 80%</code></div></div></div>
+                        </div>
+                        <div class="brand-showcase-section gi-components-group">
+                            <div class="brand-showcase-section-heading"><h3>Buttons</h3></div>
+                            <div class="brand-showcase-two-column gi-components-buttons"><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">With icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-purple-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-blue-muted">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt=""></span><span class="gi-component-button gi-button-outline">Button <img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt=""></span></div></div><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">No icons</h4><div class="gi-component-button-list"><span class="gi-component-button gi-button-black">Button</span><span class="gi-component-button gi-button-purple">Button</span><span class="gi-component-button gi-button-purple-muted">Button</span><span class="gi-component-button gi-button-blue">Button</span><span class="gi-component-button gi-button-blue-muted">Button</span><span class="gi-component-button gi-button-outline">Button</span></div></div></div>
+                        </div>
+                        <div class="brand-showcase-section gi-components-group gi-components-group-icons">
+                            <div class="brand-showcase-section-heading"><h3>Icons</h3></div>
+                            <div class="brand-showcase-two-column gi-components-icons"><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">Large</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-large-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-large-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-large-right-light.svg" alt="White right chevron"></div></div><div class="brand-showcase-specimen"><h4 class="brand-showcase-subheading">Small</h4><div class="gi-component-icon-list"><img src="img/portfolio/gen-infinity-components/icon-small-down-dark.svg" alt="Dark downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-down-purple.svg" alt="Purple downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-dark.svg" alt="Dark right chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-purple.svg" alt="Purple right chevron"></div><div class="gi-component-icon-light"><img src="img/portfolio/gen-infinity-components/icon-small-down-light.svg" alt="White downward chevron"><img src="img/portfolio/gen-infinity-components/icon-small-right-light.svg" alt="White right chevron"></div></div></div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -190,7 +219,9 @@
             <div class="container">
                 <div class="case-study-next-nav">
                     <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                    <!-- BEGIN GENERATED NEXT PROJECT BOTTOM -->
                     <a class="case-study-next-link" href="lovefetti.html"><strong>Lovefetti</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
+                    <!-- END GENERATED NEXT PROJECT BOTTOM -->
                 </div>
             </div>
         </section>

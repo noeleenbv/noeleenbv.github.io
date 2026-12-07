@@ -21,11 +21,13 @@
     --space-project-outer: 70px;
     --space-project-block: 48px;
     --space-project-heading-body: 14px;
+    --space-project-meta-divider: 24px;
     --space-project-paragraph: 20px;
     --space-project-list-item: 18px;
     --space-project-list-indent: 24px;
     --space-project-showcase: 70px;
-    --space-project-intro-showcase: 22px;
+    --space-project-intro-showcase: 48px;
+    --space-project-showcase-end: 40px;
     --space-project-next: 42px;
     --width-content: 1400px;
 }
@@ -341,458 +343,6 @@ body.menu-open .footer-section {
         left: 18px;
     }
 
-    .navbar-default.compact-nav,
-    body.nav-is-compact .navbar-default {
-        height: 0;
-        padding: 0;
-    }
-
-    .navbar-default.compact-nav .navbar-brand,
-    body.nav-is-compact .navbar-default .navbar-brand {
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .navbar-default.compact-nav .navbar-toggle,
-    body.nav-is-compact .navbar-default .navbar-toggle {
-        position: fixed;
-        top: 24px;
-        right: 36px;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        width: 72px;
-        height: 72px;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: #222;
-        z-index: 1100;
-    }
-
-    .navbar-default.compact-nav .navbar-toggle:hover,
-    .navbar-default.compact-nav .navbar-toggle:focus,
-    body.nav-is-compact .navbar-default .navbar-toggle:hover,
-    body.nav-is-compact .navbar-default .navbar-toggle:focus {
-        background: #222 !important;
-    }
-
-    .navbar-default.compact-nav .navbar-toggle .icon-bar,
-    body.nav-is-compact .navbar-default .navbar-toggle .icon-bar {
-        width: 24px;
-        height: 2px;
-        margin: 3px 0;
-        background-color: #fff;
-    }
-
-    .navbar-default.compact-nav .navbar-collapse,
-    body.nav-is-compact .navbar-default .navbar-collapse,
-    body.menu-open .navbar-default .navbar-collapse {
-        position: fixed;
-        top: 0;
-        right: 0;
-        left: auto;
-        bottom: 0;
-        display: flex !important;
-        align-items: stretch;
-        justify-content: center;
-        width: clamp(520px, 36vw, 720px);
-        max-width: none;
-        max-height: none !important;
-        min-width: 0;
-        height: 100vh !important;
-        margin: 0;
-        padding: 0;
-        background: #222;
-        border: 0;
-        box-shadow: none;
-        overflow: hidden;
-        -webkit-transform: translateX(100%);
-        transform: translateX(100%);
-        z-index: 1080;
-    }
-
-    .navbar-default.compact-nav .menu-panel-content,
-    body.nav-is-compact .navbar-default .menu-panel-content,
-    body.menu-open .navbar-default .menu-panel-content {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: center;
-        width: min(420px, 72%);
-        min-height: 100%;
-        padding: 18vh 0 9vh;
-    }
-
-    .navbar-default.compact-nav .menu-panel-heading,
-    .navbar-default.compact-nav .menu-panel-rule,
-    .navbar-default.compact-nav .menu-panel-socials,
-    body.nav-is-compact .navbar-default .menu-panel-heading,
-    body.nav-is-compact .navbar-default .menu-panel-rule,
-    body.nav-is-compact .navbar-default .menu-panel-socials,
-    body.menu-open .navbar-default .menu-panel-heading,
-    body.menu-open .navbar-default .menu-panel-rule,
-    body.menu-open .navbar-default .menu-panel-socials {
-        display: block;
-    }
-
-    .navbar-default.compact-nav .menu-panel-heading,
-    body.nav-is-compact .navbar-default .menu-panel-heading,
-    body.menu-open .navbar-default .menu-panel-heading {
-        color: #aaa;
-        font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: calc(14px - var(--site-text-scale));
-        font-weight: 700;
-        letter-spacing: 0;
-        line-height: 1;
-        margin: 0;
-        text-transform: uppercase;
-    }
-
-    .navbar-default.compact-nav .menu-panel-rule,
-    body.nav-is-compact .navbar-default .menu-panel-rule,
-    body.menu-open .navbar-default .menu-panel-rule {
-        height: 1px;
-        width: 100%;
-        margin: 42px 0 88px;
-        background: rgba(255, 255, 255, 0.18);
-    }
-
-    body.menu-open .navbar-default .navbar-collapse,
-    body.menu-open .navbar-default.compact-nav .navbar-collapse,
-    body.menu-open.nav-is-compact .navbar-default .navbar-collapse {
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-        margin: 0;
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li {
-        float: none;
-        margin: 0;
-        text-align: left;
-        opacity: 0;
-        -webkit-transform: translateX(42px);
-        transform: translateX(42px);
-    }
-
-    body.menu-open .navbar-default.compact-nav .navbar-collapse .navbar-nav li,
-    body.menu-open.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li {
-        opacity: 1;
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li a,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li a,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a {
-        display: inline-block;
-        padding: 8px 0;
-        color: #fff;
-        font-family: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: clamp(48px, 7vw, 86px);
-        font-weight: 500;
-        letter-spacing: 0;
-        line-height: 1.15;
-        text-transform: none;
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li a::after,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li a::after,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a::after {
-        right: 0;
-        bottom: 2px;
-        left: 0;
-        height: 3px;
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li a:hover,
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li a:focus,
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav > .active > a,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li a:hover,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li a:focus,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav > .active > a,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a:hover,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a:focus,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav > .active > a {
-        background: transparent !important;
-        color: #fff;
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav > .active > a::before,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav > .active > a::before,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav > .active > a::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: -0.62em;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: #fff;
-        -webkit-transform: translateY(-50%);
-        transform: translateY(-50%);
-    }
-
-    .navbar-default.compact-nav .navbar-collapse .navbar-nav li.hidden,
-    body.nav-is-compact .navbar-default .navbar-collapse .navbar-nav li.hidden,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li.hidden {
-        display: none !important;
-    }
-
-    .navbar-default.compact-nav .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(2),
-    body.nav-is-compact .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(2) {
-        -webkit-transform: translateY(4px) rotate(45deg);
-        transform: translateY(4px) rotate(45deg);
-    }
-
-    .navbar-default.compact-nav .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(3),
-    body.nav-is-compact .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(3) {
-        opacity: 0;
-    }
-
-    .navbar-default.compact-nav .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(4),
-    body.nav-is-compact .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(4) {
-        -webkit-transform: translateY(-4px) rotate(-45deg);
-        transform: translateY(-4px) rotate(-45deg);
-    }
-
-    body.menu-open .navbar-default .navbar-toggle,
-    body.menu-open.nav-is-compact .navbar-default .navbar-toggle {
-        background: #465BE8 !important;
-    }
-
-    .navbar-default.compact-nav .menu-panel-socials,
-    body.nav-is-compact .navbar-default .menu-panel-socials,
-    body.menu-open .navbar-default .menu-panel-socials {
-        margin-top: auto;
-    }
-
-    .navbar-default.compact-nav .menu-social-links,
-    body.nav-is-compact .navbar-default .menu-social-links,
-    body.menu-open .navbar-default .menu-social-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 34px;
-        margin-top: 26px;
-    }
-
-    .navbar-default.compact-nav .menu-social-links a,
-    body.nav-is-compact .navbar-default .menu-social-links a,
-    body.menu-open .navbar-default .menu-social-links a {
-        color: #fff;
-        font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: calc(16px - var(--site-text-scale));
-        font-weight: 400;
-        line-height: 1.2;
-        text-decoration: none;
-    }
-
-    .navbar-default.compact-nav .menu-social-links a:hover,
-    .navbar-default.compact-nav .menu-social-links a:focus,
-    body.nav-is-compact .navbar-default .menu-social-links a:hover,
-    body.nav-is-compact .navbar-default .menu-social-links a:focus,
-    body.menu-open .navbar-default .menu-social-links a:hover,
-    body.menu-open .navbar-default .menu-social-links a:focus {
-        color: #f79327;
-        background: transparent !important;
-    }
-}
-
-/* ----------------------------- SCREENS 767px AND BELOW MOBILE ----------------------------- */
-@media (max-width: 767px) {
-    .navbar-default {
-        border: 0;
-    }
-
-    .navbar-default .portfolio-nav-inner {
-        position: relative;
-        z-index: 1090;
-    }
-
-    .navbar-default .navbar-toggle {
-        position: fixed;
-        top: 18px;
-        right: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        width: 64px;
-        height: 64px;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: #222;
-        z-index: 1100;
-    }
-
-    .navbar-default .navbar-toggle:hover,
-    .navbar-default .navbar-toggle:focus {
-        background: #222 !important;
-    }
-
-    .navbar-default .navbar-toggle .icon-bar {
-        width: 22px;
-        height: 2px;
-        margin: 3px 0;
-    }
-
-    .navbar-default .navbar-collapse {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        display: flex !important;
-        align-items: stretch;
-        justify-content: center;
-        width: 100vw;
-        height: 100vh !important;
-        max-height: none;
-        margin: 0;
-        padding: 0 42px;
-        background: #222;
-        border: 0;
-        box-shadow: none;
-        overflow: hidden;
-        -webkit-transform: translateX(100%);
-        transform: translateX(100%);
-        z-index: 1080;
-    }
-
-    body.menu-open .navbar-default .navbar-collapse {
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
-
-    .navbar-default .menu-panel-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        width: 100%;
-        min-height: 100%;
-        padding: 16vh 0 7vh;
-    }
-
-    body.menu-open .navbar-default .menu-panel-heading,
-    body.menu-open .navbar-default .menu-panel-rule,
-    body.menu-open .navbar-default .menu-panel-socials {
-        display: block;
-    }
-
-    body.menu-open .navbar-default .menu-panel-heading {
-        color: #aaa;
-        font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: calc(12px - var(--site-text-scale));
-        font-weight: 700;
-        line-height: 1;
-        text-transform: uppercase;
-    }
-
-    body.menu-open .navbar-default .menu-panel-rule {
-        height: 1px;
-        width: 100%;
-        margin: 28px 0 56px;
-        background: rgba(255, 255, 255, 0.18);
-    }
-
-    .navbar-default .navbar-collapse .navbar-nav {
-        width: 100%;
-        margin: 0;
-    }
-
-    .navbar-default .navbar-collapse .navbar-nav li {
-        margin: 0;
-        opacity: 0;
-        -webkit-transform: translateX(32px);
-        transform: translateX(32px);
-    }
-
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li {
-        opacity: 1;
-        -webkit-transform: translateX(0);
-        transform: translateX(0);
-    }
-
-    .navbar-default .navbar-collapse .navbar-nav li a {
-        display: inline-block;
-        padding: 8px 0;
-        color: #fff;
-        font-family: "Geist", "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: clamp(42px, 15vw, 70px);
-        font-weight: 500;
-        letter-spacing: 0;
-        line-height: 1.15;
-        text-transform: none;
-    }
-
-    .navbar-default .navbar-collapse .navbar-nav li a::after {
-        right: 0;
-        bottom: 2px;
-        left: 0;
-        height: 3px;
-    }
-
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav > .active > a,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a:hover,
-    body.menu-open .navbar-default .navbar-collapse .navbar-nav li a:focus {
-        background: transparent !important;
-        color: #fff;
-    }
-
-    .navbar-default .navbar-collapse .navbar-nav li.hidden {
-        display: none !important;
-    }
-
-    .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(2) {
-        -webkit-transform: translateY(4px) rotate(45deg);
-        transform: translateY(4px) rotate(45deg);
-    }
-
-    .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(3) {
-        opacity: 0;
-    }
-
-    .navbar-default .navbar-toggle[aria-expanded="true"] .icon-bar:nth-of-type(4) {
-        -webkit-transform: translateY(-4px) rotate(-45deg);
-        transform: translateY(-4px) rotate(-45deg);
-    }
-
-    body.menu-open .navbar-default .navbar-toggle {
-        background: #465BE8 !important;
-    }
-
-    body.menu-open .navbar-default .menu-panel-socials {
-        margin-top: auto;
-    }
-
-    body.menu-open .navbar-default .menu-social-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 22px;
-        margin-top: 22px;
-    }
-
-    body.menu-open .navbar-default .menu-social-links a {
-        color: #fff;
-        font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: calc(14px - var(--site-text-scale));
-        line-height: 1.2;
-        text-decoration: none;
-    }
 }
 
 /* ------------------------------------------------- SECTIONS ------------------------------------------------- */
@@ -1040,7 +590,7 @@ body.menu-open .footer-section {
     }
 
     .navbar-default .navbar-collapse .navbar-nav {
-        margin: 7.5px 0;
+        margin: 0;
         width: 100%;
     }
 
@@ -1066,6 +616,163 @@ body.menu-open .footer-section {
         right: 0;
         bottom: 8px;
         left: 0;
+    }
+}
+
+/* Project links within the existing Portfolio navigation item. */
+#page-top .portfolio-menu {
+    position: relative;
+}
+
+#page-top .portfolio-menu-heading {
+    align-items: center;
+    display: flex;
+}
+
+#page-top .portfolio-submenu-toggle {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    display: inline-flex;
+    height: 44px;
+    justify-content: center;
+    margin-left: -10px;
+    padding: 0;
+    width: 28px;
+}
+
+#page-top .portfolio-submenu-toggle:hover,
+#page-top .portfolio-submenu-toggle:focus-visible {
+    color: var(--color-accent);
+}
+
+#page-top .portfolio-submenu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+#page-top .portfolio-chevron {
+    border-bottom: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    height: 7px;
+    transform: rotate(45deg);
+    transition: transform 220ms ease;
+    width: 7px;
+}
+
+#page-top .portfolio-menu.is-open .portfolio-chevron,
+#page-top:not(.js-project-nav) .portfolio-menu:hover .portfolio-chevron,
+#page-top:not(.js-project-nav) .portfolio-menu:focus-within .portfolio-chevron {
+    transform: rotate(225deg);
+}
+
+#page-top .portfolio-menu > .portfolio-submenu {
+    background: rgba(18, 45, 40, .96);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .14);
+    display: none;
+    left: 0;
+    list-style: none;
+    margin: 0;
+    max-height: calc(100dvh - 64px);
+    min-width: 280px;
+    overflow-y: auto;
+    padding: 10px 0;
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+}
+
+#page-top.js-project-nav .portfolio-menu.is-open > .portfolio-submenu,
+#page-top:not(.js-project-nav) .portfolio-menu:hover > .portfolio-submenu,
+#page-top:not(.js-project-nav) .portfolio-menu:focus-within > .portfolio-submenu {
+    display: block;
+}
+
+#page-top .navbar-default .navbar-nav .portfolio-submenu li {
+    float: none;
+    opacity: 1;
+    transform: none;
+}
+
+#page-top .navbar-default .navbar-nav .portfolio-submenu li a {
+    color: #fff;
+    display: block;
+    font-family: var(--font-meta);
+    font-size: calc(13px - var(--site-text-scale));
+    font-weight: 400;
+    letter-spacing: .2px;
+    line-height: 1.35;
+    padding: 8px 18px 8px 26px;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+#page-top .navbar-default .navbar-nav .portfolio-submenu li a::after {
+    bottom: 5px;
+    height: 1px;
+    left: 26px;
+    right: 18px;
+}
+
+#page-top .navbar-default .navbar-nav .portfolio-submenu li a:is(:hover, :focus),
+#page-top .navbar-default .navbar-nav .portfolio-submenu li a[aria-current="page"] {
+    color: var(--color-accent);
+}
+
+#page-top .navbar-default .navbar-nav .portfolio-submenu li a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+    #page-top .navbar-default .portfolio-nav-inner {
+        position: relative;
+    }
+
+    #page-top .navbar-default .navbar-collapse.in {
+        background: rgba(18, 45, 40, .96);
+        bottom: auto;
+        left: 0;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 24px 15px;
+        position: absolute;
+        right: 0;
+        top: 64px;
+        width: 100%;
+    }
+
+    #page-top .portfolio-submenu-toggle {
+        margin-left: 0;
+        width: 44px;
+    }
+
+    #page-top .portfolio-menu > .portfolio-submenu {
+        background: transparent;
+        box-shadow: none;
+        max-height: none;
+        min-width: 0;
+        overflow: visible;
+        padding: 0 0 8px;
+        position: static;
+        width: 100%;
+    }
+
+    #page-top .navbar-default .navbar-nav .portfolio-submenu li a {
+        padding: 7px 0 7px 20px;
+        white-space: normal;
+    }
+
+    #page-top .navbar-default .navbar-nav .portfolio-submenu li a::after {
+        left: 20px;
+        right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-top .portfolio-chevron {
+        transition: none;
     }
 }
 

@@ -33,9 +33,12 @@ The hero overview and role sections use the same block markup. Ocado Christmas S
 | `--space-project-paragraph` | 20px | 20px | Between body paragraphs |
 | `--space-project-list-item` | 18px | 18px | Between list items |
 | `--space-project-list-indent` | 24px | 24px | List indent and slash position |
-| `--space-project-showcase` | 70px | 36px | Standard showcase/gallery spacing |
-| `--space-project-intro-showcase` | 22px | 22px | Intro end spacing |
+| `--space-project-showcase` | 70px | 36px | Spacing between separate showcases and gallery content |
+| `--space-project-intro-showcase` | 48px desktop (1200px+), 40px tablet (768–1199px) | 32px | Intro to first visual frame |
+| `--space-project-showcase-end` | 40px | 24px | Final visual frame to the end of its outer showcase |
 | `--space-project-next` | 42px | 32px | Next-project navigation top spacing |
+
+Bootstrap's `.container::before` and `.container::after` clearfix pseudo-elements were becoming extra grid items in `.container.case-study-stack`. The scoped rule in `css/projects.css` suppresses them without changing Bootstrap. This removes the extra block gap from the top and bottom of the main written content area.
 
 All standard project h2 headings use Geist, 600 weight, 1.2 line height, and `--font-size-project-heading` (26px above 991px, 25px at 768–991px, 24px below 768px). Standard paragraphs and list items use Roboto Slab, 400 weight, 1.75 line height, `#444`, and `--font-size-project-copy` (18px, 17px, 16px at the same ranges). Strong text retains bold weight. Metadata uses Montserrat via `--font-meta`, 22px, and a shared Expertise → Client → Agency → Project date order. Client preview typography remains scoped in `previews.css`.
 
@@ -43,23 +46,41 @@ Removed the adjacent Bootstrap-row spacing rule, the sibling-dependent Tools pad
 
 ## Verification
 
-- `python scripts/validate-project-structure.py`: passed for all nine project pages and the template. It parses the HTML tree, checks exact parent/child structure, headings, metadata, IDs, `aria-labelledby`, optional blocks and inline style overrides.
-- A temporary malformed block was rejected by the validator, confirming the failure path.
+- `python scripts/validate-project-structure.py`: passed for all nine project pages and the template, discovered automatically. It checks exact parent/child structure, required and optional block counts and order, headings, metadata, duplicate IDs across all elements, `aria-labelledby`, extra classes and inline styles.
+- Temporary fixtures confirmed discovery of a future project, exclusion of a standalone preview, and rejection of eight malformed structures covering required blocks, duplicates, order, classes, inline styling and IDs. The shared JavaScript browser discovery also found the future fixture and excluded the preview.
+- Failure-path checks confirmed browser QA rejects incorrect outer spacing and a typography change in the second paragraph of a block.
 - `python scripts/validate-site.py`: passed for all 14 pages and CSS URLs; zero invalid local references.
 - `npm run minify:css`: passed; generated stylesheets were rebuilt from the four source stylesheets.
 - `node --check scripts/qa-pages.cjs`, `node --check scripts/qa-firefox.cjs` and `node --check scripts/qa-interactions-firefox.cjs`: passed.
 - Comparison against `HEAD`: all 122 written paragraphs and list items across the ten files retain the same text; all image/source paths and link destinations are unchanged.
-- `npm run qa:firefox:pages`: 160 page/viewport combinations, zero failures. This covers the nine projects and template at 14 widths, plus four supporting pages at five representative widths.
+- `npm run qa:firefox:pages`: 160 page/viewport combinations, zero failures. This covers the nine projects and template at 14 widths, plus four supporting pages at five representative widths. It verified the measured 70px/36px outer spacing, the 48px/32px block gaps, and computed typography for every paragraph and list item.
 - `npm run qa:firefox:interactions`: five checks, zero failures. The checks cover preview size controls, plan selection, gallery navigation and the mobile show-more control.
 - Visual review of the Firefox captures: Winetourism and template full pages at 390px, Winetourism at 1440px, several other mobile full pages, and the below-the-fold Contribution, Achievements and Software & Tools captures across the project pages. No new layout issue was found in those captures.
 
-The Firefox browser QA checks every reusable written block at 1920, 1440, 1200, 1199, 1024, 901, 900, 835, 834, 768, 767, 576, 575 and 390px. It records computed typography, dimensions, margins, padding, and actual heading/body, paragraph, list item and adjacent-block gaps with `getBoundingClientRect()`. It compares equivalent components with a 1px tolerance, checks font loading and overflow, and exits nonzero on failures. The full set of 546 measured blocks is in [project-spacing-measurements.csv](project-spacing-measurements.csv).
+The Firefox browser QA checks every reusable written block at 1920, 1440, 1200, 1199, 1024, 901, 900, 835, 834, 768, 767, 576, 575 and 390px. It records computed typography for every paragraph and list item, dimensions, margins, padding, outer top and bottom distances, and actual heading/body, paragraph, list item and adjacent-block gaps with `getBoundingClientRect()`. It compares equivalent components with a 1px tolerance, checks font loading and overflow, and exits nonzero on failures. The full set of 546 measured blocks, including repeated outer measurements for each page and width, is in [project-spacing-measurements.csv](project-spacing-measurements.csv).
 
-Firefox saved `results.json`, `report.md`, 20 full-page screenshots and 78 individual block screenshots in `%TEMP%\portfolio-qa\project-structure-firefox`. These temp files are local QA artifacts and may be cleared by the operating system. The Chrome-based scripts remain available but were not run because Chrome did not start here; the recorded browser result is Firefox only. No pre-change browser baseline exists for a visual before/after comparison.
+The subsequent showcase spacing correction uses shared outer showcase and visual frame markers while preserving each image composition. Its rendered before-and-after measurements for every project and the template are in [project-showcase-spacing-report.md](project-showcase-spacing-report.md), with all tested widths in [project-showcase-spacing-comparison.csv](project-showcase-spacing-comparison.csv).
+
+Firefox saved `results.json`, `report.md`, 20 full-page screenshots, 78 individual block screenshots and 30 showcase transition screenshots in `%TEMP%\portfolio-qa\project-structure-firefox`. These temp files are local QA artifacts and may be cleared by the operating system. The Chrome-based scripts remain available but were not run because Chrome did not start here; the recorded browser result is Firefox only. No pre-change browser baseline exists for the earlier written-content refactor; the later showcase-spacing correction has a separate before-and-after baseline.
 
 ### Rendered spacing matrix
 
 Actual Firefox gap in pixels from the end of one written block's content to the next heading. Every measured heading-to-body gap was 14px. Paragraph gaps were 20px and list-item gaps were 18px where those elements occurred.
+
+| Project | Outer top/bottom at 1440px | Outer top/bottom at 768px | Outer top/bottom at 390px |
+| --- | ---: | ---: | ---: |
+| Ascenta | 70/70 | 70/70 | 36/36 |
+| Declare Cloud | 70/70 | 70/70 | 36/36 |
+| Gen-Infinity | 70/70 | 70/70 | 36/36 |
+| Lovefetti | 70/70 | 70/70 | 36/36 |
+| Ocado Brandshops | 70/70 | 70/70 | 36/36 |
+| Ocado Campaign Banners | 70/70 | 70/70 | 36/36 |
+| Ocado Christmas Shop | 70/70 | 70/70 | 36/36 |
+| Ocado Email Design | 70/70 | 70/70 | 36/36 |
+| Winetourism | 70/70 | 70/70 | 36/36 |
+| Project template | 70/70 | 70/70 | 36/36 |
+
+All 14 tested widths measured 70px on both outer edges above 767px and 36px on both outer edges at 767px and below. The following table records the adjacent written-block gap, which remained unchanged.
 
 | Project | 1920px | 1440px | 1024px | 768px | 390px |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -1,16 +1,21 @@
 {
   "scripts": {
+    "generate:projects": "node scripts/generate-project-links.cjs",
     "minify:css": "postcss css/global.css -o css/global.min.css && postcss css/home.css -o css/home.min.css && postcss css/projects.css -o css/projects.min.css && postcss css/previews.css -o css/previews.min.css",
-    "validate:projects": "python scripts/validate-project-structure.py",
+    "minify:js": "terser js/agency.js -c -m -o js/agency.min.js",
+    "validate:projects": "python scripts/validate-project-structure.py && node scripts/generate-project-links.cjs --check",
+    "build": "npm run generate:projects && npm run minify:css && npm run minify:js && npm run validate:projects && python scripts/validate-site.py",
     "qa:pages": "node scripts/qa-pages.cjs",
     "qa:firefox:pages": "node scripts/qa-firefox.cjs",
     "qa:firefox:interactions": "node scripts/qa-interactions-firefox.cjs",
-    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions"
+    "qa:firefox:nav": "node scripts/qa-project-nav-firefox.cjs",
+    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions && npm run qa:firefox:nav"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
     "cssnano": "^7.0.7",
-    "postcss-pxtorem": "^6.1.0"
+    "postcss-pxtorem": "^6.1.0",
+    "terser": "^5.51.4"
   },
   "dependencies": {
     "postcss-cli": "^11.0.1"

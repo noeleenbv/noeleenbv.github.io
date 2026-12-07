@@ -2,9 +2,16 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const projectData = require('../data/projects.json');
 
-const projects = ['ascenta', 'declare-cloud', 'gen-infinity', 'lovefetti', 'ocado-brandshops', 'ocado-campaign-banners', 'ocado-christmas-shop', 'ocado-email-design', 'winetourism', 'project-template'];
-const otherPages = ['index', 'ascenta-brand-adherence', 'ascenta-p2p-texting', 'declare-cloud-responsive'];
+function discoverPages(rootDir = process.cwd()) {
+  const htmlPages = fs.readdirSync(rootDir, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.html'))
+    .map(entry => path.basename(entry.name, '.html')).sort();
+  const projects = htmlPages.filter(page => /<[a-z][\w-]*\b[^>]*\bclass\s*=\s*["'][^"']*\bcase-study-(?:intro|content)\b/.test(fs.readFileSync(path.join(rootDir, `${page}.html`), 'utf8')));
+  return { projects, otherPages: htmlPages.filter(page => !projects.includes(page)) };
+}
+const { projects, otherPages } = discoverPages();
 const widths = [1920, 1440, 1200, 1199, 1024, 901, 900, 835, 834, 768, 767, 576, 575, 390];
 const outputDir = path.join(os.tmpdir(), 'portfolio-qa', 'project-structure');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -24,6 +31,79 @@ function probe() {
       const css = getComputedStyle(element);
       return Object.fromEntries(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'color', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'].map(key => [key, css[key]]));
     };
+    const outer = document.querySelector('.case-study-content');
+    const contentStack = outer?.querySelector(':scope > .container.case-study-stack');
+    const contentBlocks = contentStack ? [...contentStack.children].filter(child => child.classList.contains('case-study-block')) : [];
+    const outerBox = outer ? box(outer) : null;
+    const outerStyle = outer ? getComputedStyle(outer) : null;
+    const outerSpacing = outerBox && contentBlocks.length ? {
+      top: box(contentBlocks[0]).top - outerBox.top,
+      bottom: outerBox.bottom - box(contentBlocks.at(-1)).bottom,
+      paddingTop: parseFloat(outerStyle.paddingTop),
+      paddingBottom: parseFloat(outerStyle.paddingBottom)
+    } : null;
+    const main = document.querySelector('main.case-study-main');
+    const projectMenu = document.querySelector('.portfolio-menu');
+    const projectSubmenu = projectMenu?.querySelector('.portfolio-submenu');
+    const projectToggle = projectMenu?.querySelector('.portfolio-submenu-toggle');
+    const projectNavigation = projectSubmenu && projectToggle ? {
+      links: [...projectSubmenu.querySelectorAll('a')].map(link => ({ href: link.getAttribute('href'), text: link.textContent.trim(), current: link.getAttribute('aria-current') })),
+      expanded: projectToggle.getAttribute('aria-expanded'),
+      controls: projectToggle.getAttribute('aria-controls'),
+      submenuId: projectSubmenu.id,
+      display: getComputedStyle(projectSubmenu).display
+    } : null;
+    const hero = main?.querySelector(':scope > .case-study-hero');
+    const topNav = hero?.querySelector('.case-study-top-nav');
+    const topBack = topNav?.querySelector(':scope > .case-study-back:not(.case-study-top-next)');
+    const topNext = topNav?.querySelector(':scope > .case-study-top-next');
+    const projectTitle = hero?.querySelector('h1');
+    const topNavigation = topNav && topBack && topNext && projectTitle ? {
+      box: box(topNav), back: box(topBack), next: box(topNext), title: box(projectTitle),
+      column: box(topNav.parentElement),
+      columnPaddingLeft: parseFloat(getComputedStyle(topNav.parentElement).paddingLeft),
+      columnPaddingRight: parseFloat(getComputedStyle(topNav.parentElement).paddingRight),
+      backStyle: style(topBack), nextStyle: style(topNext),
+      backArrowStyle: style(topBack.querySelector('i')), nextArrowStyle: style(topNext.querySelector('i')),
+      display: getComputedStyle(topNav).display,
+      direction: getComputedStyle(topNav).flexDirection,
+      backHref: topBack.getAttribute('href'),
+      nextHref: topNext.getAttribute('href'),
+      bottomHref: main?.querySelector('.case-study-next-link')?.getAttribute('href')
+    } : null;
+    const meta = hero?.querySelector('.case-study-meta-inline');
+    const divider = hero?.querySelector('.case-study-intro-divider');
+    const overview = hero?.querySelector('.case-study-intro .case-study-block > h2');
+    const bottomNav = main?.querySelector('.case-study-next-nav');
+    const introDivider = meta && divider && overview && bottomNav ? {
+      meta: box(meta), line: box(divider), overview: box(overview),
+      column: box(divider.parentElement),
+      columnPaddingLeft: parseFloat(getComputedStyle(divider.parentElement).paddingLeft),
+      columnPaddingRight: parseFloat(getComputedStyle(divider.parentElement).paddingRight),
+      border: Object.fromEntries(['borderTopWidth', 'borderTopStyle', 'borderTopColor'].map(key => [key, getComputedStyle(divider)[key]])),
+      bottomBorder: Object.fromEntries(['borderTopWidth', 'borderTopStyle', 'borderTopColor'].map(key => [key, getComputedStyle(bottomNav)[key]]))
+    } : null;
+    const introEnd = hero?.querySelector('.case-study-intro > .case-study-block:last-child');
+    const firstShowcaseContent = main?.querySelector('.case-study-showcase-content');
+    const lastShowcaseOuter = outer?.previousElementSibling;
+    const lastShowcaseContent = lastShowcaseOuter?.querySelectorAll('.case-study-showcase-content');
+    const finalContent = lastShowcaseContent?.[lastShowcaseContent.length - 1];
+    const firstWrittenHeading = outer?.querySelector('.case-study-block > h2');
+    const showcaseTransition = introEnd && firstShowcaseContent && lastShowcaseOuter && finalContent && firstWrittenHeading ? {
+      introToFirst: box(firstShowcaseContent).top - box(introEnd).bottom,
+      finalContentToEnd: box(lastShowcaseOuter).bottom - box(finalContent).bottom,
+      endToWritten: box(outer).top - box(lastShowcaseOuter).bottom,
+      writtenToHeading: box(firstWrittenHeading).top - box(outer).top,
+      finalContentToHeading: box(firstWrittenHeading).top - box(finalContent).bottom,
+      firstOuterClass: firstShowcaseContent.closest('.case-study-showcase-outer')?.className || null,
+      finalOuterClass: lastShowcaseOuter.className,
+      screenshot: {
+        x: 0,
+        y: Math.max(0, Math.floor(box(finalContent).bottom + scrollY - 120)),
+        width: innerWidth,
+        height: Math.ceil(box(firstWrittenHeading).bottom + scrollY + 100) - Math.max(0, Math.floor(box(finalContent).bottom + scrollY - 120))
+      }
+    } : null;
     const blocks = [...document.querySelectorAll('.case-study-stack > .case-study-block')].map(block => {
       const heading = block.querySelector(':scope > h2');
       const body = block.querySelector(':scope > .case-study-block-body');
@@ -40,8 +120,8 @@ function probe() {
         structure: `${block.tagName.toLowerCase()}.${block.className} > ${heading.tagName.toLowerCase()} + ${body.tagName.toLowerCase()}.${body.className}`,
         heading: { style: style(heading), box: headingBox },
         body: { style: style(body), box: box(body) },
-        paragraph: style(paragraphs[0]),
-        listItem: style(listItems[0]),
+        paragraphs: [...body.querySelectorAll('p')].map(style),
+        listItems: [...body.querySelectorAll('li')].map(style),
         bold: style(body.querySelector('strong')),
         block: { style: style(block), box: blockBox },
         headingToContent: box(first).top - headingBox.bottom,
@@ -57,9 +137,32 @@ function probe() {
       scrollWidth: document.documentElement.scrollWidth,
       pageHeight: document.documentElement.scrollHeight,
       brokenImages: [...document.images].filter(image => image.complete && image.naturalWidth === 0).map(image => image.currentSrc || image.src),
+      winetourismImages: [...document.querySelectorAll('.winetourism-showcase img')].map(image => ({
+        source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+        renderedWidth: image.getBoundingClientRect().width
+      })),
+      winetourismThumbnail: (() => {
+        const image = document.querySelector('#work img[src="img/portfolio/winetourism-thumbnail-preview.png"]');
+        return image ? { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+          renderedWidth: image.getBoundingClientRect().width } : null;
+      })(),
+      ocadoBannerImage: (() => {
+        const image = document.querySelector('.ocado-campaign-banners-page .case-study-image-group img');
+        return image ? { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+          renderedWidth: image.getBoundingClientRect().width } : null;
+      })(),
+      ocadoBrandshopsImages: [...document.querySelectorAll('.case-study-image-grid[data-brandshops-gallery] img')].map(image => ({
+        source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+        renderedWidth: image.getBoundingClientRect().width
+      })),
       unloadedStyles: [...document.querySelectorAll('link[rel=stylesheet]')].filter(link => link.href.startsWith('file:') && !link.sheet).map(link => link.href),
       fonts: [...document.fonts].filter(face => /Geist|Montserrat|Roboto Slab/.test(face.family)).map(face => ({ family: face.family, status: face.status })),
-      tokens: Object.fromEntries(['--space-project-paragraph', '--space-project-list-item'].map(name => [name, parseFloat(getComputedStyle(document.body).getPropertyValue(name))])),
+      tokens: Object.fromEntries(['--space-project-outer', '--space-project-block', '--space-project-meta-divider', '--space-project-paragraph', '--space-project-list-item', '--space-project-intro-showcase', '--space-project-showcase-end'].map(name => [name, parseFloat(getComputedStyle(document.body).getPropertyValue(name))])),
+      outerSpacing,
+      projectNavigation,
+      topNavigation,
+      introDivider,
+      showcaseTransition,
       blocks
     };
   })();
@@ -67,20 +170,129 @@ function probe() {
 
 function compare(actual, expected, label, context, failures, pixels = false) {
   if (actual == null || expected == null) return;
-  const different = pixels ? Math.abs(actual - expected) > 1 : actual !== expected;
+  const different = pixels ? !Number.isFinite(actual) || !Number.isFinite(expected) || Math.abs(actual - expected) > 1 : actual !== expected;
   if (different) failures.push(`${context}: ${label}: ${JSON.stringify(actual)} vs ${JSON.stringify(expected)}`);
 }
 
 function check(results) {
   const failures = [];
   const reference = new Map();
+  const published = projectData.filter(project => project.published);
+  if (!projects.length) failures.push('No main case-study pages discovered');
   for (const result of results) {
     const context = `${result.page}@${result.targetWidth}`;
     if (result.scrollWidth > result.width + 1) failures.push(`${context}: ${result.scrollWidth}px horizontal overflow`);
     if (result.brokenImages.length) failures.push(`${context}: ${result.brokenImages.length} broken loaded images`);
     if (result.unloadedStyles.length) failures.push(`${context}: ${result.unloadedStyles.length} unloaded local stylesheets`);
+    if (result.page === 'index') {
+      const image = result.winetourismThumbnail;
+      if (!image) failures.push(`${context}: Winetourism PNG thumbnail missing`);
+      else {
+        compare(image.naturalWidth, 1280, 'Winetourism thumbnail intrinsic width', context, failures);
+        compare(image.naturalHeight, 747, 'Winetourism thumbnail intrinsic height', context, failures);
+        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: Winetourism thumbnail is upscaled`);
+      }
+    }
+    if (result.page === 'winetourism' && [4096, 1440, 768, 390].includes(result.targetWidth)) {
+      const version = result.targetWidth >= 835 ? 'desktop' : 'tablet';
+      for (const [index, name] of ['landing-page', 'tours-page'].entries()) {
+        const image = result.winetourismImages[index];
+        if (!image) { failures.push(`${context}: ${name} image missing`); continue; }
+        const expected = version === 'desktop' ? [3840, index ? 4870 : 1734] : [1251, index ? 2837 : 1199];
+        if (!image.source.endsWith(`/winetourism-site/${name}-${version}.png`)) failures.push(`${context}: wrong ${name} PNG source: ${image.source}`);
+        compare(image.naturalWidth, expected[0], `${name} PNG intrinsic width`, context, failures);
+        compare(image.naturalHeight, expected[1], `${name} PNG intrinsic height`, context, failures);
+        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} PNG is upscaled`);
+      }
+    }
+    if (result.page === 'ocado-campaign-banners' && [1440, 768, 390].includes(result.targetWidth)) {
+      const image = result.ocadoBannerImage;
+      if (!image || !image.source.endsWith('/img/portfolio/ocado-banners-preview.png')) failures.push(`${context}: Ocado banner PNG is missing`);
+      else {
+        compare(image.naturalWidth, 1806, 'Ocado banner PNG intrinsic width', context, failures);
+        compare(image.naturalHeight, 5910, 'Ocado banner PNG intrinsic height', context, failures);
+        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: Ocado banner PNG is upscaled`);
+      }
+    }
+    if (result.page === 'ocado-brandshops' && [1440, 768, 390].includes(result.targetWidth)) {
+      const expectedImages = [['brindisa', 4281], ['daylesford', 4299], ['peroni', 4724], ['wholegood', 4306]];
+      compare(result.ocadoBrandshopsImages.length, expectedImages.length, 'Brandshops image count', context, failures);
+      for (const [index, [name, height]] of expectedImages.entries()) {
+        const image = result.ocadoBrandshopsImages[index];
+        if (!image || !image.source.endsWith(`/img/portfolio/${name}-preview.png`)) failures.push(`${context}: ${name} PNG is missing`);
+        else {
+          compare(image.naturalWidth, 1825, `${name} PNG intrinsic width`, context, failures);
+          compare(image.naturalHeight, height, `${name} PNG intrinsic height`, context, failures);
+          if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} PNG is upscaled`);
+        }
+      }
+    }
+    if (!result.projectNavigation) failures.push(`${context}: Portfolio submenu is missing`);
+    else {
+      const nav = result.projectNavigation;
+      const expectedLinks = [{ href: result.page === 'index' ? '#work' : 'index.html#work', text: 'View all projects', current: null },
+        ...published.map(project => ({ href: project.url, text: project.title, current: (project.url === `${result.page}.html` || project.previews?.includes(`${result.page}.html`)) ? 'page' : null }))];
+      compare(JSON.stringify(nav.links), JSON.stringify(expectedLinks), 'Portfolio submenu links and active state', context, failures);
+      compare(nav.expanded, 'false', 'initial Portfolio submenu state', context, failures);
+      compare(nav.controls, nav.submenuId, 'Portfolio submenu control target', context, failures);
+      compare(nav.display, 'none', 'initial Portfolio submenu visibility', context, failures);
+    }
     if (!projects.includes(result.page)) continue;
     if (!result.blocks.length) failures.push(`${context}: no canonical written blocks`);
+    const expectedOuter = result.targetWidth <= 767 ? 36 : 70;
+    const expectedBlock = result.targetWidth <= 767 ? 32 : 48;
+    const expectedIntroShowcase = result.targetWidth <= 767 ? 32 : result.targetWidth <= 1199 ? 40 : 48;
+    const expectedShowcaseEnd = result.targetWidth <= 767 ? 24 : 40;
+    compare(result.tokens['--space-project-meta-divider'], 24, 'metadata divider spacing token', context, failures, true);
+    if (!result.introDivider) failures.push(`${context}: metadata divider could not be measured`);
+    else {
+      const divider = result.introDivider;
+      compare(divider.line.top - divider.meta.bottom, result.tokens['--space-project-meta-divider'], 'metadata to divider spacing', context, failures, true);
+      compare(divider.overview.top - divider.line.bottom, result.tokens['--space-project-meta-divider'], 'divider to overview spacing', context, failures, true);
+      compare(divider.line.x, divider.column.x + divider.columnPaddingLeft, 'divider left content boundary', context, failures, true);
+      compare(divider.line.x + divider.line.width, divider.column.x + divider.column.width - divider.columnPaddingRight, 'divider right content boundary', context, failures, true);
+      for (const property of ['borderTopWidth', 'borderTopStyle', 'borderTopColor']) {
+        compare(divider.border[property], divider.bottomBorder[property], `divider ${property}`, context, failures);
+      }
+    }
+    if (!result.topNavigation) failures.push(`${context}: top project navigation could not be measured`);
+    else {
+      const nav = result.topNavigation;
+      compare(nav.display, 'flex', 'top navigation display', context, failures);
+      compare(nav.direction, 'row', 'top navigation direction', context, failures);
+      compare(nav.back.top, nav.next.top, 'top link vertical alignment', context, failures, true);
+      if (nav.back.x + nav.back.width > nav.next.x + 1) failures.push(`${context}: top links overlap`);
+      compare(nav.back.x + parseFloat(nav.backStyle.paddingLeft), nav.column.x + nav.columnPaddingLeft, 'Back to work content boundary', context, failures, true);
+      compare(nav.next.x + nav.next.width - parseFloat(nav.nextStyle.paddingRight), nav.column.x + nav.column.width - nav.columnPaddingRight, 'Next project content boundary', context, failures, true);
+      compare(nav.title.top - nav.box.bottom, result.targetWidth <= 767 ? 38 : 64, 'top navigation to title spacing', context, failures, true);
+      compare(nav.nextHref, nav.bottomHref, 'top and bottom next destination', context, failures);
+      for (const property of ['fontFamily', 'fontSize', 'fontWeight', 'color']) {
+        compare(nav.nextStyle[property], nav.backStyle[property], `top link ${property}`, context, failures);
+        compare(nav.nextArrowStyle[property], nav.backArrowStyle[property], `top arrow ${property}`, context, failures);
+      }
+    }
+    compare(result.tokens['--space-project-outer'], expectedOuter, 'outer spacing token', context, failures, true);
+    compare(result.tokens['--space-project-block'], expectedBlock, 'block spacing token', context, failures, true);
+    compare(result.tokens['--space-project-intro-showcase'], expectedIntroShowcase, 'intro-to-showcase token', context, failures, true);
+    compare(result.tokens['--space-project-showcase-end'], expectedShowcaseEnd, 'showcase end token', context, failures, true);
+    if (!result.outerSpacing) failures.push(`${context}: outer content spacing could not be measured`);
+    else {
+      compare(result.outerSpacing.top, expectedOuter, 'outer top spacing', context, failures, true);
+      compare(result.outerSpacing.bottom, expectedOuter, 'outer bottom spacing', context, failures, true);
+      compare(result.outerSpacing.paddingTop, expectedOuter, 'outer top padding', context, failures, true);
+      compare(result.outerSpacing.paddingBottom, expectedOuter, 'outer bottom padding', context, failures, true);
+    }
+    if (!result.showcaseTransition) failures.push(`${context}: showcase transition could not be measured`);
+    else {
+      const transition = result.showcaseTransition;
+      if (!transition.firstOuterClass?.split(' ').includes('case-study-showcase-outer')) failures.push(`${context}: first visual content lacks a shared outer showcase`);
+      if (!transition.finalOuterClass?.split(' ').includes('case-study-showcase-end')) failures.push(`${context}: final showcase lacks the shared end class`);
+      compare(transition.introToFirst, result.tokens['--space-project-intro-showcase'], 'introduction to first showcase', context, failures, true);
+      compare(transition.finalContentToEnd, expectedShowcaseEnd, 'final visual content to showcase end', context, failures, true);
+      compare(transition.endToWritten, 0, 'showcase end to written content', context, failures, true);
+      compare(transition.writtenToHeading, expectedOuter, 'written content start to first heading', context, failures, true);
+      compare(transition.finalContentToHeading, expectedShowcaseEnd + expectedOuter, 'final visual content to first heading', context, failures, true);
+    }
     if (result.fonts.some(face => face.status === 'error')) failures.push(`${context}: font loading failure`);
     for (const family of ['Geist', 'Montserrat', 'Roboto Slab']) if (!result.fonts.some(face => face.family.includes(family) && face.status === 'loaded')) failures.push(`${context}: ${family} did not load`);
     if (!reference.has(result.targetWidth)) reference.set(result.targetWidth, result.blocks[0]);
@@ -89,11 +301,13 @@ function check(results) {
       const here = `${context} ${block.section}`;
       compare(block.structure, expected.structure, 'HTML structure', here, failures);
       compare(parseFloat(block.stackGap), parseFloat(expected.stackGap), 'section gap across pages', here, failures, true);
+      compare(parseFloat(block.stackGap), expectedBlock, 'section gap token', here, failures, true);
       for (const property of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'color']) {
         compare(block.heading.style[property], expected.heading.style[property], `heading ${property}`, here, failures);
         compare(block.body.style[property], expected.body.style[property], `body ${property}`, here, failures);
-        const copy = block.paragraph || block.listItem;
-        if (copy) compare(copy[property], block.body.style[property], `copy ${property}`, here, failures);
+        for (const [kind, styles] of [['paragraph', block.paragraphs], ['list item', block.listItems]]) {
+          styles.forEach((copy, index) => compare(copy[property], block.body.style[property], `${kind} ${index + 1} ${property}`, here, failures));
+        }
       }
       compare(block.body.box.x, expected.body.box.x, 'horizontal alignment', here, failures, true);
       compare(block.body.box.width, expected.body.box.width, 'content width', here, failures, true);
@@ -153,6 +367,10 @@ async function main() {
     if (evaluation.exceptionDetails || !evaluation.result.value) throw new Error(`${page}@${width}: measurement failed: ${JSON.stringify(evaluation.exceptionDetails)}`);
     const result = { page, targetWidth: width, ...evaluation.result.value };
     results.push(result);
+    if (projects.includes(page) && [1440, 768, 390].includes(width) && result.showcaseTransition) try {
+      const shot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...result.showcaseTransition.screenshot, scale: 1 } });
+      fs.writeFileSync(path.join(outputDir, `${page}-${width}-showcase-transition.png`), Buffer.from(shot.data, 'base64'));
+    } catch (error) { screenshotFailures.push(`${page}@${width} showcase transition: ${error.message}`); }
     if (projects.includes(page) && [1440, 390].includes(width)) {
       for (const block of result.blocks) {
         const slug = block.section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
@@ -169,8 +387,13 @@ async function main() {
   }
   const failures = [...check(results), ...screenshotFailures];
   fs.writeFileSync(path.join(outputDir, 'results.json'), JSON.stringify({ results, failures }, null, 2));
-  const lines = ['# Project browser consistency QA', '', `Checked ${results.length} page/viewport combinations; ${failures.length} failures.`, '', '| Page | Width | Section | Heading/body gap | Previous block/heading gap | Paragraph gaps | List item gaps |', '| --- | ---: | --- | ---: | ---: | --- | --- |'];
-  for (const result of results.filter(item => projects.includes(item.page))) for (const block of result.blocks) lines.push(`| ${result.page} | ${result.targetWidth} | ${block.section} | ${round(block.headingToContent)} | ${block.precedingContentToHeading == null ? '—' : round(block.precedingContentToHeading)} | ${block.paragraphGaps.map(round).join(', ') || '—'} | ${block.listItemGaps.map(round).join(', ') || '—'} |`);
+  const lines = ['# Project browser consistency QA', '', `Checked ${results.length} page/viewport combinations; ${failures.length} failures.`, '', '| Page | Width | Outer top | Outer bottom | Section | Heading/body gap | Previous block/heading gap | Paragraph gaps | List item gaps |', '| --- | ---: | ---: | ---: | --- | ---: | ---: | --- | --- |'];
+  for (const result of results.filter(item => projects.includes(item.page))) for (const block of result.blocks) lines.push(`| ${result.page} | ${result.targetWidth} | ${result.outerSpacing ? round(result.outerSpacing.top) : '—'} | ${result.outerSpacing ? round(result.outerSpacing.bottom) : '—'} | ${block.section} | ${round(block.headingToContent)} | ${block.precedingContentToHeading == null ? '—' : round(block.precedingContentToHeading)} | ${block.paragraphGaps.map(round).join(', ') || '—'} | ${block.listItemGaps.map(round).join(', ') || '—'} |`);
+  lines.push('', '## Showcase transitions', '', '| Page | Width | Intro to first visual | Final visual to showcase end | Showcase end to written area | Written area to first heading | Final visual to first heading |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const result of results.filter(item => projects.includes(item.page))) {
+    const transition = result.showcaseTransition;
+    lines.push(`| ${result.page} | ${result.targetWidth} | ${transition ? round(transition.introToFirst) : '—'} | ${transition ? round(transition.finalContentToEnd) : '—'} | ${transition ? round(transition.endToWritten) : '—'} | ${transition ? round(transition.writtenToHeading) : '—'} | ${transition ? round(transition.finalContentToHeading) : '—'} |`);
+  }
   lines.push('', '## Failures', '', ...(failures.length ? failures.map(failure => `- ${failure}`) : ['None.']), '', `Screenshots and JSON: ${outputDir}`, '');
   fs.writeFileSync(path.join(outputDir, 'report.md'), lines.join('\n'));
   console.log(`Checked ${results.length} page/viewport combinations; ${failures.length} failures. Report: ${path.join(outputDir, 'report.md')}`);
@@ -180,4 +403,4 @@ async function main() {
 
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
 
-module.exports = { projects, otherPages, widths, outputDir, probe, check, round };
+module.exports = { discoverPages, projects, otherPages, widths, outputDir, probe, check, round };

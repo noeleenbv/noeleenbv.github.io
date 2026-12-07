@@ -40,7 +40,26 @@
                     <ul class="nav navbar-nav">
                         <li class="hidden"><a href="index.html"></a></li>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#work">Portfolio</a></li>
+                        <!-- BEGIN GENERATED PROJECT NAVIGATION -->
+                        <li class="portfolio-menu">
+                            <div class="portfolio-menu-heading">
+                                <a href="index.html#work">Portfolio</a>
+                                <button class="portfolio-submenu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-links" aria-label="Show portfolio projects"><span class="portfolio-chevron" aria-hidden="true"></span></button>
+                            </div>
+                            <ul class="portfolio-submenu" id="portfolio-project-links" aria-label="Projects">
+                                <li><a href="index.html#work">View all projects</a></li>
+                                <li><a href="winetourism.html" aria-current="page">Winetourism</a></li>
+                                <li><a href="ascenta.html">Ascenta Website</a></li>
+                                <li><a href="declare-cloud.html">Declare Cloud</a></li>
+                                <li><a href="lovefetti.html">Lovefetti</a></li>
+                                <li><a href="gen-infinity.html">Gen-Infinity</a></li>
+                                <li><a href="ocado-brandshops.html">Ocado Brandshops</a></li>
+                                <li><a href="ocado-email-design.html">Ocado Email Design</a></li>
+                                <li><a href="ocado-campaign-banners.html">Ocado Campaign Banners</a></li>
+                                <li><a href="ocado-christmas-shop.html">Ocado Christmas Shop</a></li>
+                            </ul>
+                        </li>
+                        <!-- END GENERATED PROJECT NAVIGATION -->
                         <li><a href="index.html#about">About</a></li>
                         <li><a href="index.html#contact">Contact</a></li>
                     </ul>
@@ -59,11 +78,16 @@
     <div class="menu-overlay" aria-hidden="true"></div>
 
     <main class="case-study-main">
-        <section class="case-study-hero bg-light-gray">
+        <section class="case-study-hero case-study-hero-has-separate-showcase bg-light-gray">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                        <nav class="case-study-top-nav" aria-label="Project navigation">
+                            <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                            <!-- BEGIN GENERATED NEXT PROJECT TOP -->
+                            <a class="case-study-back case-study-top-next" href="ascenta.html">Next project <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <!-- END GENERATED NEXT PROJECT TOP -->
+                        </nav>
                         <h1>Winetourism</h1>
                         <div class="case-study-meta case-study-meta-inline">
                             <p class="case-study-meta-item"><strong>Expertise:</strong> Website optimisation</p>
@@ -71,6 +95,7 @@
                             <p class="case-study-meta-item"><strong>Agency:</strong> Bish Bash Bosch</p>
                             <p class="case-study-meta-item"><strong>Project date:</strong> 2026</p>
                         </div>
+                        <hr class="case-study-intro-divider">
                         <div class="case-study-stack case-study-intro">
                             <section class="case-study-block" aria-labelledby="winetourism-overview-title">
                                 <h2 id="winetourism-overview-title">Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
@@ -92,16 +117,16 @@
                 </div>
             </div>
         </section>
-        <section class="winetourism-showcase bg-light-gray" aria-label="Winetourism homepage and tours page designs">
-            <picture>
-                <source media="(min-width: 835px)" srcset="img/portfolio/winetourism-site/landing-page-desktop.webp">
-                <img src="img/portfolio/winetourism-site/landing-page-tablet.webp"
+        <section class="winetourism-showcase case-study-showcase-outer case-study-showcase-end bg-light-gray" aria-label="Winetourism homepage and tours page designs">
+            <picture class="case-study-showcase-content">
+                <source media="(min-width: 835px)" srcset="img/portfolio/winetourism-site/landing-page-desktop.png">
+                <img src="img/portfolio/winetourism-site/landing-page-tablet.png"
                     alt="Winetourism South Africa homepage design with navigation, a wine-themed hero and key organisation statistics"
                     width="1251" height="1199" loading="lazy">
             </picture>
-            <picture>
-                <source media="(min-width: 835px)" srcset="img/portfolio/winetourism-site/tours-page-desktop.webp">
-                <img src="img/portfolio/winetourism-site/tours-page-tablet.webp"
+            <picture class="case-study-showcase-content">
+                <source media="(min-width: 835px)" srcset="img/portfolio/winetourism-site/tours-page-desktop.png">
+                <img src="img/portfolio/winetourism-site/tours-page-tablet.png"
                     alt="Winetourism Tailored Wine Tours page design with a wine experience hero, tour details, partner logos and footer"
                     width="1251" height="2837" loading="lazy">
             </picture>
@@ -144,7 +169,9 @@
             <div class="container">
                 <div class="case-study-next-nav">
                     <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                    <!-- BEGIN GENERATED NEXT PROJECT BOTTOM -->
                     <a class="case-study-next-link" href="ascenta.html"><strong>Ascenta Website</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
+                    <!-- END GENERATED NEXT PROJECT BOTTOM -->
                 </div>
             </div>
         </section>

@@ -40,7 +40,26 @@
                     <ul class="nav navbar-nav">
                         <li class="hidden"><a href="index.html"></a></li>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#work">Portfolio</a></li>
+                        <!-- BEGIN GENERATED PROJECT NAVIGATION -->
+                        <li class="portfolio-menu">
+                            <div class="portfolio-menu-heading">
+                                <a href="index.html#work">Portfolio</a>
+                                <button class="portfolio-submenu-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-links" aria-label="Show portfolio projects"><span class="portfolio-chevron" aria-hidden="true"></span></button>
+                            </div>
+                            <ul class="portfolio-submenu" id="portfolio-project-links" aria-label="Projects">
+                                <li><a href="index.html#work">View all projects</a></li>
+                                <li><a href="winetourism.html">Winetourism</a></li>
+                                <li><a href="ascenta.html">Ascenta Website</a></li>
+                                <li><a href="declare-cloud.html" aria-current="page">Declare Cloud</a></li>
+                                <li><a href="lovefetti.html">Lovefetti</a></li>
+                                <li><a href="gen-infinity.html">Gen-Infinity</a></li>
+                                <li><a href="ocado-brandshops.html">Ocado Brandshops</a></li>
+                                <li><a href="ocado-email-design.html">Ocado Email Design</a></li>
+                                <li><a href="ocado-campaign-banners.html">Ocado Campaign Banners</a></li>
+                                <li><a href="ocado-christmas-shop.html">Ocado Christmas Shop</a></li>
+                            </ul>
+                        </li>
+                        <!-- END GENERATED PROJECT NAVIGATION -->
                         <li><a href="index.html#about">About</a></li>
                         <li><a href="index.html#contact">Contact</a></li>
                     </ul>
@@ -59,18 +78,23 @@
     <div class="menu-overlay" aria-hidden="true"></div>
 
     <main class="case-study-main">
-        <section class="case-study-hero bg-light-gray">
+        <section class="case-study-hero case-study-hero-has-separate-showcase bg-light-gray">
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left"
-                                aria-hidden="true"></i> Back to work</a>
+                        <nav class="case-study-top-nav" aria-label="Project navigation">
+                            <a class="case-study-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                            <!-- BEGIN GENERATED NEXT PROJECT TOP -->
+                            <a class="case-study-back case-study-top-next" href="ocado-brandshops.html">Next project <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <!-- END GENERATED NEXT PROJECT TOP -->
+                        </nav>
                         <h1>Declare Cloud</h1>
                         <div class="case-study-meta case-study-meta-inline">
                             <p class="case-study-meta-item"><strong>Expertise:</strong> Brand Design, Web Design, Front-End Development</p>
                             <p class="case-study-meta-item"><strong>Client:</strong> Declare Cloud</p>
                             <p class="case-study-meta-item"><strong>Project date:</strong> 2025</p>
                         </div>
+                        <hr class="case-study-intro-divider">
                         <div class="case-study-stack case-study-intro">
                             <section class="case-study-block" aria-labelledby="declare-cloud-overview-title">
                                 <h2 id="declare-cloud-overview-title">Project overview <i class="fa fa-arrow-right case-study-role-arrow" aria-hidden="true"></i></h2>
@@ -90,9 +114,9 @@
                 </div>
             </div>
         </section>
-        <section class="declare-showcase-section bg-light-gray" aria-label="Responsive Declare Cloud landing page preview">
+        <section class="declare-showcase-section case-study-showcase-outer bg-light-gray" aria-label="Responsive Declare Cloud landing page preview">
             <div class="container">
-                <div class="case-study-image-group preview-side-controls" id="responsive-screens">
+                <div class="case-study-image-group case-study-showcase-content preview-side-controls" id="responsive-screens">
                     <div class="dc-preview-controls" hidden>
                         <label for="dc-preview-width">Drag to resize</label>
                         <div class="dc-preview-slider">
@@ -190,17 +214,17 @@
                 </div>
             </div>
         </section>
-        <section class="declare-brand-showcase bg-light-gray">
+        <section class="declare-brand-showcase case-study-showcase-outer case-study-showcase-end bg-light-gray">
             <div class="container">
-                <div class="case-study-image-group declare-responsive" id="brand-guidelines">
-                    <article class="declare-brand" aria-labelledby="declare-brand-title">
-                        <div class="declare-brand-intro">
+                <div class="brand-showcase-frame case-study-image-group case-study-showcase-content declare-responsive" id="brand-guidelines">
+                    <article class="brand-showcase declare-brand" aria-labelledby="declare-brand-title">
+                        <div class="brand-showcase-intro declare-brand-intro">
                             <p class="declare-brand-eyebrow">Brand System Showcase</p>
                             <h3 id="declare-brand-title">Visual Identity</h3>
                             <p>A coherent cloud-as-context styling framework built around stability, accessibility, and high performance. Below is the official specification for logos, palettes, and typographic scales.</p>
                         </div>
-                        <div class="declare-brand-section">
-                            <div class="declare-brand-section-heading">
+                        <div class="brand-showcase-section declare-brand-section">
+                            <div class="brand-showcase-section-heading declare-brand-section-heading">
                                 <h4>Logo System</h4>
 
                             </div>
@@ -211,8 +235,8 @@
                                 <div class="declare-brand-logo declare-brand-logo-stacked-blue"><img src="img/portfolio/declare-cloud-logo-system.png" alt="Cloud-as-Context stacked logo in blue on white" loading="lazy"></div>
                             </div>
                         </div>
-                        <div class="declare-brand-section">
-                            <div class="declare-brand-section-heading">
+                        <div class="brand-showcase-section declare-brand-section">
+                            <div class="brand-showcase-section-heading declare-brand-section-heading">
                                 <h4>Colour Palette</h4>
 
                             </div>
@@ -227,14 +251,14 @@
                                 <li><span class="declare-brand-colour-8" aria-hidden="true"></span><strong>#A5AAB2</strong></li>
                             </ul>
                         </div>
-                        <div class="declare-brand-section">
-                            <div class="declare-brand-section-heading">
+                        <div class="brand-showcase-section declare-brand-section">
+                            <div class="brand-showcase-section-heading declare-brand-section-heading">
                                 <h4>Typography System</h4>
 
                             </div>
-                            <div class="declare-brand-type-grid">
+                            <div class="brand-showcase-two-column declare-brand-type-grid">
                                 <div class="declare-brand-heading-scale">
-                                    <h5>Heading Scale</h5>
+                                    <h5 class="brand-showcase-subheading">Heading Scale</h5>
                                     <div><p class="declare-brand-sample-1">Heading 1</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">80px /</span><span class="declare-brand-mobile-label">56px mobile / 80px desktop &middot;</span> Regular &amp; Bold</p></div>
                                     <div><p class="declare-brand-sample-2">Heading 2</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">60px /</span><span class="declare-brand-mobile-label">44px mobile / 60px desktop &middot;</span> Regular &amp; Bold</p></div>
                                     <div><p class="declare-brand-sample-3">Heading 3</p><p class="declare-brand-type-label"><span class="declare-brand-desktop-label">48px /</span><span class="declare-brand-mobile-label">34px mobile / 48px desktop &middot;</span> Regular &amp; Bold</p></div>
@@ -244,14 +268,14 @@
                                     <div><p class="declare-brand-font-name">Inter</p><p class="declare-brand-font-source">Google / Adobe Fonts</p></div>
                                     <p class="declare-brand-glyphs" aria-label="Uppercase A and lowercase a"><strong>A</strong><span>a</span></p>
                                     <div class="declare-brand-body-spec">
-                                        <h5>Body Specification</h5>
+                                        <h5 class="brand-showcase-subheading">Body Specification</h5>
                                         <p>This is a sample sentence used to demonstrate layout and typography. It doesn't contain meaningful content, but it's useful for testing visual designs. Designers often use this kind of placeholder to see how text will look in a real layout.</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="declare-brand-section" id="icon-system">
-                            <div class="declare-brand-section-heading">
+                        <div class="brand-showcase-section declare-brand-section" id="icon-system">
+                            <div class="brand-showcase-section-heading declare-brand-section-heading">
                                 <h4 id="icon-system-title">Icon System</h4>
                             </div>
                             <ul class="declare-icon-grid" aria-labelledby="icon-system-title" role="list">
@@ -331,7 +355,9 @@
             <div class="container">
                 <div class="case-study-next-nav">
                     <a class="case-study-back case-study-next-back" href="index.html#work"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+                    <!-- BEGIN GENERATED NEXT PROJECT BOTTOM -->
                     <a class="case-study-next-link" href="ocado-brandshops.html"><strong>Ocado Brandshops</strong><i class="fa fa-arrow-right case-study-next-arrow" aria-hidden="true"></i></a>
+                    <!-- END GENERATED NEXT PROJECT BOTTOM -->
                 </div>
             </div>
         </section>
