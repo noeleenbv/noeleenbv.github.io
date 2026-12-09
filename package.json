@@ -9,7 +9,8 @@
     "qa:firefox:pages": "node scripts/qa-firefox.cjs",
     "qa:firefox:interactions": "node scripts/qa-interactions-firefox.cjs",
     "qa:firefox:nav": "node scripts/qa-project-nav-firefox.cjs",
-    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions && npm run qa:firefox:nav"
+    "qa:firefox:brand": "node scripts/qa-brand-showcase-firefox.cjs",
+    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions && npm run qa:firefox:nav && npm run qa:firefox:brand"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",

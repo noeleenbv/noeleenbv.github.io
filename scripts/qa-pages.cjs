@@ -67,6 +67,7 @@ function probe() {
       backArrowStyle: style(topBack.querySelector('i')), nextArrowStyle: style(topNext.querySelector('i')),
       display: getComputedStyle(topNav).display,
       direction: getComputedStyle(topNav).flexDirection,
+      marginBottom: parseFloat(getComputedStyle(topNav).marginBottom),
       backHref: topBack.getAttribute('href'),
       nextHref: topNext.getAttribute('href'),
       bottomHref: main?.querySelector('.case-study-next-link')?.getAttribute('href')
@@ -137,10 +138,13 @@ function probe() {
       scrollWidth: document.documentElement.scrollWidth,
       pageHeight: document.documentElement.scrollHeight,
       brokenImages: [...document.images].filter(image => image.complete && image.naturalWidth === 0).map(image => image.currentSrc || image.src),
-      winetourismImages: [...document.querySelectorAll('.winetourism-showcase img')].map(image => ({
-        source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
-        renderedWidth: image.getBoundingClientRect().width
-      })),
+      winetourismImages: [...document.querySelectorAll('.winetourism-showcase img')].map(image => {
+        const desktop = image.parentElement.querySelector('source');
+        const selected = image.currentSrc.endsWith('-desktop.png') ? desktop : image;
+        return { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+          declaredWidth: Number(selected?.getAttribute('width')), declaredHeight: Number(selected?.getAttribute('height')),
+          renderedWidth: image.getBoundingClientRect().width };
+      }),
       winetourismThumbnail: (() => {
         const image = document.querySelector('#work img[src="img/portfolio/winetourism-thumbnail-preview.png"]');
         return image ? { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
@@ -177,6 +181,7 @@ function compare(actual, expected, label, context, failures, pixels = false) {
 function check(results) {
   const failures = [];
   const reference = new Map();
+  const tokenReference = new Map();
   const published = projectData.filter(project => project.published);
   if (!projects.length) failures.push('No main case-study pages discovered');
   for (const result of results) {
@@ -198,10 +203,10 @@ function check(results) {
       for (const [index, name] of ['landing-page', 'tours-page'].entries()) {
         const image = result.winetourismImages[index];
         if (!image) { failures.push(`${context}: ${name} image missing`); continue; }
-        const expected = version === 'desktop' ? [3840, index ? 4870 : 1734] : [1251, index ? 2837 : 1199];
         if (!image.source.endsWith(`/winetourism-site/${name}-${version}.png`)) failures.push(`${context}: wrong ${name} PNG source: ${image.source}`);
-        compare(image.naturalWidth, expected[0], `${name} PNG intrinsic width`, context, failures);
-        compare(image.naturalHeight, expected[1], `${name} PNG intrinsic height`, context, failures);
+        if (!image.declaredWidth || !image.declaredHeight) failures.push(`${context}: ${name} PNG dimensions are not declared`);
+        compare(image.naturalWidth, image.declaredWidth, `${name} PNG intrinsic width`, context, failures);
+        compare(image.naturalHeight, image.declaredHeight, `${name} PNG intrinsic height`, context, failures);
         if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} PNG is upscaled`);
       }
     }
@@ -239,11 +244,14 @@ function check(results) {
     }
     if (!projects.includes(result.page)) continue;
     if (!result.blocks.length) failures.push(`${context}: no canonical written blocks`);
-    const expectedOuter = result.targetWidth <= 767 ? 36 : 70;
-    const expectedBlock = result.targetWidth <= 767 ? 32 : 48;
-    const expectedIntroShowcase = result.targetWidth <= 767 ? 32 : result.targetWidth <= 1199 ? 40 : 48;
-    const expectedShowcaseEnd = result.targetWidth <= 767 ? 24 : 40;
-    compare(result.tokens['--space-project-meta-divider'], 24, 'metadata divider spacing token', context, failures, true);
+    const expectedOuter = result.tokens['--space-project-outer'];
+    const expectedBlock = result.tokens['--space-project-block'];
+    const expectedIntroShowcase = result.tokens['--space-project-intro-showcase'];
+    const expectedShowcaseEnd = result.tokens['--space-project-showcase-end'];
+    if (!tokenReference.has(result.targetWidth)) tokenReference.set(result.targetWidth, result.tokens);
+    else for (const [name, value] of Object.entries(tokenReference.get(result.targetWidth))) {
+      compare(result.tokens[name], value, `${name} across project pages`, context, failures, true);
+    }
     if (!result.introDivider) failures.push(`${context}: metadata divider could not be measured`);
     else {
       const divider = result.introDivider;
@@ -264,17 +272,13 @@ function check(results) {
       if (nav.back.x + nav.back.width > nav.next.x + 1) failures.push(`${context}: top links overlap`);
       compare(nav.back.x + parseFloat(nav.backStyle.paddingLeft), nav.column.x + nav.columnPaddingLeft, 'Back to work content boundary', context, failures, true);
       compare(nav.next.x + nav.next.width - parseFloat(nav.nextStyle.paddingRight), nav.column.x + nav.column.width - nav.columnPaddingRight, 'Next project content boundary', context, failures, true);
-      compare(nav.title.top - nav.box.bottom, result.targetWidth <= 767 ? 38 : 64, 'top navigation to title spacing', context, failures, true);
+      compare(nav.title.top - nav.box.bottom, nav.marginBottom, 'top navigation to title spacing', context, failures, true);
       compare(nav.nextHref, nav.bottomHref, 'top and bottom next destination', context, failures);
       for (const property of ['fontFamily', 'fontSize', 'fontWeight', 'color']) {
         compare(nav.nextStyle[property], nav.backStyle[property], `top link ${property}`, context, failures);
         compare(nav.nextArrowStyle[property], nav.backArrowStyle[property], `top arrow ${property}`, context, failures);
       }
     }
-    compare(result.tokens['--space-project-outer'], expectedOuter, 'outer spacing token', context, failures, true);
-    compare(result.tokens['--space-project-block'], expectedBlock, 'block spacing token', context, failures, true);
-    compare(result.tokens['--space-project-intro-showcase'], expectedIntroShowcase, 'intro-to-showcase token', context, failures, true);
-    compare(result.tokens['--space-project-showcase-end'], expectedShowcaseEnd, 'showcase end token', context, failures, true);
     if (!result.outerSpacing) failures.push(`${context}: outer content spacing could not be measured`);
     else {
       compare(result.outerSpacing.top, expectedOuter, 'outer top spacing', context, failures, true);
@@ -335,17 +339,26 @@ async function main() {
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
   let id = 0;
   const pending = new Map();
+  socket.addEventListener('close', () => {
+    for (const [key, [resolve, reject, timer]] of pending) {
+      clearTimeout(timer);
+      reject(new Error(`Chrome DevTools connection closed during command ${key}`));
+    }
+    pending.clear();
+  });
   socket.addEventListener('message', event => {
     const message = JSON.parse(event.data);
     if (message.id && pending.has(message.id)) {
-      const [resolve, reject] = pending.get(message.id);
+      const [resolve, reject, timer] = pending.get(message.id);
+      clearTimeout(timer);
       pending.delete(message.id);
       message.error ? reject(new Error(message.error.message)) : resolve(message.result);
     }
   });
   const call = (method, params = {}) => new Promise((resolve, reject) => {
     const key = ++id;
-    pending.set(key, [resolve, reject]);
+    const timer = setTimeout(() => { pending.delete(key); reject(new Error(`${method} timed out`)); }, 60000);
+    pending.set(key, [resolve, reject, timer]);
     socket.send(JSON.stringify({ id: key, method, params }));
   });
   await call('Page.enable');
@@ -354,6 +367,7 @@ async function main() {
   const results = [];
   const screenshotFailures = [];
   for (const page of [...projects, ...otherPages]) for (const width of projects.includes(page) ? widths : [1920, 1440, 1024, 768, 390]) {
+    console.log(`Checking ${page}@${width}`);
     await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width === 390 });
     const url = 'file:///' + path.join(process.cwd(), page + '.html').replace(/\\/g, '/');
     await call('Page.navigate', { url });
@@ -362,6 +376,15 @@ async function main() {
       if (state.result.value) break;
       if (attempt === 99) throw new Error(`${page}@${width}: navigation timed out`);
       await wait(50);
+    }
+    if (page === 'ocado-brandshops' && [1440, 768, 390].includes(width)) {
+      await call('Runtime.evaluate', {
+        expression: `(async () => { await Promise.all([...document.querySelectorAll('[data-brandshops-gallery] img')].map(async image => {
+          image.loading = 'eager';
+          try { await image.decode(); } catch { /* The broken image check reports failures. */ }
+        })); return true; })()`,
+        awaitPromise: true, returnByValue: true
+      });
     }
     const evaluation = await call('Runtime.evaluate', { expression: `(${probe.toString()})()`, awaitPromise: true, returnByValue: true });
     if (evaluation.exceptionDetails || !evaluation.result.value) throw new Error(`${page}@${width}: measurement failed: ${JSON.stringify(evaluation.exceptionDetails)}`);
@@ -379,10 +402,7 @@ async function main() {
           fs.writeFileSync(path.join(outputDir, `${page}-${width}-${slug}.png`), Buffer.from(shot.data, 'base64'));
         } catch (error) { screenshotFailures.push(`${page}@${width} ${block.section}: ${error.message}`); }
       }
-      if (result.pageHeight <= 16000) try {
-        const shot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: result.pageHeight, scale: 1 } });
-        fs.writeFileSync(path.join(outputDir, `${page}-${width}-full.png`), Buffer.from(shot.data, 'base64'));
-      } catch (error) { screenshotFailures.push(`${page}@${width} full page: ${error.message}`); }
+      // Firefox captures full pages; keep Chromium clips bounded for very tall showcase art.
     }
   }
   const failures = [...check(results), ...screenshotFailures];

@@ -2,7 +2,7 @@ param(
     [switch]$Apply,
     [switch]$ReferencedOnly,
     [switch]$Lossless,
-    [int]$Quality = 90,
+    [int]$Quality = 95,
     [int]$MinSavingsPercent = 10
 )
 

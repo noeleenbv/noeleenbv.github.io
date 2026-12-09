@@ -121,6 +121,7 @@ function renderCard(project, position, section, indent, eol) {
   const delay = featured ? 200 + position * 50 : 200 + position * 100;
   const imageClass = `img-responsive${home.imageClass ? ' ' + html(home.imageClass) : ''}`;
   const dimensions = home.imageWidth && home.imageHeight ? ` width="${home.imageWidth}" height="${home.imageHeight}"` : '';
+  const loading = featured ? '' : ' loading="lazy"';
   const muted = home.captionMuted === false ? '' : ' class="text-muted"';
   return [
     `${indent}<!-- ${html(project.title)} -->`,
@@ -131,7 +132,7 @@ function renderCard(project, position, section, indent, eol) {
     `${indent}                <span>View Work</span>`,
     `${indent}            </div>`,
     `${indent}        </div>`,
-    `${indent}        <img src="${html(project.thumbnail)}" class="${imageClass}"${dimensions} alt="${html(project.thumbnailAlt)}">`,
+    `${indent}        <img src="${html(project.thumbnail)}" class="${imageClass}"${dimensions} alt="${html(project.thumbnailAlt)}"${loading}>`,
     `${indent}    </a>`,
     `${indent}    <a href="${html(project.url)}" class="portfolio-caption">`,
     `${indent}        <h4>${html(home.title || project.title)}</h4>`,

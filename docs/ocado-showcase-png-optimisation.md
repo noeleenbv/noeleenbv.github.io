@@ -10,9 +10,9 @@ The Photoshop exports were archived unchanged before their website copies were o
 | Brandshops: Peroni | 5,334,296 B | 4,940,902 B | 7.37% | 1825 × 4724 → 1825 × 4724 | Identical | Integrated |
 | Brandshops: Wholegood | 6,975,786 B | 6,516,586 B | 6.58% | 1825 × 4306 → 1825 × 4306 | Identical | Integrated |
 | Email Design: Pampers | 4,047,883 B | 3,659,054 B | 9.61% | 1559 × 4267 → 1559 × 4267 | Identical | Integrated |
-| Email Design: Huggies | 3,646,182 B | 3,431,837 B | 5.88% | 1505 × 2266 → 1505 × 2266 | Identical | Awaiting aspect-ratio decision |
+| Email Design: Huggies | 3,646,182 B | 3,431,837 B | 5.88% | 1505 × 2266 → 1505 × 2266 | Identical | Integrated |
 | Christmas Shop | 4,602,213 B | 4,312,633 B | 6.29% | 1800 × 4080 → 1800 × 4080 | Identical | Integrated |
 
 For each optimised copy, the verifier matched unfiltered decoded pixel bytes, the PNG header and every non-image-data chunk to the archived export. All supplied exports include Photoshop text/XMP metadata but **no embedded ICC, sRGB, gamma or chromaticity profile chunk**. The optimisation preserved exactly the colour data and metadata present in each supplied file; a profile-embedded export is needed if embedded profiles are required.
 
-The Huggies export has a 1505:2266 aspect ratio; the previous Huggies showcase source is 1260:2510. It has not replaced the live image because the gallery uses equal image heights on desktop and its changed proportions would alter the display width and mobile height. The earlier Campaign Banners PNG (8,680,734 B original; 8,044,220 B optimised; 1505 × 4925) has been superseded by the new export above, and its archived original remains unchanged. The Brandshops WebP copies were removed from the website only after their references were updated and their archived hashes were verified.
+The Huggies export has a 1505:2266 aspect ratio; the previous Huggies source was 1260:2510. The live page now uses the enhanced PNG, with gallery columns sized to each image's natural proportions and a single-column mobile layout. The earlier Campaign Banners PNG (8,680,734 B original; 8,044,220 B optimised; 1505 × 4925) has been superseded by the new export above, and its archived original remains unchanged. Superseded Huggies and Brandshops WebP copies were removed only after their references and archived hashes were checked.

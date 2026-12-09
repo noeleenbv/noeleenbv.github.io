@@ -1,5 +1,7 @@
 # Project showcase spacing comparison
 
+This report records the earlier spacing comparison. Current validation results are in [the final QA and asset report](final-qa-report.md).
+
 The introductory gap was subsequently increased to 48px on desktop (1200px and above), 40px on tablet (768–1199px) and 32px on mobile (767px and below). Firefox verified these rendered gaps across all nine projects and the template at 14 widths; the final showcase and written-content spacing stayed within 1px of the preceding run. The comparison below records the earlier showcase-end correction, when the introductory gap was 22px.
 
 The before measurements were captured in Firefox after adding nonvisual showcase markers and before changing CSS spacing. The after measurements come from the Firefox run for that earlier correction. Both sets cover the nine case studies and the template at 14 widths from 390px to 1920px. All distances are rendered `getBoundingClientRect()` measurements in pixels.

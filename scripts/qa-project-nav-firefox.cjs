@@ -139,6 +139,20 @@ async function main() {
     expect(shortCollapsed.panel.scrollHeight <= shortCollapsed.panel.clientHeight + 1, 'index@390x400: collapsed menu still scrolls');
     console.log(`index@390x400: ${failures.some(item => item.includes('@390x400')) ? 'FAIL' : 'PASS'} viewport overflow`);
 
+    await navigate('index', 768, 500);
+    await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').focus();return true})()`);
+    await call('input.performActions', { context, actions: [{ type: 'key', id: 'nav-tablet-keyboard', actions: [
+      { type: 'keyDown', value: '\uE007' }, { type: 'keyUp', value: '\uE007' }
+    ] }] });
+    const tabletShort = await state();
+    expect(tabletShort.open && tabletShort.visible, 'index@768x500: keyboard Enter did not expand the submenu');
+    expect(tabletShort.sub.bottom <= 500 + 1, 'index@768x500: expanded submenu exceeds the short viewport');
+    await call('input.performActions', { context, actions: [{ type: 'key', id: 'nav-tablet-keyboard', actions: [
+      { type: 'keyDown', value: '\uE00C' }, { type: 'keyUp', value: '\uE00C' }
+    ] }] });
+    expect(!(await state()).open, 'index@768x500: keyboard Escape did not collapse the submenu');
+    console.log(`index@768x500: ${failures.some(item => item.includes('@768x500')) ? 'FAIL' : 'PASS'} keyboard and viewport`);
+
     for (const page of ['winetourism', 'project-template']) {
       await navigate(page, 390);
       await evaluate(`(()=>{document.querySelector('.navbar-toggle').click();return true})()`);

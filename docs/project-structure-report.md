@@ -1,5 +1,7 @@
 # Project content structure and spacing report
 
+This report records the earlier structure correction. Current validation results are in [the final QA and asset report](final-qa-report.md).
+
 ## Scope and baseline
 
 This change follows the previous four-stylesheet refactor. It does not change imagery, client previews, interactive controls, gallery compositions or project copy. The pre-change HTML structure is recorded in [project-structure-baseline.json](project-structure-baseline.json). Pre-change browser screenshots and rendered measurements could not be captured because the local Chrome process failed to start. Post-change measurements and screenshots were captured in Firefox using WebDriver BiDi.

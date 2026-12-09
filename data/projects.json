@@ -9,7 +9,7 @@
     "category": "Website Optimisation",
     "next": "ascenta.html",
     "published": true,
-    "homepage": { "section": "featured", "title": "Winetourism" }
+    "homepage": { "section": "featured", "title": "Winetourism", "imageWidth": 1280, "imageHeight": 747 }
   },
   {
     "id": "ascenta",
@@ -21,7 +21,7 @@
     "category": "Design and Optimisation",
     "next": "declare-cloud.html",
     "published": true,
-    "homepage": { "section": "featured", "title": "Ascenta" },
+    "homepage": { "section": "featured", "title": "Ascenta", "imageWidth": 1280, "imageHeight": 747 },
     "previews": ["ascenta-brand-adherence.html", "ascenta-p2p-texting.html"]
   },
   {
@@ -34,7 +34,7 @@
     "category": "Branding, Web Design & Development",
     "next": "ocado-brandshops.html",
     "published": true,
-    "homepage": { "section": "featured", "title": "Declare Cloud" },
+    "homepage": { "section": "featured", "title": "Declare Cloud", "imageWidth": 1280, "imageHeight": 747 },
     "previews": ["declare-cloud-responsive.html"]
   },
   {
@@ -47,7 +47,7 @@
     "category": "Product Branding & Design",
     "next": "winetourism.html",
     "published": true,
-    "homepage": { "section": "featured", "title": "Lovefetti", "imageClass": "featured-thumbnail-contain" }
+    "homepage": { "section": "featured", "title": "Lovefetti", "imageWidth": 900, "imageHeight": 600, "imageClass": "featured-thumbnail-contain" }
   },
   {
     "id": "gen-infinity",
@@ -59,7 +59,7 @@
     "category": "Website Landing Page Design",
     "next": "lovefetti.html",
     "published": true,
-    "homepage": { "section": "earlier", "title": "Gen-Infinity" }
+    "homepage": { "section": "earlier", "title": "Gen-Infinity", "imageWidth": 900, "imageHeight": 600 }
   },
   {
     "id": "ocado-brandshops",
@@ -71,7 +71,7 @@
     "category": "Microsite Design & Development",
     "next": "ocado-email-design.html",
     "published": true,
-    "homepage": { "section": "earlier", "title": "Ocado — Brandshops", "imageClass": "ocado-brandshops-thumbnail" }
+    "homepage": { "section": "earlier", "title": "Ocado — Brandshops", "imageWidth": 1280, "imageHeight": 747, "imageClass": "ocado-brandshops-thumbnail" }
   },
   {
     "id": "ocado-email-design",
@@ -83,7 +83,7 @@
     "category": "Email Design",
     "next": "ocado-campaign-banners.html",
     "published": true,
-    "homepage": { "section": "earlier", "title": "Ocado" }
+    "homepage": { "section": "earlier", "title": "Ocado", "imageWidth": 900, "imageHeight": 600 }
   },
   {
     "id": "ocado-campaign-banners",
