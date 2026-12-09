@@ -93,7 +93,7 @@
 .gi-trust { display: flex; align-items: center; gap: 24px; color: #fff; font-size: 20px; font-weight: 500; }
 .gi-trust > span { max-width: 250px; }
 .gi-trust > div { display: flex; padding-left: 10px; }
-.gi-trust img { width: 52px; height: 52px; margin-left: -10px; border-radius: 50%; }
+.gi-trust img { width: 52px; height: 52px; margin-left: -10px; border-radius: 50%; object-fit: cover; }
 .gi-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2%; min-width: 0; min-height: 700px; padding: 60px 0; }
 .gi-feature-copy { display: grid; gap: 32px; min-width: 0; padding-inline: 9%; }
 .gi-feature-copy h2 { width: 100%; white-space: normal; overflow-wrap: normal; }

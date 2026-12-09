@@ -7,7 +7,7 @@ This report records the current website after restoring 12 Ascenta organisation 
 | Measure | Before | After | Change |
 | --- | ---: | ---: | ---: |
 | Referenced website image files | 205 | 161 | 44 removed |
-| Referenced website image bytes | 91,184,964 | 22,591,942 | 68,593,022 saved (75.22%) |
+| Referenced website image bytes | 91,184,964 | 24,237,274 | 66,947,690 saved (73.42%) |
 | Homepage local image requests, fresh Chromium load | 19 | 7 | 12 avoided |
 | Homepage local image bytes requested | 23,337,625 | 792,296 | 22,545,329 avoided (96.61%) |
 
@@ -18,7 +18,7 @@ No custom JavaScript depended on these modals; the vendor Bootstrap library was 
 
 The enhanced export archived at `original-assets/_enhanced/2026-12-07/img/portfolio/ocado-email-huggies-preview.png` is the correct complete artwork: the banner, introduction and all four replacement-product rows are present. The other candidate, `huggies-preview.png`, had already been removed from the working tree when this pass began; its Git version has the same SHA-256 hash as that archived enhanced export. The older 1260 × 2510 PNG remains in the main archive.
 
-The 8 December page used `ocado-email-huggies-preview.png`; the user-approved `ocado-email-huggies-preview.webp` now serves the same 1505 × 2266 artwork. The gallery columns retain their natural proportions on desktop and stack on mobile. The former PNG was losslessly reduced from 3,646,182 to 3,431,837 bytes before the WebP replacement; its archived hash remains verified.
+The 8 December page used `ocado-email-huggies-preview.png`; the initial user-approved `ocado-email-huggies-preview.webp` served the same 1505 × 2266 artwork. The user later supplied a larger 1806 × 2719 WebP. The gallery columns retain their natural proportions on desktop and stack on mobile. The former PNG was losslessly reduced from 3,646,182 to 3,431,837 bytes before the WebP replacement; its archived hash remains verified.
 
 ## Previous Winetourism desktop PNG exports
 
@@ -66,7 +66,9 @@ The original audit missed `logoSets` and `logoPath()` in `js/agency.js`: 12 logo
 
 ### Approved WebP replacements — 9 December 2026
 
-Twelve user-approved Photoshop WebPs replaced their matching Ocado and Winetourism PNGs without changing intrinsic dimensions, responsive sources, layouts or lazy loading. The PNG website copies were removed after each current SHA-256 hash matched an external archive copy. The supplied WebPs also match their archived copies byte for byte. This saved 46,610,945 bytes in `img/`, bringing the directory to 161 referenced files and 22,591,942 bytes. [The replacement report](showcase-webp-replacements.md) lists every file size and percentage reduction. The remaining four PNGs retain their original format.
+Twelve user-approved Photoshop WebPs replaced their matching Ocado and Winetourism PNGs. The user subsequently supplied larger Campaign Banners, Christmas Shop and Huggies WebPs; their current HTML dimensions match those exports. Responsive sources, layouts and lazy loading remain intact. The PNG website copies were removed after each SHA-256 hash matched an external archive copy. The original WebP set also matched archived copies byte for byte; the three later exports are newer user-supplied versions. The current WebPs save 44,965,613 bytes against the superseded PNGs, bringing `img/` to 161 referenced files and 24,237,274 bytes. [The replacement report](showcase-webp-replacements.md) lists current file sizes and reductions. The remaining four PNGs retain their original format.
+
+The three larger Ocado exports were measured at 1440, 1920, 2560 and 3840 CSS px in Chromium and Firefox. None is enlarged by CSS or falls short of physical pixels through DPR 2 at its current display size. The 144-combination image checks passed in both browsers; see the [image scaling audit](image-scaling-audit.md).
 
 `npm run build`, the project structure and local-link checks, and `python scripts/audit-assets.py` passed. Chromium page QA passed 160 page/viewport combinations with zero failures. Firefox page QA passed all 70 combinations for the five affected case studies with zero failures. Chromium and Firefox interaction tests passed, including the Brandshops mobile reveal and all three dynamically loaded Ascenta logo sets; both reported zero failed local image requests. The image optimisation scripts now protect unreplaced PNGs and use the dynamic-aware reference list.
 

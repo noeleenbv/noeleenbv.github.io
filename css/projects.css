@@ -197,8 +197,8 @@
     display: block;
     height: auto;
     margin: 0 auto;
-    max-width: 1920px;
-    width: 100%;
+    max-width: 100%;
+    width: auto;
 }
 
 /* ----------------------------- SCREENS 835px AND ABOVE TABLET / DESKTOP ----------------------------- */
@@ -207,10 +207,6 @@
     .winetourism-showcase {
         padding-left: 0;
         padding-right: 0;
-    }
-
-    .winetourism-showcase img {
-        max-width: 3840px;
     }
 }
 
@@ -241,6 +237,15 @@
 
 .case-study-image-group .case-study-image {
     margin-top: 0;
+}
+
+/* A standalone raster keeps its native size; grid tracks and previews size their own images. */
+.case-study-image-group > .case-study-image {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    max-width: 100%;
+    width: auto;
 }
 
 .lovefetti-showcase {

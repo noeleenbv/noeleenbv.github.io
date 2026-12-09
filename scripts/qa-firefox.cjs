@@ -126,4 +126,6 @@ async function main() {
   }
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+const imagePhase = process.argv.find(arg => arg.startsWith('--image-scaling='))?.split('=')[1];
+(imagePhase ? require('./qa-image-scaling.cjs').runFirefox(imagePhase) : main())
+  .catch(error => { console.error(error); process.exitCode = 1; });

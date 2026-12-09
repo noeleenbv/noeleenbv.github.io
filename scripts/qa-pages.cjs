@@ -153,7 +153,8 @@ function probe() {
       ocadoBannerImage: (() => {
         const image = document.querySelector('.ocado-campaign-banners-page .case-study-image-group img');
         return image ? { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
-          renderedWidth: image.getBoundingClientRect().width } : null;
+          renderedWidth: image.getBoundingClientRect().width,
+          declaredWidth: Number(image.getAttribute('width')), declaredHeight: Number(image.getAttribute('height')) } : null;
       })(),
       ocadoBrandshopsImages: [...document.querySelectorAll('.case-study-image-grid[data-brandshops-gallery] img')].map(image => ({
         source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
@@ -225,8 +226,10 @@ function check(results) {
       const image = result.ocadoBannerImage;
       if (!image || !image.source.endsWith('/img/portfolio/ocado-banners-preview.webp')) failures.push(`${context}: Ocado banner WebP is missing`);
       else {
-        compare(image.naturalWidth, 1806, 'Ocado banner WebP intrinsic width', context, failures);
-        compare(image.naturalHeight, 5910, 'Ocado banner WebP intrinsic height', context, failures);
+        compare(image.naturalWidth, 2844, 'Ocado banner WebP intrinsic width', context, failures);
+        compare(image.naturalHeight, 9308, 'Ocado banner WebP intrinsic height', context, failures);
+        compare(image.declaredWidth, 2844, 'Ocado banner WebP declared width', context, failures);
+        compare(image.declaredHeight, 9308, 'Ocado banner WebP declared height', context, failures);
         if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: Ocado banner WebP is upscaled`);
       }
     }
@@ -244,7 +247,7 @@ function check(results) {
       }
     }
     if (result.page === 'ocado-email-design' && [1440, 768, 390].includes(result.targetWidth)) {
-      const expected = [['ocado-email-pampers-preview', 1559, 4267], ['ocado-email-huggies-preview', 1505, 2266]];
+      const expected = [['ocado-email-pampers-preview', 1559, 4267], ['ocado-email-huggies-preview', 1806, 2719]];
       compare(result.ocadoEmailImages.length, expected.length, 'Email showcase image count', context, failures);
       for (const [index, [name, width, height]] of expected.entries()) {
         const image = result.ocadoEmailImages[index];
@@ -260,10 +263,10 @@ function check(results) {
       const image = result.ocadoChristmasImage;
       if (!image || !image.source.endsWith('/img/portfolio/christmas-preview.webp')) failures.push(`${context}: Christmas showcase WebP is missing`);
       else {
-        compare(image.naturalWidth, 1800, 'Christmas showcase intrinsic width', context, failures);
-        compare(image.naturalHeight, 4080, 'Christmas showcase intrinsic height', context, failures);
-        compare(image.declaredWidth, 1800, 'Christmas showcase declared width', context, failures);
-        compare(image.declaredHeight, 4080, 'Christmas showcase declared height', context, failures);
+        compare(image.naturalWidth, 2844, 'Christmas showcase intrinsic width', context, failures);
+        compare(image.naturalHeight, 6446, 'Christmas showcase intrinsic height', context, failures);
+        compare(image.declaredWidth, 2844, 'Christmas showcase declared width', context, failures);
+        compare(image.declaredHeight, 6446, 'Christmas showcase declared height', context, failures);
         compare(image.loading, 'lazy', 'Christmas showcase loading', context, failures);
       }
     }
@@ -457,6 +460,10 @@ async function main() {
   socket.close();
 }
 
-if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) {
+  const imagePhase = process.argv.find(arg => arg.startsWith('--image-scaling='))?.split('=')[1];
+  (imagePhase ? require('./qa-image-scaling.cjs').runChromium(imagePhase) : main())
+    .catch(error => { console.error(error); process.exitCode = 1; });
+}
 
 module.exports = { discoverPages, projects, otherPages, widths, outputDir, probe, check, round };
