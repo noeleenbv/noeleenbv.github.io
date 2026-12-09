@@ -1,13 +1,13 @@
-# Final portfolio QA and asset cleanup — 8 December 2026
+# Portfolio QA and asset cleanup — updated 9 December 2026
 
-This report records the current website after removing unused imagery and completing the Huggies and Winetourism PNG checks. Earlier refactor and conversion reports remain historical records.
+This report records the current website after restoring 12 Ascenta organisation logos and using the user's approved Photoshop WebP exports for 12 large showcase images. The earlier PNG checks and refactor reports remain historical records. [The WebP replacement report](showcase-webp-replacements.md) gives each old and new file size.
 
 ## Results
 
 | Measure | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| Website image files | 205 | 149 | 56 removed |
-| Website image bytes | 91,184,964 | 69,146,337 | 22,038,627 saved (24.17%) |
+| Referenced website image files | 205 | 161 | 44 removed |
+| Referenced website image bytes | 91,184,964 | 22,591,942 | 68,593,022 saved (75.22%) |
 | Homepage local image requests, fresh Chromium load | 19 | 7 | 12 avoided |
 | Homepage local image bytes requested | 23,337,625 | 792,296 | 22,545,329 avoided (96.61%) |
 
@@ -18,47 +18,59 @@ No custom JavaScript depended on these modals; the vendor Bootstrap library was 
 
 The enhanced export archived at `original-assets/_enhanced/2026-12-07/img/portfolio/ocado-email-huggies-preview.png` is the correct complete artwork: the banner, introduction and all four replacement-product rows are present. The other candidate, `huggies-preview.png`, had already been removed from the working tree when this pass began; its Git version has the same SHA-256 hash as that archived enhanced export. The older 1260 × 2510 PNG remains in the main archive.
 
-The live page now uses `ocado-email-huggies-preview.png`. The gallery columns follow the natural aspect ratios of that image and Pampers; the images retain their proportions on desktop and stack on mobile. Oxipng 10.2.1 at level 6 with `--nx` reduced the archived 1505 × 2266 export from 3,646,182 to 3,431,837 bytes (5.88%). The previous WebP was 397,740 bytes. Decoded pixels, PNG header, non-image-data chunks and the archived hash matched. No colour profile was added or changed.
+The 8 December page used `ocado-email-huggies-preview.png`; the user-approved `ocado-email-huggies-preview.webp` now serves the same 1505 × 2266 artwork. The gallery columns retain their natural proportions on desktop and stack on mobile. The former PNG was losslessly reduced from 3,646,182 to 3,431,837 bytes before the WebP replacement; its archived hash remains verified.
 
-## Latest Winetourism desktop exports
+## Previous Winetourism desktop PNG exports
 
 | Image | Archived current source | Website PNG | Reduction | Dimensions | Pixel and metadata check |
 | --- | ---: | ---: | ---: | --- | --- |
 | Landing page desktop | 2,286,904 B | 1,098,332 B | 51.97% | 3799 × 1860 | Identical |
 | Tours page desktop | 4,066,500 B | 3,581,065 B | 11.94% | 3802 × 4827 | Identical |
 
-The two current sources are in the versioned `original-assets/_enhanced/2026-12-08/` archive; older versions remain untouched. Oxipng level 6 preserved each source's bit depth, dimensions, transparency state, decoded pixels and non-image-data chunks. The Winetourism page now declares the current desktop dimensions in its responsive `<source>` tags. [The PNG optimisation report](winetourism-png-optimisation.md) contains all five current Winetourism image sizes and the earlier WebP comparisons.
+The two PNG sources are in the versioned `original-assets/_enhanced/2026-12-08/` archive; older versions remain untouched. Oxipng level 6 preserved each source's bit depth, dimensions, transparency state, decoded pixels and non-image-data chunks. The Winetourism page retains these desktop dimensions in its responsive `<source>` tags while now using the approved WebPs. [The historical PNG report](winetourism-png-optimisation.md) records the earlier optimisation.
 
 ## Image loading and colour metadata
 
-Every remaining website image has an active HTML, CSS, JavaScript, project-data or SVG reference. All 104 raster `<img>` and `<source>` tags checked declare intrinsic dimensions matching their current files. Large below-the-fold Ocado showcase images and earlier homepage cards use lazy loading; the first featured cards remain eager. Firefox decoded the Huggies and Winetourism images at desktop, tablet and mobile widths with no broken sources, distortion or horizontal overflow.
+Every image in the 161-file referenced site set has an active HTML, CSS, JavaScript, project-data or SVG reference. All 104 raster `<img>` and `<source>` tags checked declare intrinsic dimensions matching their current files. Large below-the-fold Ocado showcase images and earlier homepage cards use lazy loading; the first featured cards remain eager. Firefox decoded the Huggies and Winetourism images at desktop, tablet and mobile widths with no broken sources, distortion or horizontal overflow.
 
 At DPR 2, the Huggies gallery image renders at 864 CSS pixels on a 1440px viewport, requesting about 1,729 physical pixels from its 1,505-pixel source. This modest high-DPI upscale is a limit of the supplied export; the image is displayed at its intended balanced gallery size without additional resampling or sharpening. The Winetourism desktop files cover the 1440px DPR 2 case; at 1920px DPR 2 they are about 1% below a full 2× sample. Mobile responsive variants fit within their source widths.
 
-No website PNG has an embedded `iCCP` chunk. Four Winetourism PNGs have an `sRGB` declaration. The following 12 PNGs have neither an `iCCP` nor an `sRGB` chunk; their existing metadata was preserved and no colour space was assigned:
-
-- `img/agsquare.png`, `img/ns-logo.png`
-- `img/portfolio/declare-cloud-logo-system.png`
-- `img/portfolio/brindisa-preview.png`, `christmas-preview.png`, `daylesford-preview.png`, `ocado-banners-preview.png`, `ocado-email-huggies-preview.png`, `ocado-email-pampers-preview.png`, `peroni-preview.png`, `wholegood-preview.png`
-- `img/portfolio/winetourism-site/tours-page-desktop.png`
+Four unreplaced website PNGs remain: `img/agsquare.png`, `img/ns-logo.png`, `img/portfolio/declare-cloud-logo-system.png` and `img/portfolio/winetourism-thumbnail-preview.png`. They retain their protected PNG format and existing metadata. No colour profile was assigned or changed as part of the WebP replacement.
 
 ## Structure, navigation and repository
 
 - The Declare Cloud and Gen-Infinity brand showcases use the shared pattern with no measured differences at 1440, 768 and 390px; the current Gen-Infinity heading and project-specific specimens remain unchanged.
 - The Portfolio submenu was checked with mouse, touch and keyboard Enter/Escape interactions, plus expanded and collapsed states at desktop, tablet, mobile, a short 390 × 400 mobile viewport and a short 768 × 500 tablet viewport.
 - `node_modules/` is ignored and its 3,581 previously tracked dependency files were removed from Git's index without deleting the local installation. `package.json` and `package-lock.json` remain. The three unused project LESS source files were removed; vendor LESS files remain.
-- `npm ci` and `npm run build` succeeded. npm reported nine existing dependency advisories (three moderate and six high); dependencies were not upgraded as part of this visual and asset cleanup.
+- `npm ci` and `npm run build` succeeded. npm reported nine existing dependency advisories (three moderate and six high); dependencies were not upgraded as part of this visual and asset cleanup. The affected packages are part of the local CSS build toolchain, not scripts or stylesheets served by GitHub Pages. Five still appear with `npm audit --omit=dev` because `postcss-cli` is classified under `dependencies` even though this static site only runs it during builds.
 
 ## Validation
 
 - `npm run build`, `npm run validate:projects` and `python scripts/validate-site.py`: passed; 10 discovered case-study pages, 14 navigation pages and zero invalid local references.
 - `npm run qa:firefox`: passed; 160 page/viewport combinations, six interaction checks, navigation checks and three brand-showcase comparisons, with zero failures.
 - `npm run qa:pages` in Chromium: passed; 160 page/viewport combinations, zero failures. The checker now explicitly decodes lazy Brandshops gallery images before measuring them and bounds its screenshots to avoid exhausting the renderer on tall artwork.
-- A complete reference audit after cleanup found 149 active images and zero unreferenced images.
+- The current reference audit found 161 active images, including 18 Ascenta organisation logos resolved from JavaScript, and zero missing or unreferenced assets. The Ocado WebP candidate noted in the correction checks below became one of the user's approved replacements.
 
-The image audit covered all HTML pages, the project template, source and generated CSS, JavaScript, central project data, SVG references and scripts. Removed files had no active reference or dynamic basename dependency. Each deletion was matched to an external archive entry by SHA-256 first. No uncertain asset was removed.
+The original audit missed `logoSets` and `logoPath()` in `js/agency.js`: 12 logos were built at runtime and had no literal HTML image reference. They were restored unchanged from commit `c3560ac`. The corrected audit covers HTML, CSS, editable JavaScript, project data and SVG references; the validator checks generated paths and filename case. The remaining JavaScript was reviewed for image construction. The loaded `svgeezy` fallback can derive PNG paths from SVG `<img>` elements on browsers without SVG support, but the homepage currently has no such elements. No other active constructed image dependency was found.
 
-## Changed and removed site files
+### Correction checks — 9 December 2026
+
+- All 12 restored WebP files (56,550 bytes) have Git blob hashes identical to their versions in commit `c3560ac`; no image was resized or recompressed.
+- The earlier correction audit found 161 referenced paths and zero missing assets. At that time, a still-unapproved `ocado-banners-preview.webp` was untracked and unreferenced; the user subsequently replaced it with the approved Photoshop export and authorised its use. The current site audit finds 161 referenced images and zero unused or missing assets. `python scripts/validate-site.py` checks constructed paths and filename case.
+- Chromium and Firefox interaction tests loaded and decoded all local Ascenta images and observed the organisation logos and accessible labels rotate through sets one, two and three, then wrap to set one. Both monitored local image network failures and reported zero failed requests. The Firefox test uses a page-script normal-motion override because this browser's BiDi build cannot emulate `prefers-reduced-motion`; the published code still honours the user's reduced-motion preference.
+- Firefox page QA passed 14 Ascenta viewport widths with zero failures. `npm run build` and the project structure checks passed after restoring the assets.
+
+### Dependency advisories — investigated 9 December 2026
+
+`npm audit` reported nine affected transitive packages: six high (`browserslist`, `nanoid`, `picomatch`, `postcss`, `source-map-js`, `svgo`) and three moderate (`colord`, `postcss-selector-parser`, `yaml`). They are used by the local PostCSS/CSS minification pipeline. This GitHub Pages site publishes static HTML, CSS, JavaScript and images; it does not serve `node_modules/`, and no page imports these packages at runtime. Thus the reported issues concern local or CI build tooling, particularly if it processes untrusted CSS, SVG, source maps or configuration, rather than visitor-facing website code. `npm audit --omit=dev` still reports five because the build-only `postcss-cli` is currently listed under `dependencies`. No dependency versions or lockfile entries were changed, and no forced audit fix was run.
+
+### Approved WebP replacements — 9 December 2026
+
+Twelve user-approved Photoshop WebPs replaced their matching Ocado and Winetourism PNGs without changing intrinsic dimensions, responsive sources, layouts or lazy loading. The PNG website copies were removed after each current SHA-256 hash matched an external archive copy. The supplied WebPs also match their archived copies byte for byte. This saved 46,610,945 bytes in `img/`, bringing the directory to 161 referenced files and 22,591,942 bytes. [The replacement report](showcase-webp-replacements.md) lists every file size and percentage reduction. The remaining four PNGs retain their original format.
+
+`npm run build`, the project structure and local-link checks, and `python scripts/audit-assets.py` passed. Chromium page QA passed 160 page/viewport combinations with zero failures. Firefox page QA passed all 70 combinations for the five affected case studies with zero failures. Chromium and Firefox interaction tests passed, including the Brandshops mobile reveal and all three dynamically loaded Ascenta logo sets; both reported zero failed local image requests. The image optimisation scripts now protect unreplaced PNGs and use the dynamic-aware reference list.
+
+## Files changed in the 8 December cleanup
 
 The full non-image file list below includes the pre-existing Ascenta resize-control edits, which were retained. Image modifications are detailed in the optimisation tables; image removals are listed in the next section. The 3,581 tracked dependency deletions from Git's index are summarised above.
 
@@ -100,28 +112,16 @@ The full non-image file list below includes the pre-existing Ascenta resize-cont
 - Modified: `winetourism.html`
 - Added: `docs/final-qa-report.md`
 
-## Removed website images
+## Images removed in the 8 December cleanup
 
-All 56 files below were hash-verified in the adjacent archive before removal. Their combined size was 20,364,620 bytes. The remaining 1,674,007 bytes of website storage reduction came from the two Winetourism desktop optimisations. Empty nested directories were removed.
-`img/portfolio/huggies-preview.png` was already absent at the start of this pass; its identical archived enhanced export is documented above and it is not counted among these 56 removals.
+The 44 files below were hash-verified in the adjacent archive before removal. Their combined size was 20,308,070 bytes. The remaining 1,674,007 bytes of website storage reduction came from the two Winetourism desktop optimisations. Empty nested directories were removed.
+`img/portfolio/huggies-preview.png` was already absent at the start of this pass; its identical archived enhanced export is documented above and it is not counted among these 44 removals.
 
 - `img/about/noeleen-profile.jpg` — 218,520 B
 - `img/icon.png` — 572 B
 - `img/ns-logo.svg` — 13,598 B
 - `img/nv-logo.png` — 1,404 B
 - `img/nv-logo.svg` — 3,802 B
-- `img/portfolio/ascenta-site/org-logo-american-ccbf.webp` — 4,814 B
-- `img/portfolio/ascenta-site/org-logo-asdf.webp` — 4,796 B
-- `img/portfolio/ascenta-site/org-logo-child-fund.webp` — 2,574 B
-- `img/portfolio/ascenta-site/org-logo-cmt.webp` — 5,518 B
-- `img/portfolio/ascenta-site/org-logo-dav.webp` — 4,072 B
-- `img/portfolio/ascenta-site/org-logo-food-ww.webp` — 5,914 B
-- `img/portfolio/ascenta-site/org-logo-ftc.webp` — 4,728 B
-- `img/portfolio/ascenta-site/org-logo-habitat.webp` — 3,910 B
-- `img/portfolio/ascenta-site/org-logo-no-kid-hungry.webp` — 4,078 B
-- `img/portfolio/ascenta-site/org-logo-the-nature.webp` — 5,788 B
-- `img/portfolio/ascenta-site/org-logo-un-wfp.webp` — 5,674 B
-- `img/portfolio/ascenta-site/org-logo-uso.webp` — 4,684 B
 - `img/portfolio/banners.webp` — 46,160 B
 - `img/portfolio/brand-shops-preview-new.webp` — 1,931,568 B
 - `img/portfolio/brindisa.webp` — 33,518 B

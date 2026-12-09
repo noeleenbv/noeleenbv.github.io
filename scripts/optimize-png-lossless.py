@@ -108,10 +108,14 @@ def main():
     args = parser.parse_args()
     if not args.oxipng.is_file():
         parser.error(f"Oxipng executable not found: {args.oxipng}")
+    from asset_references import collect_references
+    referenced = collect_references(REPO)
     for relative in args.paths:
         name = Path(relative)
         if name.is_absolute() or ".." in name.parts or name.suffix.lower() != ".png" or name.parts[0] != "img":
             parser.error(f"Expected an img/ PNG path within the website: {relative}")
+        if name.as_posix() not in referenced:
+            parser.error(f"PNG is not referenced by the website (it may have been superseded by WebP): {relative}")
         original = args.archive_root / name
         restored = REPO / name
         if not original.is_file():

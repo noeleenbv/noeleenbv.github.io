@@ -1,5 +1,7 @@
 # Winetourism PNG restoration and lossless optimisation
 
+Historical PNG optimisation record. On 9 December 2026, the user approved Photoshop WebP replacements for the four landing/tours desktop and tablet images below; their PNG website copies were archived and removed. The homepage PNG thumbnail remains protected. See [the current WebP replacement report](showcase-webp-replacements.md).
+
 The five current PNGs were rechecked on 8 December 2026. The desktop landing and tours exports had changed since the earlier report. Their current source copies were saved in the versioned `original-assets/_enhanced/2026-12-08/` archive with matching SHA-256 hashes before optimisation. Earlier originals remain in `original-assets/img/`.
 
 Oxipng 10.2.1 from the [official release](https://github.com/oxipng/oxipng/releases/tag/v10.2.1) was run on the two new desktop website copies at level 6 with `--nx`. The other three website PNGs retain their previously verified level 4 results. No lossy option, colour conversion, alpha transformation or metadata stripping was used.

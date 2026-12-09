@@ -9,39 +9,18 @@ param(
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $imageRoot = Join-Path $repo 'img'
 $archiveRoot = Join-Path (Split-Path $repo -Parent) 'original-assets'
-$preservedShowcasePngs = @(
-    'img/portfolio/banners-preview.png',
-    'img/portfolio/ocado-banners-preview.png',
-    'img/portfolio/ocado-email-pampers-preview.png',
-    'img/portfolio/ocado-email-huggies-preview.png',
-    'img/portfolio/brindisa-preview.png',
-    'img/portfolio/daylesford-preview.png',
-    'img/portfolio/peroni-preview.png',
-    'img/portfolio/wholegood-preview.png',
-    'img/portfolio/christmas-preview.png'
-)
 $references = @{}
 if ($ReferencedOnly) {
-    Get-ChildItem $repo -File -Filter '*.html' | ForEach-Object {
-        $text = Get-Content $_.FullName -Raw
-        [regex]::Matches($text, '(?:\.\./)?img/[A-Za-z0-9_./%&+(){}@-]+') | ForEach-Object {
-            $references[[uri]::UnescapeDataString(($_.Value -replace '^\.\./', '')).TrimEnd(')', '.', ',')] = $true
-        }
-    }
-    Get-ChildItem (Join-Path $repo 'css'), (Join-Path $repo 'js') -File | Where-Object { $_.Extension -in '.css', '.js' } | ForEach-Object {
-        $text = Get-Content $_.FullName -Raw
-        [regex]::Matches($text, '(?:\.\./)?img/[A-Za-z0-9_./%&+(){}@-]+') | ForEach-Object {
-            $references[[uri]::UnescapeDataString(($_.Value -replace '^\.\./', '')).TrimEnd(')', '.', ',')] = $true
-        }
-    }
+    $referenceList = & python (Join-Path $PSScriptRoot 'asset_references.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Could not resolve website image references' }
+    foreach ($reference in $referenceList) { $references[$reference] = $true }
 }
 
-Get-ChildItem $imageRoot -Recurse -File | Where-Object { $_.Extension -match '^\.(png|jpe?g)$' } | ForEach-Object {
+# All remaining PNGs retain their protected format. The approved Photoshop
+# WebP replacements are supplied files; this script must not generate them.
+Get-ChildItem $imageRoot -Recurse -File | Where-Object { $_.Extension -match '^\.jpe?g$' } | ForEach-Object {
     $source = $_
     $relative = $source.FullName.Substring($repo.Length + 1).Replace('\', '/')
-    # Detailed Winetourism and enhanced Ocado showcase artwork remains PNG.
-    $preservePng = ($relative -like 'img/portfolio/winetourism-*') -or ($preservedShowcasePngs -contains $relative)
-    if ($source.Extension -ieq '.png' -and $preservePng) { return }
     $webp = [IO.Path]::ChangeExtension($source.FullName, '.webp')
     if (($ReferencedOnly -and -not $references.ContainsKey($relative)) -or (Test-Path -LiteralPath $webp)) { return }
     $archive = Join-Path $archiveRoot $relative

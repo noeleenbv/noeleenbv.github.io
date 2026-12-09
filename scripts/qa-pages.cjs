@@ -140,7 +140,7 @@ function probe() {
       brokenImages: [...document.images].filter(image => image.complete && image.naturalWidth === 0).map(image => image.currentSrc || image.src),
       winetourismImages: [...document.querySelectorAll('.winetourism-showcase img')].map(image => {
         const desktop = image.parentElement.querySelector('source');
-        const selected = image.currentSrc.endsWith('-desktop.png') ? desktop : image;
+        const selected = image.currentSrc.endsWith('-desktop.webp') ? desktop : image;
         return { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
           declaredWidth: Number(selected?.getAttribute('width')), declaredHeight: Number(selected?.getAttribute('height')),
           renderedWidth: image.getBoundingClientRect().width };
@@ -159,6 +159,17 @@ function probe() {
         source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
         renderedWidth: image.getBoundingClientRect().width
       })),
+      ocadoEmailImages: [...document.querySelectorAll('.ocado-email-preview-grid img')].map(image => ({
+        source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+        declaredWidth: Number(image.getAttribute('width')), declaredHeight: Number(image.getAttribute('height')),
+        loading: image.dataset.qaOriginalLoading ?? image.getAttribute('loading')
+      })),
+      ocadoChristmasImage: (() => {
+        const image = document.querySelector('img[src="img/portfolio/christmas-preview.webp"]');
+        return image ? { source: image.currentSrc, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+          declaredWidth: Number(image.getAttribute('width')), declaredHeight: Number(image.getAttribute('height')),
+          loading: image.dataset.qaOriginalLoading ?? image.getAttribute('loading') } : null;
+      })(),
       unloadedStyles: [...document.querySelectorAll('link[rel=stylesheet]')].filter(link => link.href.startsWith('file:') && !link.sheet).map(link => link.href),
       fonts: [...document.fonts].filter(face => /Geist|Montserrat|Roboto Slab/.test(face.family)).map(face => ({ family: face.family, status: face.status })),
       tokens: Object.fromEntries(['--space-project-outer', '--space-project-block', '--space-project-meta-divider', '--space-project-paragraph', '--space-project-list-item', '--space-project-intro-showcase', '--space-project-showcase-end'].map(name => [name, parseFloat(getComputedStyle(document.body).getPropertyValue(name))])),
@@ -203,20 +214,20 @@ function check(results) {
       for (const [index, name] of ['landing-page', 'tours-page'].entries()) {
         const image = result.winetourismImages[index];
         if (!image) { failures.push(`${context}: ${name} image missing`); continue; }
-        if (!image.source.endsWith(`/winetourism-site/${name}-${version}.png`)) failures.push(`${context}: wrong ${name} PNG source: ${image.source}`);
-        if (!image.declaredWidth || !image.declaredHeight) failures.push(`${context}: ${name} PNG dimensions are not declared`);
-        compare(image.naturalWidth, image.declaredWidth, `${name} PNG intrinsic width`, context, failures);
-        compare(image.naturalHeight, image.declaredHeight, `${name} PNG intrinsic height`, context, failures);
-        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} PNG is upscaled`);
+        if (!image.source.endsWith(`/winetourism-site/${name}-${version}.webp`)) failures.push(`${context}: wrong ${name} WebP source: ${image.source}`);
+        if (!image.declaredWidth || !image.declaredHeight) failures.push(`${context}: ${name} WebP dimensions are not declared`);
+        compare(image.naturalWidth, image.declaredWidth, `${name} WebP intrinsic width`, context, failures);
+        compare(image.naturalHeight, image.declaredHeight, `${name} WebP intrinsic height`, context, failures);
+        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} WebP is upscaled`);
       }
     }
     if (result.page === 'ocado-campaign-banners' && [1440, 768, 390].includes(result.targetWidth)) {
       const image = result.ocadoBannerImage;
-      if (!image || !image.source.endsWith('/img/portfolio/ocado-banners-preview.png')) failures.push(`${context}: Ocado banner PNG is missing`);
+      if (!image || !image.source.endsWith('/img/portfolio/ocado-banners-preview.webp')) failures.push(`${context}: Ocado banner WebP is missing`);
       else {
-        compare(image.naturalWidth, 1806, 'Ocado banner PNG intrinsic width', context, failures);
-        compare(image.naturalHeight, 5910, 'Ocado banner PNG intrinsic height', context, failures);
-        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: Ocado banner PNG is upscaled`);
+        compare(image.naturalWidth, 1806, 'Ocado banner WebP intrinsic width', context, failures);
+        compare(image.naturalHeight, 5910, 'Ocado banner WebP intrinsic height', context, failures);
+        if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: Ocado banner WebP is upscaled`);
       }
     }
     if (result.page === 'ocado-brandshops' && [1440, 768, 390].includes(result.targetWidth)) {
@@ -224,12 +235,36 @@ function check(results) {
       compare(result.ocadoBrandshopsImages.length, expectedImages.length, 'Brandshops image count', context, failures);
       for (const [index, [name, height]] of expectedImages.entries()) {
         const image = result.ocadoBrandshopsImages[index];
-        if (!image || !image.source.endsWith(`/img/portfolio/${name}-preview.png`)) failures.push(`${context}: ${name} PNG is missing`);
+        if (!image || !image.source.endsWith(`/img/portfolio/${name}-preview.webp`)) failures.push(`${context}: ${name} WebP is missing`);
         else {
-          compare(image.naturalWidth, 1825, `${name} PNG intrinsic width`, context, failures);
-          compare(image.naturalHeight, height, `${name} PNG intrinsic height`, context, failures);
-          if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} PNG is upscaled`);
+          compare(image.naturalWidth, 1825, `${name} WebP intrinsic width`, context, failures);
+          compare(image.naturalHeight, height, `${name} WebP intrinsic height`, context, failures);
+          if (image.renderedWidth > image.naturalWidth + 1) failures.push(`${context}: ${name} WebP is upscaled`);
         }
+      }
+    }
+    if (result.page === 'ocado-email-design' && [1440, 768, 390].includes(result.targetWidth)) {
+      const expected = [['ocado-email-pampers-preview', 1559, 4267], ['ocado-email-huggies-preview', 1505, 2266]];
+      compare(result.ocadoEmailImages.length, expected.length, 'Email showcase image count', context, failures);
+      for (const [index, [name, width, height]] of expected.entries()) {
+        const image = result.ocadoEmailImages[index];
+        if (!image || !image.source.endsWith(`/img/portfolio/${name}.webp`)) { failures.push(`${context}: ${name} WebP is missing`); continue; }
+        compare(image.naturalWidth, width, `${name} intrinsic width`, context, failures);
+        compare(image.naturalHeight, height, `${name} intrinsic height`, context, failures);
+        compare(image.declaredWidth, width, `${name} declared width`, context, failures);
+        compare(image.declaredHeight, height, `${name} declared height`, context, failures);
+        compare(image.loading, 'lazy', `${name} loading`, context, failures);
+      }
+    }
+    if (result.page === 'ocado-christmas-shop' && [1440, 768, 390].includes(result.targetWidth)) {
+      const image = result.ocadoChristmasImage;
+      if (!image || !image.source.endsWith('/img/portfolio/christmas-preview.webp')) failures.push(`${context}: Christmas showcase WebP is missing`);
+      else {
+        compare(image.naturalWidth, 1800, 'Christmas showcase intrinsic width', context, failures);
+        compare(image.naturalHeight, 4080, 'Christmas showcase intrinsic height', context, failures);
+        compare(image.declaredWidth, 1800, 'Christmas showcase declared width', context, failures);
+        compare(image.declaredHeight, 4080, 'Christmas showcase declared height', context, failures);
+        compare(image.loading, 'lazy', 'Christmas showcase loading', context, failures);
       }
     }
     if (!result.projectNavigation) failures.push(`${context}: Portfolio submenu is missing`);
@@ -377,9 +412,10 @@ async function main() {
       if (attempt === 99) throw new Error(`${page}@${width}: navigation timed out`);
       await wait(50);
     }
-    if (page === 'ocado-brandshops' && [1440, 768, 390].includes(width)) {
+    if (['winetourism', 'ocado-brandshops', 'ocado-email-design', 'ocado-campaign-banners', 'ocado-christmas-shop'].includes(page) && [1440, 768, 390].includes(width)) {
       await call('Runtime.evaluate', {
-        expression: `(async () => { await Promise.all([...document.querySelectorAll('[data-brandshops-gallery] img')].map(async image => {
+        expression: `(async () => { await Promise.all([...document.querySelectorAll('.case-study-showcase-content img')].map(async image => {
+          image.dataset.qaOriginalLoading = image.getAttribute('loading') || '';
           image.loading = 'eager';
           try { await image.decode(); } catch { /* The broken image check reports failures. */ }
         })); return true; })()`,

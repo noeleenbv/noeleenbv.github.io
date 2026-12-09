@@ -1,6 +1,6 @@
 # Ocado Campaign Banners PNG replacement (previous export)
 
-This records the first enhanced export. A newer 1806 × 5910 PNG now serves the website; see [the current Ocado PNG report](ocado-showcase-png-optimisation.md) and [final asset audit](final-qa-report.md). The archived original described here remains unchanged.
+This records the first enhanced export. A later 1806 × 5910 PNG was itself superseded by a user-approved Photoshop WebP on 9 December 2026; see [the current WebP replacement report](showcase-webp-replacements.md). The archived original described here remains unchanged.
 
 The supplied `ocsado-banners-preview.png` was copied unchanged to the adjacent private archive as `original-assets/img/portfolio/banners-preview.png` (SHA-256 `2b67d3e8b463fb214fc5293e4b27d90100b122a51a8741f95dcd44f01e93d750`). The former website copy, `img/portfolio/banners-preview.png`, has been removed after hash verification.
 

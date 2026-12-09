@@ -14,7 +14,10 @@ const testWidths = widthFilter ? [Number(widthFilter)] : widths;
 function loadPageImages() {
   return (async () => {
     const images = [...document.images];
-    for (const image of images) image.loading = 'eager';
+    for (const image of images) {
+      image.dataset.qaOriginalLoading = image.getAttribute('loading') || '';
+      image.loading = 'eager';
+    }
     await Promise.all(images.map(image => Promise.race([
       image.decode().catch(() => {}),
       new Promise(resolve => setTimeout(resolve, 5000))

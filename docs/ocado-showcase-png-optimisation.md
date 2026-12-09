@@ -1,5 +1,7 @@
 # Enhanced Ocado showcase PNGs
 
+Historical PNG optimisation record. On 9 December 2026, the user approved Photoshop WebP replacements for all eight images below; the PNG website copies were archived and removed. See [the current WebP replacement report](showcase-webp-replacements.md).
+
 The Photoshop exports were archived unchanged before their website copies were optimised with Oxipng 10.2.1 at level 6 using `--nx`. Earlier original images and editable sources were not overwritten. The current Campaign Banners and Brandshops exports, as well as the earlier Email Design and Christmas Shop exports, are in `original-assets/_enhanced/2026-12-07/img/portfolio/`. The preceding Campaign Banners original remains in `original-assets/img/portfolio/`.
 
 | Showcase image | Original PNG | Optimised PNG | Reduction | Dimensions before → after | Decoded pixels | Website status |
