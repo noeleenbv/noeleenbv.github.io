@@ -38,3 +38,21 @@ The updated Campaign Banners and Christmas Shop sources exceed the 2740 px neede
 The before and after CSS screenshots are stored outside the website repository at `D:\Noeleen\portfolio-website\qa-artifacts\image-scaling\2026-12-09\{chromium,firefox}\{before,after}`; open `comparison.html` in that parent folder to review pairs. Those captures predate the three larger Photoshop exports. Seven of eight pairs are byte-identical in each browser; only the Winetourism 3840 px image changes, gaining a centred 11–13 px margin. Current screenshots of the three updated Ocado images are in `D:\Noeleen\portfolio-website\qa-artifacts\image-scaling\2026-12-09-updated-ocado`.
 
 After the larger exports, `npm run build`, the 160-combination Chromium page QA, 14-width Firefox page checks for each updated Ocado page, and 144 image-scaling combinations in each browser passed. The earlier full Firefox suite passed page, interaction and brand-showcase checks but stopped at a separate homepage navigation check: Enter did not open the Portfolio submenu at a 768 × 500 viewport. It reproduced independently; no homepage navigation source or generated file changed in this task.
+
+## Gen-Infinity desktop image update — 10 December 2026
+
+The three Gen-Infinity feature illustrations listed above as DPR 2 source shortfalls were subsequently replaced by user-supplied 1420px-wide WebPs, exactly twice their previous dimensions. Their natural aspect ratios and visual compositions are unchanged. The page's declared dimensions now match the new files, and desktop-only `height: auto` styling kept the feature layout proportional. The tablet variants were unchanged at that stage.
+
+At a 1440px viewport, Chromium and Firefox paint each desktop illustration at about 671px wide. Their DPR 2 demand is 1343 source pixels, so the new files meet it without CSS enlargement. Side-by-side browser captures show a modest improvement in fine lines and on-screen details and no obvious colour shift. The new exports omit the previous ICC and EXIF chunks; this review did not add or alter a colour profile. `npm run qa:browser` passed 160 page/viewport and 144 image/viewport/DPR combinations per browser with zero failures after the update. The earlier counts of 15 and 22 source shortfalls are the 9 December measurements and are not current totals.
+
+## Gen-Infinity tablet image update — 18 December 2026
+
+The Figma raster fills and crop matrices allow about 1.73x native export for design tools, 1.56x for development and 1.116x for workflow. The requested 1.5x exports for the first two stay below their source limits. The proposed workflow 1.25x exceeds its cropped source pixels; the installed 831 × 599 export is about 1.115x and stays within them. All three were exported from their original Figma nodes as transparent PNGs and converted to lossless WebP; their visible RGB and alpha pixels match the PNGs exactly. Earlier website WebPs remain in the external archive, and the new PNG and WebP exports are in `original-assets/_enhanced/2026-12-18-figma-native-tablet/`.
+
+| Tablet illustration | Previous WebP | Current WebP | Linear resolution gain |
+| --- | ---: | ---: | ---: |
+| Design tools | 744 × 600; 25,142 B | 1116 × 900; 191,082 B | 50.0% |
+| Development | 693 × 582; 32,880 B | 1040 × 873; 243,814 B | 50.1% |
+| Workflow | 745 × 537; 30,228 B | 831 × 599; 269,684 B | 11.5% |
+
+The existing `height: auto` CSS and image width limits preserve the desktop, tablet and mobile compositions. At 390px, the tablet images render about 312px wide; at 768px, Chromium renders them about 651px wide and Firefox about 665px wide. The new sources provide about 1.25–1.71 source pixels per tablet CSS pixel depending on browser and image. They improve sharpness without reaching a full 2x sample at tablet width. Desktop uses the separate desktop images. `npm run qa:chromium:image-scaling`, `npm run qa:firefox:image-scaling`, `npm run qa:pages` and `npm run qa:firefox:pages` passed with zero failures: 144 image-scaling and 160 page-layout combinations in each browser.

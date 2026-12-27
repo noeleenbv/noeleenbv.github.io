@@ -11,6 +11,8 @@
     --color-muted: #888;
     --color-accent: #f79327;
     --color-button: #f7aa26;
+    --color-link-on-light: var(--color-accent);
+    --color-link-on-light-hover: var(--color-accent);
     --color-slash: #4caf50;
     --color-surface: #fff;
     --color-rule: rgba(34, 34, 34, .5);
@@ -62,7 +64,7 @@ a:active {
 }
 
 a {
-    color: var(--color-button);
+    color: var(--color-link-on-light);
     -webkit-transition: all 300ms ease 0s;
     transition: all 300ms ease 0s;
 }
@@ -70,7 +72,7 @@ a {
 a:hover,
 a:focus,
 a:active {
-    color: var(--color-accent);
+    color: var(--color-link-on-light-hover);
     text-decoration: none;
 }
 

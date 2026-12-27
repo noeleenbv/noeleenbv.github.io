@@ -58,6 +58,75 @@ async function main() {
     console.log(name, ok ? 'PASS' : 'FAIL', value);
     failed ||= !ok;
   }
+  const evaluate = async expression => (await call('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+  const navState = () => evaluate(`(()=>{const menu=document.querySelector('.portfolio-menu');const toggle=menu.querySelector('.portfolio-submenu-toggle');return {open:menu.classList.contains('is-open'),expanded:toggle.getAttribute('aria-expanded'),visible:getComputedStyle(menu.querySelector('.portfolio-submenu')).display==='block',focused:document.activeElement===toggle}})()`);
+  const key = async (name, code, virtualKeyCode) => {
+    const params = { key: name, code, windowsVirtualKeyCode: virtualKeyCode, nativeVirtualKeyCode: virtualKeyCode };
+    await call('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...params });
+    await call('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
+  };
+  const mouse = (type, x, y) => call('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: type === 'mouseMoved' ? 0 : 1 });
+  const navPage = async (width, height, mobile = false) => {
+    await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    await call('Page.navigate', { url: 'file:///' + path.join(process.cwd(), 'index.html').replace(/\\/g, '/') });
+    await call('Page.bringToFront');
+    await wait(500);
+  };
+  await navPage(768, 500);
+  await evaluate(`document.querySelector('.portfolio-submenu-toggle').focus()`);
+  await key('Enter', 'Enter', 13);
+  const enterOpen = await navState();
+  await key('Enter', 'Enter', 13);
+  const enterClosed = await navState();
+  await key(' ', 'Space', 32);
+  const spaceOpen = await navState();
+  await key('Escape', 'Escape', 27);
+  const escaped = await navState();
+  const keyboardOk = enterOpen.open && enterOpen.expanded === 'true' && enterOpen.visible && enterOpen.focused &&
+    !enterClosed.open && enterClosed.expanded === 'false' && spaceOpen.open && spaceOpen.expanded === 'true' &&
+    !escaped.open && escaped.expanded === 'false' && escaped.focused;
+  console.log('index@768x500 keyboard navigation', keyboardOk ? 'PASS' : 'FAIL', { enterOpen, enterClosed, spaceOpen, escaped });
+  failed ||= !keyboardOk;
+
+  await navPage(1440, 900);
+  const portfolioLink = await evaluate(`document.querySelector('.portfolio-menu-heading > a').getBoundingClientRect().toJSON()`);
+  await mouse('mouseMoved', Math.round(portfolioLink.x + portfolioLink.width / 2), Math.round(portfolioLink.y + portfolioLink.height / 2));
+  const hoverOpen = await navState();
+  await mouse('mouseMoved', 10, 500);
+  const hoverClosed = await navState();
+  const toggle = await evaluate(`document.querySelector('.portfolio-submenu-toggle').getBoundingClientRect().toJSON()`);
+  const x = Math.round(toggle.x + toggle.width / 2), y = Math.round(toggle.y + toggle.height / 2);
+  await mouse('mouseMoved', x, y);
+  await mouse('mousePressed', x, y);
+  await mouse('mouseReleased', x, y);
+  const clickClosed = await navState();
+  await mouse('mousePressed', x, y);
+  await mouse('mouseReleased', x, y);
+  const clickOpen = await navState();
+  const mouseOk = hoverOpen.open && hoverOpen.expanded === 'true' && !hoverClosed.open && hoverClosed.expanded === 'false' &&
+    !clickClosed.open && clickClosed.expanded === 'false' && clickOpen.open && clickOpen.expanded === 'true';
+  console.log('index@1440 mouse navigation', mouseOk ? 'PASS' : 'FAIL', { hoverOpen, hoverClosed, clickClosed, clickOpen });
+  failed ||= !mouseOk;
+
+  await navPage(390, 844, true);
+  await evaluate(`document.querySelector('.navbar-toggle').click()`);
+  await wait(450);
+  await call('Emulation.setTouchEmulationEnabled', { enabled: true });
+  const touchToggle = await evaluate(`document.querySelector('.portfolio-submenu-toggle').getBoundingClientRect().toJSON()`);
+  const tx = Math.round(touchToggle.x + touchToggle.width / 2), ty = Math.round(touchToggle.y + touchToggle.height / 2);
+  const touch = async () => {
+    await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: tx, y: ty }] });
+    await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await touch();
+  const touchOpen = await navState();
+  await touch();
+  const touchClosed = await navState();
+  await call('Emulation.setTouchEmulationEnabled', { enabled: false });
+  const touchOk = touchOpen.open && touchOpen.expanded === 'true' && touchOpen.visible &&
+    !touchClosed.open && touchClosed.expanded === 'false' && !touchClosed.visible;
+  console.log('index@390 touch navigation', touchOk ? 'PASS' : 'FAIL', { touchOpen, touchClosed });
+  failed ||= !touchOk;
   socket.close();
   if (failed) process.exitCode = 1;
 }

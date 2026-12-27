@@ -50,7 +50,10 @@ async function main() {
       const url = 'file:///' + path.join(process.cwd(), page + '.html').replace(/\\/g, '/');
       await call('browsingContext.navigate', { context, url, wait: 'complete' });
     };
-    const state = () => evaluate(`(()=>{const menu=document.querySelector('.portfolio-menu');const sub=menu.querySelector('.portfolio-submenu');const toggle=menu.querySelector('.portfolio-submenu-toggle');const collapse=document.querySelector('.navbar-collapse');const nav=collapse.querySelector('.navbar-nav');const panel=collapse.getBoundingClientRect();const navBox=nav.getBoundingClientRect();const style=getComputedStyle(collapse);return {open:menu.classList.contains('is-open'),expanded:toggle.getAttribute('aria-expanded'),visible:getComputedStyle(sub).display==='block',collapseOpen:collapse.classList.contains('in'),scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,viewportHeight:innerHeight,sub:sub.getBoundingClientRect().toJSON(),panel:{top:panel.top,bottom:panel.bottom,height:panel.height,clientHeight:collapse.clientHeight,scrollHeight:collapse.scrollHeight,scrollTop:collapse.scrollTop,navTop:navBox.top,navBottom:navBox.bottom,navHeight:navBox.height,paddingTop:parseFloat(style.paddingTop),paddingBottom:parseFloat(style.paddingBottom)}}})()`);
+    const state = () => evaluate(`(()=>{const menu=document.querySelector('.portfolio-menu');const sub=menu.querySelector('.portfolio-submenu');const toggle=menu.querySelector('.portfolio-submenu-toggle');const collapse=document.querySelector('.navbar-collapse');const nav=collapse.querySelector('.navbar-nav');const panel=collapse.getBoundingClientRect();const navBox=nav.getBoundingClientRect();const style=getComputedStyle(collapse);return {open:menu.classList.contains('is-open'),expanded:toggle.getAttribute('aria-expanded'),visible:getComputedStyle(sub).display==='block',toggleFocused:document.activeElement===toggle,collapseOpen:collapse.classList.contains('in'),scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,viewportHeight:innerHeight,sub:sub.getBoundingClientRect().toJSON(),panel:{top:panel.top,bottom:panel.bottom,height:panel.height,clientHeight:collapse.clientHeight,scrollHeight:collapse.scrollHeight,scrollTop:collapse.scrollTop,navTop:navBox.top,navBottom:navBox.bottom,navHeight:navBox.height,paddingTop:parseFloat(style.paddingTop),paddingBottom:parseFloat(style.paddingBottom)}}})()`);
+    const pressKey = value => call('input.performActions', { context, actions: [{ type: 'key', id: 'nav-keyboard', actions: [
+      { type: 'keyDown', value }, { type: 'keyUp', value }
+    ] }] });
     const screenshot = async name => {
       const shot = await call('browsingContext.captureScreenshot', { context, origin: 'viewport' });
       fs.writeFileSync(path.join(outputDir, `${name}.png`), Buffer.from(shot.data, 'base64'));
@@ -106,7 +109,11 @@ async function main() {
       if (width <= 767) {
         const reachable = await evaluate(`(()=>{const collapse=document.querySelector('.navbar-collapse');collapse.scrollTop=collapse.scrollHeight;const last=document.querySelector('.portfolio-submenu li:last-child a').getBoundingClientRect();const panel=collapse.getBoundingClientRect();return last.bottom<=panel.bottom+1&&last.top>=panel.top-1})()`);
         expect(reachable, `index@${width}: last project link cannot be reached by scrolling`);
-        await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').click();return true})()`);
+        const rect = await evaluate(`(()=>{document.querySelector('.navbar-collapse').scrollTop=0;return document.querySelector('.portfolio-submenu-toggle').getBoundingClientRect().toJSON()})()`);
+        await call('input.performActions', { context, actions: [{ type: 'pointer', id: `nav-touch-${width}`, parameters: { pointerType: 'touch' }, actions: [
+          { type: 'pointerMove', x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2), duration: 0 },
+          { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }
+        ] }] });
         const collapsedAgain = await state();
         expect(!collapsedAgain.open && collapsedAgain.expanded === 'false', `index@${width}: submenu did not collapse`);
         expect(Math.abs(collapsedAgain.panel.height - collapsed.panel.height) <= 1, `index@${width}: menu height did not shrink after collapse`);
@@ -115,10 +122,19 @@ async function main() {
       if (width === 1440) {
         await call('input.performActions', { context, actions: [{ type: 'pointer', id: 'nav-mouse', parameters: { pointerType: 'mouse' }, actions: [{ type: 'pointerMove', x: 10, y: 500, duration: 0 }] }] });
         expect(!(await state()).open, 'index@1440: mouse leave did not close submenu');
-        await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').click();return true})()`);
-        expect((await state()).open, 'index@1440: submenu button did not open submenu');
-        await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true})()`);
-        expect(!(await state()).open, 'index@1440: Escape did not close submenu');
+        const rect = await evaluate(`document.querySelector('.portfolio-submenu-toggle').getBoundingClientRect().toJSON()`);
+        await call('input.performActions', { context, actions: [{ type: 'pointer', id: 'nav-mouse', parameters: { pointerType: 'mouse' }, actions: [
+          { type: 'pointerMove', x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2), duration: 0 },
+          { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }
+        ] }] });
+        expect(!(await state()).open, 'index@1440: mouse button did not close the hovered submenu');
+        await call('input.performActions', { context, actions: [{ type: 'pointer', id: 'nav-mouse', parameters: { pointerType: 'mouse' }, actions: [
+          { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }
+        ] }] });
+        expect((await state()).open, 'index@1440: mouse button did not reopen submenu');
+        await pressKey('\uE00C');
+        const escaped = await state();
+        expect(!escaped.open && escaped.expanded === 'false' && escaped.toggleFocused, 'index@1440: Escape did not close submenu and restore focus');
       } else if (width === 768) {
         await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').click();return true})()`);
         expect(!(await state()).open, 'index@768: submenu did not collapse');
@@ -140,17 +156,36 @@ async function main() {
     console.log(`index@390x400: ${failures.some(item => item.includes('@390x400')) ? 'FAIL' : 'PASS'} viewport overflow`);
 
     await navigate('index', 768, 500);
-    await evaluate(`(()=>{document.querySelector('.portfolio-submenu-toggle').focus();return true})()`);
-    await call('input.performActions', { context, actions: [{ type: 'key', id: 'nav-tablet-keyboard', actions: [
-      { type: 'keyDown', value: '\uE007' }, { type: 'keyUp', value: '\uE007' }
-    ] }] });
+    const focused = await evaluate(`(()=>{const toggle=document.querySelector('.portfolio-submenu-toggle');toggle.focus();return document.activeElement===toggle})()`);
+    expect(focused, 'index@768x500: submenu toggle could not receive focus');
+    await pressKey('\uE007');
     const tabletShort = await state();
-    expect(tabletShort.open && tabletShort.visible, 'index@768x500: keyboard Enter did not expand the submenu');
+    expect(tabletShort.open && tabletShort.expanded === 'true' && tabletShort.visible && tabletShort.toggleFocused, 'index@768x500: keyboard Enter did not expand the submenu with focus retained');
     expect(tabletShort.sub.bottom <= 500 + 1, 'index@768x500: expanded submenu exceeds the short viewport');
-    await call('input.performActions', { context, actions: [{ type: 'key', id: 'nav-tablet-keyboard', actions: [
-      { type: 'keyDown', value: '\uE00C' }, { type: 'keyUp', value: '\uE00C' }
-    ] }] });
-    expect(!(await state()).open, 'index@768x500: keyboard Escape did not collapse the submenu');
+    await pressKey('\uE007');
+    const enterClosed = await state();
+    expect(!enterClosed.open && enterClosed.expanded === 'false' && !enterClosed.visible && enterClosed.toggleFocused, 'index@768x500: keyboard Enter did not collapse the submenu');
+    await pressKey('\uE00D');
+    const spaceOpen = await state();
+    expect(spaceOpen.open && spaceOpen.expanded === 'true' && spaceOpen.visible && spaceOpen.toggleFocused, 'index@768x500: keyboard Space did not expand the submenu');
+    await pressKey('\uE00D');
+    const spaceClosed = await state();
+    expect(!spaceClosed.open && spaceClosed.expanded === 'false' && !spaceClosed.visible && spaceClosed.toggleFocused, 'index@768x500: keyboard Space did not collapse the submenu');
+    await pressKey('\uE00D');
+    await evaluate(`(()=>{document.querySelector('.portfolio-submenu a').focus();return true})()`);
+    expect((await state()).open, 'index@768x500: submenu closed while focus moved to a project link');
+    await pressKey('\uE00C');
+    const escaped = await state();
+    expect(!escaped.open && escaped.expanded === 'false' && !escaped.visible && escaped.toggleFocused, 'index@768x500: keyboard Escape did not collapse the submenu and restore toggle focus');
+    await pressKey('\uE00D');
+    await pressKey('\uE004');
+    const firstProjectFocused = await evaluate(`document.activeElement===document.querySelector('.portfolio-submenu a')`);
+    expect(firstProjectFocused && (await state()).open, 'index@768x500: Tab did not keep the submenu open while a project link was focused');
+    const remainingProjectLinks = await evaluate(`document.querySelectorAll('.portfolio-submenu a').length`);
+    for (let i = 0; i < remainingProjectLinks; i++) await pressKey('\uE004');
+    const focusLeft = await state();
+    const aboutFocused = await evaluate(`document.activeElement?.getAttribute('href')==='#about'`);
+    expect(aboutFocused && !focusLeft.open && focusLeft.expanded === 'false' && !focusLeft.visible, 'index@768x500: Tab out of the submenu did not close it');
     console.log(`index@768x500: ${failures.some(item => item.includes('@768x500')) ? 'FAIL' : 'PASS'} keyboard and viewport`);
 
     for (const page of ['winetourism', 'project-template']) {

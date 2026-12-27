@@ -41,6 +41,11 @@ $('body').scrollspy({
     toggle.addEventListener('click', function() {
         setOpen(!menu.classList.contains('is-open'));
     });
+    toggle.addEventListener('keydown', function(event) {
+        if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
+        event.preventDefault();
+        setOpen(!menu.classList.contains('is-open'));
+    });
     menu.addEventListener('pointerenter', function(event) {
         if (event.pointerType === 'mouse') setOpen(true);
     });
@@ -49,6 +54,9 @@ $('body').scrollspy({
     });
     menu.addEventListener('focusout', function(event) {
         if (!menu.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keyup', function(event) {
+        if (event.key === 'Tab' && menu.classList.contains('is-open') && !menu.contains(document.activeElement)) setOpen(false);
     });
     document.addEventListener('click', function(event) {
         if (!menu.contains(event.target)) setOpen(false);

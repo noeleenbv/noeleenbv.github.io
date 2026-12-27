@@ -20,7 +20,7 @@ To add a project, copy `project-template.html`, fill in its content, then add an
 
 Run `npm run generate:projects` after changing project data. Do not manually edit HTML between `BEGIN GENERATED ...` and `END GENERATED ...` markers. Use `npm run validate:projects` and `python scripts/validate-site.py` to check generated links, project structure and local paths; run the browser QA for navigation changes. `npm run build` runs generation, CSS and JavaScript minification, and structural and local-link validation. All generated links are ordinary HTML links and work on GitHub Pages without runtime JavaScript.
 
-Run `npm run qa:firefox` with an isolated Firefox WebDriver BiDi instance on port 9226 for rendered page structure, interactions, navigation and the Declare Cloud / Gen-Infinity brand showcase comparison. Run `npm run qa:pages` with local Chrome DevTools on port 9222 for an additional Chromium check. Main case-study pages are discovered from their canonical HTML structure.
+Run `npm run qa:browser` for the complete Chromium and Firefox page, interaction, navigation, brand-showcase and image scaling workflow. Start local Chrome DevTools on port 9222 and an isolated Firefox WebDriver BiDi instance on port 9226 first. Run `npm run qa:chromium` or `npm run qa:firefox` for one browser. The standalone image audits are `npm run qa:chromium:image-scaling` and `npm run qa:firefox:image-scaling`; both use the post-change `--image-scaling=after` checks. Main case-study pages are discovered from their canonical HTML structure. Run `python scripts/audit-assets.py` for the image reference audit.
 
 ## Images
 

@@ -1,4 +1,4 @@
-# Portfolio QA and asset cleanup — updated 9 December 2026
+# Portfolio QA and asset cleanup — updated 18 December 2026
 
 This report records the current website after restoring 12 Ascenta organisation logos and using the user's approved Photoshop WebP exports for 12 large showcase images. The earlier PNG checks and refactor reports remain historical records. [The WebP replacement report](showcase-webp-replacements.md) gives each old and new file size.
 
@@ -7,7 +7,7 @@ This report records the current website after restoring 12 Ascenta organisation 
 | Measure | Before | After | Change |
 | --- | ---: | ---: | ---: |
 | Referenced website image files | 205 | 161 | 44 removed |
-| Referenced website image bytes | 91,184,964 | 24,237,274 | 66,947,690 saved (73.42%) |
+| Referenced website image bytes | 91,184,964 | 24,981,942 | 66,203,022 saved (72.60%) |
 | Homepage local image requests, fresh Chromium load | 19 | 7 | 12 avoided |
 | Homepage local image bytes requested | 23,337,625 | 792,296 | 22,545,329 avoided (96.61%) |
 
@@ -18,7 +18,7 @@ No custom JavaScript depended on these modals; the vendor Bootstrap library was 
 
 The enhanced export archived at `original-assets/_enhanced/2026-12-07/img/portfolio/ocado-email-huggies-preview.png` is the correct complete artwork: the banner, introduction and all four replacement-product rows are present. The other candidate, `huggies-preview.png`, had already been removed from the working tree when this pass began; its Git version has the same SHA-256 hash as that archived enhanced export. The older 1260 × 2510 PNG remains in the main archive.
 
-The 8 December page used `ocado-email-huggies-preview.png`; the initial user-approved `ocado-email-huggies-preview.webp` served the same 1505 × 2266 artwork. The user later supplied a larger 1806 × 2719 WebP. The gallery columns retain their natural proportions on desktop and stack on mobile. The former PNG was losslessly reduced from 3,646,182 to 3,431,837 bytes before the WebP replacement; its archived hash remains verified.
+The 8 December page used `ocado-email-huggies-preview.png`. The current user-supplied WebP is 1806 × 2719. The gallery columns retain their natural proportions on desktop and stack on mobile. The former PNG was losslessly reduced from 3,646,182 to 3,431,837 bytes before the WebP replacement; its archived hash remains verified.
 
 ## Previous Winetourism desktop PNG exports
 
@@ -33,23 +33,29 @@ The two PNG sources are in the versioned `original-assets/_enhanced/2026-12-08/`
 
 Every image in the 161-file referenced site set has an active HTML, CSS, JavaScript, project-data or SVG reference. All 104 raster `<img>` and `<source>` tags checked declare intrinsic dimensions matching their current files. Large below-the-fold Ocado showcase images and earlier homepage cards use lazy loading; the first featured cards remain eager. Firefox decoded the Huggies and Winetourism images at desktop, tablet and mobile widths with no broken sources, distortion or horizontal overflow.
 
-At DPR 2, the Huggies gallery image renders at 864 CSS pixels on a 1440px viewport, requesting about 1,729 physical pixels from its 1,505-pixel source. This modest high-DPI upscale is a limit of the supplied export; the image is displayed at its intended balanced gallery size without additional resampling or sharpening. The Winetourism desktop files cover the 1440px DPR 2 case; at 1920px DPR 2 they are about 1% below a full 2× sample. Mobile responsive variants fit within their source widths.
+At DPR 2, the Huggies gallery image renders at about 864 CSS pixels on a 1440px viewport and needs about 1,729 physical pixels. Its current 1,806-pixel-wide source meets that demand without CSS enlargement. The Winetourism desktop files cover the 1440px DPR 2 case; at 1920px DPR 2 they are about 1% below a full 2× sample. Mobile responsive variants fit within their source widths.
 
 Four unreplaced website PNGs remain: `img/agsquare.png`, `img/ns-logo.png`, `img/portfolio/declare-cloud-logo-system.png` and `img/portfolio/winetourism-thumbnail-preview.png`. They retain their protected PNG format and existing metadata. No colour profile was assigned or changed as part of the WebP replacement.
 
 ## Structure, navigation and repository
 
 - The Declare Cloud and Gen-Infinity brand showcases use the shared pattern with no measured differences at 1440, 768 and 390px; the current Gen-Infinity heading and project-specific specimens remain unchanged.
-- The Portfolio submenu was checked with mouse, touch and keyboard Enter/Escape interactions, plus expanded and collapsed states at desktop, tablet, mobile, a short 390 × 400 mobile viewport and a short 768 × 500 tablet viewport.
+- The Portfolio submenu was checked with mouse, touch and keyboard Enter, Space, Escape and Tab interactions, including focus and `aria-expanded` states at desktop, tablet, mobile, a short 390 × 400 mobile viewport and a short 768 × 500 tablet viewport.
 - `node_modules/` is ignored and its 3,581 previously tracked dependency files were removed from Git's index without deleting the local installation. `package.json` and `package-lock.json` remain. The three unused project LESS source files were removed; vendor LESS files remain.
 - `npm ci` and `npm run build` succeeded. npm reported nine existing dependency advisories (three moderate and six high); dependencies were not upgraded as part of this visual and asset cleanup. The affected packages are part of the local CSS build toolchain, not scripts or stylesheets served by GitHub Pages. Five still appear with `npm audit --omit=dev` because `postcss-cli` is classified under `dependencies` even though this static site only runs it during builds.
 
 ## Validation
 
 - `npm run build`, `npm run validate:projects` and `python scripts/validate-site.py`: passed; 10 discovered case-study pages, 14 navigation pages and zero invalid local references.
-- `npm run qa:firefox`: passed; 160 page/viewport combinations, six interaction checks, navigation checks and three brand-showcase comparisons, with zero failures.
-- `npm run qa:pages` in Chromium: passed; 160 page/viewport combinations, zero failures. The checker now explicitly decodes lazy Brandshops gallery images before measuring them and bounds its screenshots to avoid exhausting the renderer on tall artwork.
-- The current reference audit found 161 active images, including 18 Ascenta organisation logos resolved from JavaScript, and zero missing or unreferenced assets. The Ocado WebP candidate noted in the correction checks below became one of the user's approved replacements.
+- `npm run qa:browser`: passed. Chromium and Firefox each completed 160 page/viewport checks and 144 image/viewport/DPR scaling checks with zero failures. Firefox also passed its interaction, navigation and three brand-showcase comparisons. Chromium passed its interaction checks, including the 768 × 500 keyboard, desktop mouse and mobile touch navigation checks. The Chromium page checker explicitly decodes lazy Brandshops gallery images before measuring them and bounds its screenshots to avoid exhausting the renderer on tall artwork.
+- `npm run qa:firefox:nav`: passed at desktop, tablet and mobile widths, including Enter and Space open/close, Escape with focus returned to the toggle, Tab into and out of the submenu, mouse hover/click and touch open/close. Visibility and `aria-expanded` matched every checked state.
+- `python scripts/audit-assets.py`: found 161 referenced images, including 18 Ascenta organisation logos resolved from JavaScript, and zero missing or unreferenced assets. The Ocado WebP candidate noted in the correction checks below became one of the user's approved replacements.
+
+The 10 December navigation correction handles Enter and Space directly on the Portfolio toggle and closes the submenu when Tab moves focus outside it in Firefox. The browser checks exercise actual key, mouse and touch inputs. No images, gallery layouts, shared CSS, typography or spacing were changed for that correction.
+
+The user then supplied three larger Gen-Infinity desktop preview illustrations. Each is 1420px wide, twice its previous width. Their HTML dimensions now match the files, and a rule scoped to those desktop images keeps their rendered height proportional. At the 1440px viewport, Chromium and Firefox paint each at about 671px wide, requiring 1343 source pixels at DPR 2; all three now meet that demand. Side-by-side Chromium captures show modestly clearer fine lines and screen details with no obvious colour shift or composition change. The tablet variants were unchanged at that stage. The desktop exports do not contain the ICC and EXIF chunks present in the previous files; no profile was assigned or altered in that review.
+
+On 18 December, three Gen-Infinity tablet illustrations were exported from their original Figma nodes within the native raster-fill crop limits, then converted to lossless WebP. Design tools and development gained about 50% linear source resolution; workflow gained 11.5%. The workflow 1.25x candidate exceeded its native crop, so the installed export is 831 × 599 (about 1.115x). The new WebPs preserve the PNG exports' visible RGB and alpha pixels exactly. The page's declared dimensions match the installed files, and the existing `height: auto` rule preserves their responsive display sizes. Chromium and Firefox each passed 160 page/viewport layout checks and 144 image-scaling checks with zero failures. The PNG exports and new WebPs are hash-verified in `original-assets/_enhanced/2026-12-18-figma-native-tablet/`; earlier archived versions remain intact.
 
 The original audit missed `logoSets` and `logoPath()` in `js/agency.js`: 12 logos were built at runtime and had no literal HTML image reference. They were restored unchanged from commit `c3560ac`. The corrected audit covers HTML, CSS, editable JavaScript, project data and SVG references; the validator checks generated paths and filename case. The remaining JavaScript was reviewed for image construction. The loaded `svgeezy` fallback can derive PNG paths from SVG `<img>` elements on browsers without SVG support, but the homepage currently has no such elements. No other active constructed image dependency was found.
 
@@ -66,7 +72,7 @@ The original audit missed `logoSets` and `logoPath()` in `js/agency.js`: 12 logo
 
 ### Approved WebP replacements — 9 December 2026
 
-Twelve user-approved Photoshop WebPs replaced their matching Ocado and Winetourism PNGs. The user subsequently supplied larger Campaign Banners, Christmas Shop and Huggies WebPs; their current HTML dimensions match those exports. Responsive sources, layouts and lazy loading remain intact. The PNG website copies were removed after each SHA-256 hash matched an external archive copy. The original WebP set also matched archived copies byte for byte; the three later exports are newer user-supplied versions. The current WebPs save 44,965,613 bytes against the superseded PNGs, bringing `img/` to 161 referenced files and 24,237,274 bytes. [The replacement report](showcase-webp-replacements.md) lists current file sizes and reductions. The remaining four PNGs retain their original format.
+Twelve user-approved Photoshop WebPs replaced their matching Ocado and Winetourism PNGs. The user subsequently supplied larger Campaign Banners, Christmas Shop and Huggies WebPs; their current HTML dimensions match those exports. Responsive sources, layouts and lazy loading remain intact. The PNG website copies were removed after each SHA-256 hash matched an external archive copy. The original WebP set also matched archived copies byte for byte; the three later exports are newer user-supplied versions. Those WebPs save 44,965,613 bytes against the superseded PNGs. Following the later Gen-Infinity desktop and tablet enlargements, `img/` contains 161 referenced files totalling 24,981,942 bytes. [The replacement report](showcase-webp-replacements.md) lists the Ocado and Winetourism file sizes and reductions. The remaining four PNGs retain their original format.
 
 The three larger Ocado exports were measured at 1440, 1920, 2560 and 3840 CSS px in Chromium and Firefox. None is enlarged by CSS or falls short of physical pixels through DPR 2 at its current display size. The 144-combination image checks passed in both browsers; see the [image scaling audit](image-scaling-audit.md).
 
@@ -205,4 +211,4 @@ The following 34 hash-verified copies were added to the adjacent private archive
 
 ## Remaining limits
 
-The supplied enhanced Huggies PNG and latest tours-page desktop PNG lack embedded colour-profile declarations. A colour-managed source export would be needed to establish an intended profile; none was inferred or assigned. The small DPR 2 sampling shortfall described above remains because the supplied source resolutions were preserved.
+The archived enhanced Huggies PNG and latest tours-page desktop PNG lack embedded colour-profile declarations. A colour-managed source export would be needed to establish an intended profile; none was inferred or assigned. The Winetourism source-resolution limits described above remain because the supplied source resolutions were preserved.

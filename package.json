@@ -6,11 +6,16 @@
     "validate:projects": "python scripts/validate-project-structure.py && node scripts/generate-project-links.cjs --check",
     "build": "npm run generate:projects && npm run minify:css && npm run minify:js && npm run validate:projects && python scripts/validate-site.py",
     "qa:pages": "node scripts/qa-pages.cjs",
+    "qa:chromium:interactions": "node scripts/qa-interactions.cjs",
+    "qa:chromium:image-scaling": "node scripts/qa-pages.cjs --image-scaling=after",
+    "qa:chromium": "npm run qa:pages && npm run qa:chromium:interactions && npm run qa:chromium:image-scaling",
     "qa:firefox:pages": "node scripts/qa-firefox.cjs",
     "qa:firefox:interactions": "node scripts/qa-interactions-firefox.cjs",
     "qa:firefox:nav": "node scripts/qa-project-nav-firefox.cjs",
     "qa:firefox:brand": "node scripts/qa-brand-showcase-firefox.cjs",
-    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions && npm run qa:firefox:nav && npm run qa:firefox:brand"
+    "qa:firefox:image-scaling": "node scripts/qa-firefox.cjs --image-scaling=after",
+    "qa:firefox": "npm run qa:firefox:pages && npm run qa:firefox:interactions && npm run qa:firefox:nav && npm run qa:firefox:brand && npm run qa:firefox:image-scaling",
+    "qa:browser": "npm run qa:chromium && npm run qa:firefox"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",

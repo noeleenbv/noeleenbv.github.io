@@ -44,12 +44,12 @@
 
 .case-study-back:hover,
 .case-study-back:focus {
-    color: #f79327;
+    color: var(--color-link-on-light-hover);
     text-decoration: none;
 }
 
 .case-study-back::after {
-    background: #f79327;
+    background: var(--color-link-on-light-hover);
     bottom: 6px;
     content: "";
     height: 1px;
@@ -442,10 +442,6 @@
     font-size: var(--font-size-project-meta);
 }
 
-#page-top.case-study-page a:is(:hover, :focus) {
-    color: #f79327;
-}
-
 #page-top:is(.declare-cloud-page, .declare-cloud-responsive-page) .dc-site .dc-button:is(:hover, :focus-visible) {
     color: #fff;
 }
@@ -455,9 +451,8 @@
     color: #222;
 }
 
-#page-top.case-study-page .case-study-back::after,
-#page-top.case-study-page .navbar-default .nav li a::after {
-    background-color: #f79327;
+#page-top.case-study-page .case-study-back::after {
+    background-color: var(--color-link-on-light-hover);
 }
 
 .case-study-image-grid {
@@ -485,7 +480,7 @@
 
 .case-study-show-more:hover,
 .case-study-show-more:focus-visible {
-    color: #f79327;
+    color: var(--color-link-on-light-hover);
 }
 
 .case-study-show-more:focus-visible {
@@ -634,7 +629,7 @@
 
 .case-study-next-link:hover,
 .case-study-next-link:focus {
-    color: #f79327;
+    color: var(--color-link-on-light-hover);
     text-decoration: none;
 }
 
