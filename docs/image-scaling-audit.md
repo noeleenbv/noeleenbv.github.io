@@ -55,4 +55,62 @@ The Figma raster fills and crop matrices allow about 1.73x native export for des
 | Development | 693 × 582; 32,880 B | 1040 × 873; 243,814 B | 50.1% |
 | Workflow | 745 × 537; 30,228 B | 831 × 599; 269,684 B | 11.5% |
 
-The existing `height: auto` CSS and image width limits preserve the desktop, tablet and mobile compositions. At 390px, the tablet images render about 312px wide; at 768px, Chromium renders them about 651px wide and Firefox about 665px wide. The new sources provide about 1.25–1.71 source pixels per tablet CSS pixel depending on browser and image. They improve sharpness without reaching a full 2x sample at tablet width. Desktop uses the separate desktop images. `npm run qa:chromium:image-scaling`, `npm run qa:firefox:image-scaling`, `npm run qa:pages` and `npm run qa:firefox:pages` passed with zero failures: 144 image-scaling and 160 page-layout combinations in each browser.
+At that stage, the existing `height: auto` CSS and image width limits preserved the desktop, tablet and mobile compositions. At 390px, the tablet images rendered about 312px wide; at 768px, Chromium rendered them about 651px wide and Firefox about 665px wide. Those sources provided about 1.25–1.71 source pixels per tablet CSS pixel depending on browser and image. Desktop used the separate desktop images. `npm run qa:chromium:image-scaling`, `npm run qa:firefox:image-scaling`, `npm run qa:pages` and `npm run qa:firefox:pages` passed with zero failures: 144 image-scaling and 160 page-layout combinations in each browser.
+
+## Gen-Infinity restored tablet WebPs — 27 December 2026
+
+The three installed tablet WebPs came directly from `Gen-Infinity-tablet.zip` under `Website/img/portfolio/gen-infinity-site/`. They were copied without conversion or recompression and SHA-256 hashes match the supplied bytes. The superseded website WebPs and their hashes are in `original-assets/_enhanced/2026-12-27-pre-zip/`. The six Gen-Infinity tablet rows at 390px and 768px in the [image scaling inventory](image-scaling-inventory.csv) now record the installed sources and their rendered sizes.
+
+| Illustration | Previous dimensions and bytes | Installed dimensions and bytes | Maximum rendered width | Source pixels per CSS pixel | DPR 2 width shortfall there |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Design tools | 1116 × 900; 191,082 B | 1397 × 1126; 684,458 B | 745px | 1.875 | 93px |
+| Development | 1040 × 873; 243,814 B | 1369 × 1149; 913,622 B | 745px | 1.838 | 121px |
+| Workflow | 831 × 599; 269,684 B | 1477 × 1065; 930,884 B | 745px | 1.983 | 13px |
+
+Chromium and Firefox both selected these files at 375, 390, 430, 768, 820 and 1024px, and the unchanged desktop files at 1280, 1440 and 1920px. Each width was checked at DPR 1, 1.25, 1.5 and 2. The browser decoded dimensions match the HTML attributes, `height: auto` and `object-fit: contain` remain in effect, and no stretching, cropping or horizontal overflow was measured. At the 745px maximum display width, all three remain slightly below a full DPR 2 sample. At 820px, development falls 26 source pixels short of DPR 2 in Chromium and 53px short in Firefox; design tools meets DPR 2 in Chromium but falls 25px short in Firefox. Workflow meets it in both. All three meet DPR 2 demand at 768px and below. Browser screenshots show clearer tablet details with the composition preserved. The measured space between copy and image and between image and section end is identical before and after; section heights changed by no more than 0.31px at the paired 390, 768 and 820px widths.
+
+Before and after section screenshots for all three illustrations at 390, 768 and 820px in both browsers are outside the website repository at `D:\Noeleen\portfolio-website\qa-artifacts\gen-infinity-tablet-2026-12-27\comparison.html`. The desktop WebPs, stylesheet, breakpoints, alt text and lazy loading remain unchanged.
+
+`npm run validate:projects`, `python scripts/validate-site.py` and `python scripts/audit-assets.py` passed. `npm run qa:browser` passed with zero failures: 160 page/viewport checks and 144 image-scaling checks in each browser, plus the interaction, navigation and brand-showcase checks. The targeted Gen-Infinity run covered 36 width/DPR combinations per browser.
+
+## Gen-Infinity matched desktop crops — 27 December 2026
+
+The three desktop WebPs came directly from `Gen-Infinity-matched.zip` under `Website/img/portfolio/gen-infinity-site/`. Only the desktop files were extracted and installed; their bytes match the ZIP exactly. The previous website versions and SHA-256 hashes are in `original-assets/_enhanced/2026-12-27-pre-matched-desktop/`. The tablet files retain the verified hashes from the earlier 27 December replacement. The 12 Gen-Infinity desktop rows at 1440, 1920, 2560 and 3840px in the [image scaling inventory](image-scaling-inventory.csv) now reflect the cropped sources.
+
+| Illustration | Previous dimensions and bytes | Installed dimensions and bytes | Maximum rendered width | Source pixels per CSS pixel | DPR 2 width shortfall there |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Design tools | 1420 × 1400; 58,436 B | 1000 × 986; 520,136 B | 671.31px | 1.490 | 343px |
+| Development | 1420 × 1330; 85,716 B | 1227 × 1149; 853,080 B | 671.30px | 1.828 | 116px |
+| Workflow | 1420 × 1284; 76,584 B | 1178 × 1065; 743,406 B | 671.31px | 1.755 | 165px |
+
+At maximum display width, all three meet DPR 1.25 demand; development and workflow also meet DPR 1.5. Design tools is about 7 source pixels short of a full DPR 1.5 sample. All three are below a full DPR 2 sample. These are limits of the intentionally cropped supplied files, and the displayed sizes were retained.
+
+Chromium and Firefox selected the unchanged tablet files at 375, 390, 430, 768, 820 and 1024px, and the new desktop files at 1280, 1440, 1920, 2560 and 3840px. All 11 widths were checked at DPR 1, 1.25, 1.5 and 2 in each browser. Intrinsic and HTML dimensions match; `height: auto` and `object-fit: contain` remain in effect, with no stretching or unintended browser cropping. In the 1440 and 1920px paired captures, image width, horizontal position, relative top position and the 60px bottom spacing are unchanged. Section heights differ by at most 0.13px from the earlier desktop sources. The native crops preserve the intended outer-edge treatment and visually match the restored tablet artwork.
+
+Before and after section screenshots for all three illustrations at 1440 and 1920px in both browsers are outside the repository at `D:\Noeleen\portfolio-website\qa-artifacts\gen-infinity-desktop-2026-12-27\comparison.html`. The CSS, breakpoints, alt text and lazy loading remain unchanged.
+
+`npm run validate:projects`, `python scripts/validate-site.py` and `python scripts/audit-assets.py` passed. `npm run qa:browser` passed with zero failures: 160 page/viewport checks and 144 image-scaling checks in each browser, plus interaction, navigation and brand-showcase checks. The targeted Gen-Infinity run covered 44 width/DPR combinations per browser.
+
+## Ocado Campaign Banners enhanced showcase — 27 December 2026
+
+The user supplied a new `ocado-banners-preview.webp` at 2844 × 9308 and 3,526,640 bytes. It replaced the 2,620,246-byte website WebP without resizing, recompression or changes to the existing HTML. At that stage the installed file matched the supplied file byte for byte; the prior WebP and its SHA-256 hash are in `original-assets/_enhanced/2026-12-27-pre-ocado-banners-enhanced/`. The image scaling inventory required no row change because intrinsic dimensions, HTML dimensions and rendered geometry were identical.
+
+Chromium and Firefox decoded the complete image at 390, 768, 1440 and 1920px. At each width, its rendered box and document height are identical before and after, with no horizontal overflow, stretching or browser crop. At desktop width it still paints at about 1370 × 4484 CSS px; DPR 2 demand is about 2740 × 8968 physical pixels, within the supplied 2844 × 9308 source. The page still uses the one continuous graphic, the same alt text and `loading="lazy"`. Full mobile and tablet captures plus top, middle and bottom desktop comparisons are outside the repository at `D:\Noeleen\portfolio-website\qa-artifacts\ocado-banners-2026-12-27\comparison.html`.
+
+`npm run validate:projects`, `python scripts/validate-site.py`, `python scripts/audit-assets.py` and `npm run qa:browser` passed. The browser suite reported zero failures across 160 page/viewport checks and 144 image-scaling checks per browser, plus interaction, navigation and brand-showcase checks.
+
+## Ocado Campaign Banners restored artwork — 27 December 2026
+
+At that stage, the supplied `ocado-banners-preview.webp` was 2844 × 9308 and 3,888,744 bytes. It included the restored banner artwork and enhanced chilli heat guide, replacing the 3,526,640-byte website version without conversion. The installed file and private archive copy had the same SHA-256 hash. The prior website version is preserved in `original-assets/_enhanced/2026-12-27-pre-ocado-banners-restored/`; that preview, its 16,407,266-byte lossless counterpart and 1,308,292-byte separate chilli guide are in `original-assets/_enhanced/2026-12-27-ocado-campaign-banners-restored/`, outside the published repository.
+
+The HTML still declares 2844 × 9308, uses the same image path, alt text and lazy loading, and requires no edit. Chromium and Firefox decoded the full graphic at 390, 768, 1440 and 1920px. At every width the image box retained its previous dimensions and natural aspect ratio, with no horizontal overflow or browser cropping. Its maximum rendered width remains about 1370px, so the 2844px source covers DPR 2 width demand of about 2740px. The [image scaling inventory](image-scaling-inventory.csv) needs no row change because source dimensions and rendering geometry did not change. Stable before and after mobile, tablet and desktop screenshots are in `D:\Noeleen\portfolio-website\qa-artifacts\ocado-banners-restored-2026-12-27\comparison.html`.
+
+`npm run validate:projects`, `python scripts/validate-site.py` and `python scripts/audit-assets.py` passed. The final `npm run qa:browser` run passed 160 page checks and 144 image scaling checks per browser, plus interactions, navigation and brand-showcase comparisons. An earlier combined run stopped on an Ascenta logo rotation timing check; that interaction and then the complete workflow passed unchanged on rerun.
+
+## Ocado Campaign Banners full restoration v2 — 27 December 2026
+
+The ZIP's website WebP is 2844 × 9308 and 4,134,436 bytes, replacing the 3,888,744-byte site file without recompression or resizing. All four ZIP images matched `SHA256SUMS.txt` before transfer. The previous site file is hash-verified in `original-assets/_enhanced/2026-12-27-pre-ocado-banners-restored-v2/`. The three originals preserve the ZIP's versioned structure in `original-assets/img/portfolio/ocado-campaign-banners/full-restoration-v2/`: the 2844 × 9308 lossless preview (16,981,188 bytes), 2620 × 3360 full South African Shop image (6,524,482 bytes), and 2480 × 2480 chilli guide (1,308,292 bytes). The ZIP remains in the parent directory as a backup; all archive paths are outside the published repository.
+
+Chromium and Firefox decoded the complete graphic at 390, 768, 1440 and 1920px. In each browser, image position, rendered width and height, and document height match the previous version exactly at every tested width. The maximum rendered width remains about 1370px, with no CSS enlargement and no DPR 2 source shortfall: 2844 source pixels cover about 2740 physical pixels of width demand. Screenshots show both South African Shop decorative borders, promotional text and elephant silhouettes, followed by the full chilli guide, gin festival and organic meat artwork. No distortion, browser crop or horizontal overflow was observed. The HTML path, declared dimensions, alt text, lazy loading, CSS and homepage thumbnail did not change. The [image scaling inventory](image-scaling-inventory.csv) needs no row change because intrinsic and rendered dimensions are unchanged. Review captures are outside the repository at `D:\Noeleen\portfolio-website\qa-artifacts\ocado-banners-v2-2026-12-27\review.html`.
+
+`npm run validate:projects`, `python scripts/validate-site.py` and `python scripts/audit-assets.py` passed. `npm run qa:browser` passed with zero failures: 160 page checks and 144 image scaling checks in each browser, plus interaction, navigation and brand-showcase checks.
